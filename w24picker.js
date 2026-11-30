@@ -158,7 +158,9 @@
 
         var lang = dateOption($trigger, 'lang') === 'en' ? 'en' : 'ko';
         var $name = $trigger.children('.blind').first();
-        var label = ($name.length ? $name : $trigger).text().replace(/\s+/g, ' ').trim();
+        var authoredName = $trigger.attr('aria-label') || $trigger.attr('aria-labelledby');
+        var buttonText = ($name.length ? $name : $trigger).text().replace(/\s+/g, ' ').trim();
+        var label = $trigger.attr('aria-label') || buttonText;
         var $display = $trigger.prev('input[type="text"], input:not([type])');
         var generatedInput = !$display.length;
         if (generatedInput) $display = $('<input type="text" class="input_txt">').insertBefore($trigger);
@@ -205,7 +207,7 @@
             disableWeekends: disableWeekends === undefined ? workday : disableWeekends === 'true',
             popup: multi && dateOption($trigger, 'view') === 'popup',
             holidays: buildHolidays($trigger),
-            label: label || languages[lang][mode]
+            label: label || languages[lang][mode], authoredName: authoredName
         };
 
         if (fixedMonth !== null) {
@@ -217,9 +219,11 @@
             'aria-haspopup': 'dialog', 'aria-expanded': 'false', lang: lang
         });
 
-        if (!$name.length) $name = $('<span class="blind">').text(state.label);
-        $name.detach();
-        $trigger.empty().addClass('btn_calendar w24dp_trigger').append($name);
+        $trigger.addClass('btn_calendar');
+        if (!authoredName && !buttonText) {
+            if (!$name.length) $name = $('<span class="blind">').appendTo($trigger);
+            $name.text(state.label);
+        }
         if (!$field.is('.box_ipt')) $display.addClass('w24dp_display');
         if (!$display.attr('placeholder')) {
             $display.attr('placeholder', mode === 'month' ? 'YYYY-MM' : 'YYYY-MM-DD');
@@ -290,6 +294,7 @@
     }
 
     function updateTriggerName(state) {
+        if (state.authoredName) return;
         var text = state.$display.val();
         state.$trigger.attr('aria-label', text ? state.label + ' ' + text : state.label);
     }

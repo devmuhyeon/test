@@ -8,7 +8,7 @@
 
 1. 기존 공통 CSS 뒤에 `w24picker.css`를 로드합니다.
 2. jQuery 3.6.1 뒤에 `w24picker.js`를 한 번 로드합니다. 기존 공통 파일에 피커 코드가 이미 삽입된 화면은 해당 블록을 제거하거나 최신 공통 파일로 교체합니다.
-3. JSP에서 기존 `.box_table_group.box_datepicker > .cell > .box_ipt` 안에 `.input_txt`와 `.btn_calendar`를 배치합니다. 버튼의 `w24-picker`에 유형을 지정합니다. 값이 비어 있으면 단일 날짜입니다. 공통 스크립트는 `btn_calendar` 클래스와 기본 버튼명을 자동으로 붙입니다. jQuery UI 달력과 함께 사용하는 화면에서는 각각의 마크업을 사용합니다.
+3. JSP에서 기존 `.box_table_group.box_datepicker > .cell > .box_ipt` 안에 `.input_txt`와 `.btn_calendar`를 배치합니다. 버튼의 `w24-picker`에 유형을 지정합니다. 값이 비어 있으면 단일 날짜입니다. 공통 스크립트는 `btn_calendar` 클래스와 기본 버튼명을 자동으로 붙입니다. 버튼에 지정한 `aria-label`이나 `aria-labelledby`는 유지됩니다. jQuery UI 달력과 함께 사용하는 화면에서는 각각의 마크업을 사용합니다.
 
 ```html
 <link rel="stylesheet" href="w24picker.css">
