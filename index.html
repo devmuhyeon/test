@@ -38,6 +38,27 @@
         .datepicker_page_item h2 { margin: 0; font-size: 16px; line-height: 1.5; }
         .datepicker_page_item > .box_datepicker { width: 100%; max-width: 100%; }
         .datepicker_page_item > #w24dp_date_count { width: 80px; padding: 4px 8px; }
+        /* 모바일 기간 선택 예제 전용. 운영 스타일에는 포함하지 않음. */
+        body[w24-picker-device="mo"] .datepicker_page .demo_range {
+            display: flex; flex-direction: row; flex-wrap: nowrap;
+            align-items: center; gap: 8px;
+        }
+        body[w24-picker-device="mo"] .datepicker_page .demo_range > .cell {
+            display: flex; align-items: center; gap: 8px;
+            flex: 1 1 0; min-width: 0;
+        }
+        body[w24-picker-device="mo"] .datepicker_page .demo_range > .cell:last-child {
+            flex: 1 1 auto;
+        }
+        body[w24-picker-device="mo"] .datepicker_page .demo_range .box_ipt {
+            flex: 1 1 0; min-width: 0; width: 100%;
+        }
+        body[w24-picker-device="mo"] .datepicker_page .demo_range .w24dp_display {
+            width: 100%; min-width: 0; box-sizing: border-box;
+            padding-left: 8px; padding-right: 32px;
+        }
+        body[w24-picker-device="mo"] .datepicker_page .demo_range .btn_calendar { right: 2px; }
+        body[w24-picker-device="mo"] .datepicker_page .demo_range .date_line { flex: 0 0 auto; }
     </style>
     <script src="w24picker.js" defer></script>
 </head>
@@ -121,7 +142,7 @@
             </div>
             <div class="datepicker_page_item">
                 <h2>기간 월 선택 · 시작월과 종료월</h2>
-                <div class="box_table_group box_datepicker flx-dir-col">
+                <div class="box_table_group box_datepicker flx-dir-col demo_range">
                     <div class="cell">
                         <span class="box_ipt">
                             <input type="text" class="input_txt" name="startSchoolList" id="startSchoolList" placeholder="YYYY-MM" aria-label="재학기간 시작월">
@@ -139,7 +160,7 @@
             </div>
             <div class="datepicker_page_item">
                 <h2>기간 날짜 선택 · 시작일과 종료일</h2>
-                <div class="box_table_group box_datepicker flx-dir-col">
+                <div class="box_table_group box_datepicker flx-dir-col demo_range">
                     <div class="cell">
                         <span class="box_ipt">
                             <input type="text" class="input_txt" name="startDateList" id="startDateList" placeholder="YYYY-MM-DD" aria-label="기간 시작일">
