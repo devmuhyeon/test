@@ -1683,7 +1683,7 @@ function swiperActiveIndex(swiper) {
     // YYYY-MM-DD 형식의 공통 공휴일을 이 목록에 등록합니다.
     var commonHolidays = [];
 
-    var trigger = 'button[w24-datepicker], button[data-work24-datepicker]';
+    var trigger = 'button[w24-date-picker], button[w24-datepicker], button[data-work24-datepicker]';
     var active;
     var languages = {
         ko: {
@@ -1729,21 +1729,26 @@ function swiperActiveIndex(swiper) {
         return $button;
     }
 
+    function dateOption($trigger, name) {
+        var value = $trigger.attr('w24-date-' + name);
+        return value === undefined ? $trigger.attr('data-dp-' + name) : value;
+    }
+
     function dateList($trigger, attribute) {
-        var raw = $trigger.attr(attribute) || '';
+        var raw = dateOption($trigger, attribute) || '';
         return $.grep(raw.split(/[,\s]+/), function (value) { return !!parse(value, false); });
     }
 
     function buildHolidays($trigger) {
         var holidays = {};
         var dates = commonHolidays.concat(
-            dateList($trigger, 'data-dp-holidays'),
-            dateList($trigger, 'data-dp-holidays-add')
+            dateList($trigger, 'holidays'),
+            dateList($trigger, 'holidays-add')
         );
         $.each(dates, function (_, value) {
             if (parse(value, false)) holidays[value] = true;
         });
-        $.each(dateList($trigger, 'data-dp-holidays-exclude'), function (_, value) {
+        $.each(dateList($trigger, 'holidays-exclude'), function (_, value) {
             delete holidays[value];
         });
         return holidays;
@@ -1770,13 +1775,13 @@ function swiperActiveIndex(swiper) {
     }
 
     function configuredYear($trigger, attribute) {
-        var value = $trigger.attr(attribute);
+        var value = dateOption($trigger, attribute);
         return /^[1-9]\d{3}$/.test(value) ? Number(value) : null;
     }
 
     function yearBounds($trigger) {
-        var min = configuredYear($trigger, 'data-dp-min-year');
-        var max = configuredYear($trigger, 'data-dp-max-year');
+        var min = configuredYear($trigger, 'min-year');
+        var max = configuredYear($trigger, 'max-year');
         return min && max && min > max ? { min: null, max: null } : { min: min, max: max };
     }
 
@@ -1801,7 +1806,8 @@ function swiperActiveIndex(swiper) {
 
     function setup(element) {
         var $trigger = $(element);
-        var mode = $trigger.attr('w24-datepicker');
+        var mode = $trigger.attr('w24-date-picker');
+        if (mode === undefined) mode = $trigger.attr('w24-datepicker');
         if (mode === undefined) mode = $trigger.attr('data-work24-datepicker');
         if (mode === 'multiple') mode = 'multi';
         if (mode !== 'month' && mode !== 'multi' && mode !== 'workday') mode = 'day';
@@ -1811,7 +1817,7 @@ function swiperActiveIndex(swiper) {
         var state = $trigger.data('work24Datepicker');
         if (state) return state;
 
-        var lang = $trigger.attr('data-dp-lang') === 'en' ? 'en' : 'ko';
+        var lang = dateOption($trigger, 'lang') === 'en' ? 'en' : 'ko';
         var $name = $trigger.children('.blind').first();
         var label = ($name.length ? $name : $trigger).text().replace(/\s+/g, ' ').trim();
         var $display = $trigger.prev('input[type="text"], input:not([type])');
@@ -1827,13 +1833,14 @@ function swiperActiveIndex(swiper) {
         }
         $field.toggleClass('w24dp_field_wide', multi);
         var $value = multi ? $('<input type="hidden">') : $display;
-        var countTarget = $trigger.attr('data-dp-count-target');
-        var $countScope = $trigger.closest('[data-dp-scope]');
+        var countTarget = dateOption($trigger, 'count-target');
+        var $countScope = $trigger.closest('[w24-date-scope], [data-dp-scope]');
         if (!$countScope.length) $countScope = $trigger.closest('form');
-        var disableWeekends = $trigger.attr('data-dp-disable-weekends');
+        var disableWeekends = dateOption($trigger, 'disable-weekends');
         var displayName = $display.attr('name');
-        var name = displayName || $trigger.attr('data-dp-name');
-        var initial = $trigger.attr('data-dp-value');
+        var name = displayName || dateOption($trigger, 'name');
+        var initial = dateOption($trigger, 'value');
+        var hasInitial = initial !== undefined;
         if (initial === undefined) initial = $display.val();
         if (name && multi) {
             $display.removeAttr('name');
@@ -1843,9 +1850,9 @@ function swiperActiveIndex(swiper) {
         }
 
         var years = yearBounds($trigger);
-        var monthSetting = $trigger.attr('data-dp-locked-month');
+        var monthSetting = dateOption($trigger, 'locked-month');
         var absoluteMonth = parse(monthSetting, true);
-        var fixedYear = absoluteMonth ? absoluteMonth.getFullYear() : configuredYear($trigger, 'data-dp-locked-year');
+        var fixedYear = absoluteMonth ? absoluteMonth.getFullYear() : configuredYear($trigger, 'locked-year');
         var fixedMonth = absoluteMonth ? absoluteMonth.getMonth() :
             (/^(0?[1-9]|1[0-2])$/.test(monthSetting) ? Number(monthSetting) - 1 : null);
         if (fixedYear) years = { min: fixedYear, max: fixedYear };
@@ -1857,7 +1864,7 @@ function swiperActiveIndex(swiper) {
             min: new Date(years.min || 1000, 0, 1), max: new Date(years.max || 9999, 11, 31),
             fixedYear: fixedYear, fixedMonth: fixedMonth,
             disableWeekends: disableWeekends === undefined ? workday : disableWeekends === 'true',
-            popup: multi && $trigger.attr('data-dp-presentation') === 'popup',
+            popup: multi && dateOption($trigger, 'presentation') === 'popup',
             holidays: buildHolidays($trigger),
             label: label || languages[lang][mode]
         };
@@ -1890,7 +1897,7 @@ function swiperActiveIndex(swiper) {
             var date = parse(value, state.monthOnly);
             return date && canSelect(state, date) && $.inArray(value, initialValues) === index;
         }).sort();
-        if (state.multi || values.length || generatedInput || $trigger.is('[data-dp-value]')) {
+        if (state.multi || values.length || generatedInput || hasInitial) {
             setValue(state, state.multi ? values : values.slice(0, 1));
         } else {
             updateTriggerName(state);
@@ -2065,15 +2072,15 @@ function swiperActiveIndex(swiper) {
     }
 
     function countOption($trigger, attribute, fallback) {
-        var value = $trigger.attr(attribute);
+        var value = dateOption($trigger, attribute);
         return /^\d+$/.test(value) ? Number(value) : fallback;
     }
 
     function canApply(state) {
         var count = state.draft.length;
         if (!state.multi) return count === 1;
-        return count >= countOption(state.$trigger, 'data-dp-min-count', 0) &&
-            count <= countOption(state.$trigger, 'data-dp-max-count', Infinity);
+        return count >= countOption(state.$trigger, 'min-count', 0) &&
+            count <= countOption(state.$trigger, 'max-count', Infinity);
     }
 
     function renderSelection(state) {
