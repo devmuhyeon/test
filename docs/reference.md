@@ -20,7 +20,7 @@ PC는 `w24picker.js`와 `w24picker.css`를, 모바일은 `w24picker.js`와 `w24p
 
 1. 기존 공통 CSS 뒤에 PC는 `w24picker.css`, 모바일은 `w24picker_mo.css`를 하나만 로드합니다.
 2. jQuery 3.6.1 뒤에 `w24picker.js`를 한 번 로드합니다. 기존 공통 파일에 피커 코드가 이미 삽입된 화면은 해당 블록을 제거하거나 최신 공통 파일로 교체합니다.
-3. JSP에서 기존 `.box_table_group.box_datepicker > .cell > .box_ipt` 안에 `.input_txt`와 `.btn_calendar`를 배치합니다. 버튼의 `w24-picker`에 유형을 지정합니다. 값이 비어 있으면 단일 날짜입니다. 공통 스크립트는 `btn_calendar` 클래스와 기본 버튼명을 자동으로 붙입니다. 버튼에 지정한 `aria-label`이나 `aria-labelledby`는 유지됩니다. jQuery UI 달력과 함께 사용하는 화면에서는 각각의 마크업을 사용합니다.
+3. JSP에서 기존 `.box_table_group.box_datepicker > .cell > .box_ipt` 안에 `.input_txt`와 `.btn_calendar`를 배치합니다. 버튼의 `w24-picker`에 유형을 지정합니다. 단일 날짜는 `w24-picker="single"`을 사용합니다. 기존 값 생략 방식도 호환 지원합니다. 공통 스크립트는 `btn_calendar` 클래스와 기본 버튼명을 자동으로 붙입니다. 버튼에 지정한 `aria-label`이나 `aria-labelledby`는 유지됩니다. jQuery UI 달력과 함께 사용하는 화면에서는 각각의 마크업을 사용합니다.
 
 ```html
 <link rel="stylesheet" href="w24picker.css">
@@ -35,7 +35,7 @@ jQuery를 이미 로드하는 레이아웃은 기존 jQuery 로딩을 사용합�
     <div class="cell">
         <span class="box_ipt">
             <input type="text" class="input_txt" placeholder="YYYY-MM-DD">
-            <button type="button" w24-picker></button>
+            <button type="button" w24-picker="single"></button>
         </span>
     </div>
 </div>
@@ -45,7 +45,7 @@ jQuery를 이미 로드하는 레이아웃은 기존 jQuery 로딩을 사용합�
 
 | 속성 | 값 |
 | --- | --- |
-| `w24-picker` | 값 생략 또는 `single` 단일 날짜, `multiple` 다중 날짜, `month` 월, `workday` 근무일 |
+| `w24-picker` | `single` 단일 날짜 (값 생략도 호환 지원), `multiple` 다중 날짜, `month` 월, `workday` 근무일 |
 | `w24-picker-value` | 서버 초깃값. `2026-12-05`, `2026-12`, 또는 `2026-12-05,2026-12-12` |
 | `w24-picker-year` | `2026`처럼 연도를 고정합니다. |
 | `w24-picker-month` | `12`처럼 월을 고정하거나, `2026-12`처럼 연도와 월을 함께 고정합니다. |

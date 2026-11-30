@@ -23,14 +23,14 @@
 ## 빠른 시작
 
 ```html
-<button type="button" w24-picker></button>
+<button type="button" w24-picker="single"></button>
 ```
 
 ## 선택 유형
 
 | 유형 | 속성 | PC | 모바일 |
 | --- | --- | --- | --- |
-| 단일 날짜 | `w24-picker` | 즉시 반영 | 바텀시트·적용 |
+| 단일 날짜 | `w24-picker="single"` | 즉시 반영 | 바텀시트·적용 |
 | 다중 날짜 | `w24-picker="multiple"` | 적용 | 바텀시트·적용 |
 | 월 | `w24-picker="month"` | 적용 | 바텀시트·적용 |
 | 근무일 | `w24-picker="workday"` | 적용 | 바텀시트·적용 |
