@@ -1,14 +1,22 @@
-# PC 공통 데이트피커
+# w24picker
 
 `index.html`을 열면 단일 날짜, 다중 날짜(월 고정/월 이동), 월 선택, 날짜 선택과 영문 예제를 확인할 수 있습니다.
 
-데모는 첨부된 첫 번째 CSS에 컴포넌트 CSS를 삽입한 `common.css`, 두 번째 CSS인 `layout.css`, `jquery-ui.css`, 그리고 첨부 JS에 컴포넌트를 추가한 `common.js`를 로드합니다. 공통 소스의 `/cm/static/` 경로에 있는 이미지와 폰트는 고용24 서버에서 제공됩니다.
+`w24picker.js`와 `w24picker.css`를 고용24 공통 레이아웃에서 로드합니다. 스크립트는 jQuery 3.6.1을, 화면 스타일은 고용24 공통 CSS를 사용합니다. `index.html`은 로딩 순서와 유형별 예제를 보여 줍니다.
 
 ## 공통 파일 적용
 
-1. `datepicker.css` 내용을 첫 번째 공통 CSS의 아이콘 정의 앞에 삽입합니다.
-2. `datepicker.js` 내용을 공통 JS 최하단에 추가합니다. 기존 jQuery 3.6.1 로딩을 유지합니다.
+1. 기존 공통 CSS 뒤에 `w24picker.css`를 로드합니다.
+2. jQuery 3.6.1 뒤에 `w24picker.js`를 한 번 로드합니다. 기존 공통 파일에 피커 코드가 이미 삽입된 화면은 해당 블록을 제거하거나 최신 공통 파일로 교체합니다.
 3. JSP에서 기존 `.box_table_group.box_datepicker > .cell > .box_ipt` 안에 `.input_txt`와 `.btn_calendar`를 배치합니다. 버튼의 `w24-picker`에 유형을 지정합니다. 값이 비어 있으면 단일 날짜입니다. 공통 스크립트는 `btn_calendar` 클래스와 기본 버튼명을 자동으로 붙입니다. jQuery UI 달력과 함께 사용하는 화면에서는 각각의 마크업을 사용합니다.
+
+```html
+<link rel="stylesheet" href="w24picker.css">
+<script src="jquery-3.6.1.min.js" defer></script>
+<script src="w24picker.js" defer></script>
+```
+
+jQuery를 이미 로드하는 레이아웃은 기존 jQuery 로딩을 사용합니다.
 
 ```html
 <div class="box_table_group box_datepicker">
