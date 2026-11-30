@@ -1,6 +1,6 @@
 # w24picker
 
-고용24 PC·모바일 공통 데이트피커 · jQuery 3.6.1 기반
+고용24 PC·모바일 공통 데이트피커 · v1.0.0 · jQuery 3.6.1 기반
 
 [통합 사용 가이드 · PC/MO 라이브 예제](https://devmuhyeon.github.io/test/)
 
@@ -45,13 +45,10 @@
 ## 파일 구조
 
 ```text
-dist/               운영 배포용 CSS 및 JS
+dist/               운영 원본 3개 (w24picker.js, w24picker.css, w24picker_mo.css)
 docs/               상세 사용 문서
 include/            데모용 공통 리소스
 index.html          실제 동작 예제
-w24picker.js        공통 스크립트
-w24picker.css       PC 스타일
-w24picker_mo.css    MO 스타일
 ```
 
 국가 공휴일은 운영 데이터로 연결해야 합니다. 내부망 및 보조기기 실환경 검수는 별도 진행이 필요합니다. jQuery 3.6.1은 IE8을 지원하지 않습니다.

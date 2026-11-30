@@ -7,12 +7,12 @@
     <link rel="stylesheet" href="include/pc/common.css">
     <link rel="stylesheet" href="include/pc/layout.css">
     <link rel="stylesheet" href="include/pc/jquery-ui.css">
-    <link rel="stylesheet" href="w24picker.css">
-    <link rel="stylesheet" href="w24picker_mo.css">
+    <link rel="stylesheet" href="dist/w24picker.css">
+    <link rel="stylesheet" href="dist/w24picker_mo.css">
     <link rel="stylesheet" href="include/mobile/demo-layer.css">
     <link rel="stylesheet" href="docs/site.css?v=20261130-2">
-    <script src="jquery-3.6.1.min.js"></script>
-    <script src="w24picker.js"></script>
+    <script src="include/jquery-3.6.1.min.js"></script>
+    <script src="dist/w24picker.js"></script>
 </head>
 <body>
 <main class="datepicker_page">
@@ -350,5 +350,10 @@
         <p>jQuery 3.6.1은 IE8을 지원하지 않습니다. 실제 내부망 공통 모바일 CSS와 브라우저·스크린리더 검수는 별도로 필요합니다.</p>
     </section>
 </main>
+<script>
+    // 통합 데모에서만 환경별로 초기화합니다. 운영 JSP에는 필요하지 않습니다.
+    $.w24picker.init('.demo_pc', { mobile: false });
+    $.w24picker.init('.demo_mo', { mobile: true });
+</script>
 </body>
 </html>

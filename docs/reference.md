@@ -1,8 +1,8 @@
 # w24picker
 
-[PC 적용 가이드](../w24picker-pc.html) · [모바일 적용 가이드](../w24picker-mo.html) · [운영 파일](../dist/)
+[통합 데모 및 가이드](../index.html) · [운영 파일](../dist/)
 
-내부망에서 각 가이드 HTML을 직접 열면 예제와 화면 이미지를 확인하고 운영 파일을 저장할 수 있습니다. 모바일은 공통 CSS 뒤에 `w24picker_mo.css`를, PC는 `w24picker.css`를 로드합니다. 환경은 연결된 CSS 파일명으로 자동 구분합니다. 모바일 CSS 파일명은 w24picker_mo.css를 유지해야 합니다. 별도 HTML 속성은 필요하지 않으며 운영 JSP에서는 두 스타일을 동시에 연결하지 않습니다. 근무일에 `w24-picker-view="popup"`을 지정한 경우만 풀팝업이며 나머지는 바텀 시트입니다. 운영 모바일 공통 CSS는 기존 파일을 사용하고 데이트피커 CSS는 내부 콘텐츠 및 하단 버튼만 담당합니다.
+통합 인덱스에서 예제 및 운영 파일을 확인할 수 있습니다. 모바일은 공통 CSS 뒤에 `w24picker_mo.css`를, PC는 `w24picker.css`를 로드합니다. 환경은 연결된 CSS 파일명으로 자동 구분합니다. 모바일 CSS 파일명은 w24picker_mo.css를 유지해야 합니다. 별도 HTML 속성은 필요하지 않으며 운영 JSP에서는 두 스타일을 동시에 연결하지 않습니다. 근무일에 `w24-picker-view="popup"`을 지정한 경우만 풀팝업이며 나머지는 바텀 시트입니다. 운영 모바일 공통 CSS는 기존 파일을 사용하고 데이트피커 CSS는 내부 콘텐츠 및 하단 버튼만 담당합니다.
 
 `index.html` 한 페이지에서 PC와 MO 예제를 비교하고 실행할 수 있습니다. 단일 날짜, 다중 날짜(월 고정/월 이동), 월 선택, 근무일과 영문 예제를 제공합니다.
 
@@ -14,7 +14,7 @@
 
 내부망에는 가이드에 나온 `dist/` 파일을 적용합니다. 테스트용 `include/`는 저장소의 테스트 화면에서 관리합니다.
 
-PC는 `w24picker.js`와 `w24picker.css`를, 모바일은 `w24picker.js`와 `w24picker_mo.css`를 페이지 또는 공통 레이아웃에 로드합니다. 스크립트는 jQuery 3.6.1을, 스타일은 단독으로 동작합니다. 고용24 공통 CSS·JS와 jQuery UI는 선택 사항입니다. `index.html`은 로딩 순서와 유형별 예제를 보여 줍니다.
+PC는 `w24picker.js`와 `w24picker.css`를, 모바일은 `w24picker.js`와 `w24picker_mo.css`를 페이지 또는 공통 레이아웃에 로드합니다. 스크립트는 jQuery 3.6.1을 사용합니다. 모바일 스타일은 기존 모바일 공통 레이어 CSS에 의존합니다. jQuery UI는 필요하지 않습니다. `index.html`은 로딩 순서와 유형별 예제를 보여 줍니다.
 
 ## 공통 파일 적용
 
@@ -53,7 +53,7 @@ jQuery를 이미 로드하는 레이아웃은 기존 jQuery 로딩을 사용합�
 
 선택값은 각각 `YYYY-MM-DD`, `YYYY-MM`, 날짜 목록을 쉼표로 연결한 문자열입니다. 다중 선택은 **적용**에서 저장하며 빈 목록도 적용할 수 있습니다. 저장값이 바뀌면 hidden input의 `change`와 버튼의 `work24datepicker:change` 이벤트가 발생합니다. 버튼 이벤트의 두 번째 인수는 단일 날짜·월 모드에서 문자열이고 다중 모드에서 날짜 배열입니다.
 
-버튼 안의 `span.blind`에 `방문일`처럼 필드명을 넣으면 선택값과 함께 버튼의 `aria-label`을 자동 생성합니다. 버튼이 비어 있으면 유형별 기본 이름을 지정하고 `span.blind`를 생성합니다. `w24-picker`가 없는 기존 버튼에는 이 컴포넌트가 연결되지 않습니다.
+버튼 안의 `span.blind`에 `방문일`처럼 필드명을 넣으면 선택값과 함께 버튼의 `aria-label`을 자동 생성합니다. 버튼이 비어 있으면 유형별 기본 접근성 이름을 `aria-label`로 지정합니다. 별도의 숨김 텍스트 요소는 만들지 않습니다. `w24-picker`가 없는 기존 버튼에는 이 컴포넌트가 연결되지 않습니다.
 
 폼의 전송 이름은 `input`에 `name`으로 지정합니다. 다중 날짜와 근무일은 같은 이름의 hidden input에 날짜 목록을 저장합니다. 날짜를 직접 입력할 때 여러 건은 `YYYY-MM-DD` 형식의 날짜를 쉼표로 구분합니다.
 
@@ -88,19 +88,15 @@ $.w24picker.holidays = ['2026-12-30', '2026-12-31'];
 특정 달력의 공휴일은 해당 `button`에 `w24-picker-holiday-add="2026-12-24"`를 지정합니다. 버튼의 `w24-picker-holiday-exclude`는 그 달력에서만 공통·개별 공휴일 처리를 해제합니다. 월 선택은 일 단위 공휴일의 영향을 받지 않습니다.
 
 ```html
-<label for="work-dates">날짜</label>
-<div class="w24dp_field">
-    <input type="text" id="work-dates" name="workDates">
-    <button type="button" class="btn_calendar" w24-picker="workday" w24-picker-count="#w24dp_date_count" w24-picker-holidays="2026-12-25" w24-picker-holiday-add="2026-12-24,2026-12-31" w24-picker-holiday-exclude="2026-12-24"><span class="blind">달력선택</span></button>
-</div>
-<label for="w24dp_date_count">날짜 개수</label>
-<input id="w24dp_date_count" name="workdayCount" type="text">
+<button type="button" w24-picker="workday" w24-picker-count="#w24dp_date_count"></button>
 ```
+
+기존 날짜 input 바로 뒤에 버튼을 배치하고, 날짜 개수를 받을 기존 input에 `id="w24dp_date_count"`를 지정합니다. 공휴일 추가·제외 속성은 필요한 경우에만 사용합니다.
 
 | 속성 | 값 |
 | --- | --- |
 | `w24-picker-skip-weekends` | `true`이면 토·일 선택 불가, `false`이면 주말 선택 가능. `workday`는 생략 시 `true`, 나머지 유형은 `false` |
-| `w24-picker-count` | 날짜 개수를 쓸 `input` 선택자. 가까운 `w24-picker-scope` 영역에서 먼저 찾고, 영역이 없으면 같은 폼에서 찾습니다. 반복 배치할 때는 달력과 결과 입력란을 각각의 `w24-picker-scope`로 감쌉니다. |
+| `w24-picker-count` | 날짜 개수를 쓸 `input` 선택자. 가까운 `w24-picker-scope` 영역에서 먼저 찾고, 영역이 없으면 같은 폼에서 찾습니다. 폼도 없는 경우 고유 ID 선택자로 연결할 수 있습니다. 반복 배치할 때는 달력과 결과 입력란을 각각의 `w24-picker-scope`로 감쌉니다. |
 | `w24-picker-holidays` | 기존 마크업의 버튼별 공휴일 목록. 새 버튼은 `w24-picker-holiday-add` 사용 |
 | `w24-picker-holiday-add` | 기본 목록에 추가할 날짜 |
 | `w24-picker-holiday-exclude` | 기본·추가 목록에서 공휴일 처리를 해제할 날짜 |
