@@ -151,11 +151,11 @@
 .w24dp_dialog .w24dp_month_grid { padding: 4px 5px 5px; border-spacing: 4px; }
 .w24dp_month_grid .w24dp_date { height: 40px; line-height: 38px; }
 .w24dp_grid [data-dp-date] { cursor: pointer; }
-.w24dp_grid:not(.w24dp_month_grid) [data-dp-date]:hover .w24dp_date { background: #f0f0f0; }
+.w24dp_grid [data-dp-date]:not([aria-current]):not([aria-selected="true"]):hover .w24dp_date { background: #f0f0f0; }
 .w24dp_grid [aria-disabled="true"] .w24dp_date,
 .w24dp_dialog button:disabled { border-color: #d6d6d6; color: #767676; cursor: default; }
 .w24dp_dialog [data-dp-action="today"]:disabled { background: #eee; border-color: #eee; }
-.w24dp_grid [aria-current] .w24dp_date {
+.w24dp_grid [aria-current]:not([aria-disabled="true"]):not([aria-selected="true"]) .w24dp_date {
     border-color: #3953cb;
     background: #f1f4ff;
     color: #3046b9;
@@ -170,7 +170,9 @@
     color: #fff;
     font-weight: bold;
 }
-.w24dp_grid:not(.w24dp_month_grid) [aria-selected="true"]:hover .w24dp_date { background: #2c3fa8; }
+.w24dp_grid [aria-current][aria-selected="true"] .w24dp_date { text-decoration: underline; }
+.w24dp_grid [aria-selected="true"]:hover .w24dp_date { background: #2c3fa8; }
+.w24dp_dialog [data-dp-action="apply"]:disabled { background: #eee; border-color: #d6d6d6; color: #646464; }
 .w24dp_joined_prev .w24dp_date { margin-left: -1px; border-top-left-radius: 0 !important; border-bottom-left-radius: 0 !important; }
 .w24dp_joined_next .w24dp_date { margin-right: -1px; border-top-right-radius: 0 !important; border-bottom-right-radius: 0 !important; }
 .w24dp_summary strong { color: #3046b9; }
@@ -258,7 +260,8 @@ button.w24dp_trigger > .blind,
 .w24dp_popup .w24dp_grid [aria-selected="true"] .w24dp_date {
     background: #eff5fc; color: #3046b9; box-shadow: inset 0 0 0 3px #4055ce; text-decoration: underline;
 }
-.w24dp_popup .w24dp_grid [data-dp-date]:hover .w24dp_date { background: #e2edfc; }
+.w24dp_popup .w24dp_grid [data-dp-date]:not([aria-current]):not([aria-selected="true"]):hover .w24dp_date,
+.w24dp_popup .w24dp_grid [aria-selected="true"]:hover .w24dp_date { background: #e2edfc; }
 .w24dp_popup .w24dp_grid [aria-disabled="true"] .w24dp_date { color: #666; }
 .w24dp_popup .w24dp_side {
     width: 100%; margin-top: 16px; padding: 12px; border: 0; border-radius: 12px; background: #f3f4f6;
@@ -272,3 +275,10 @@ button.w24dp_trigger > .blind,
 .w24dp_popup .w24dp_list li { gap: 4px; padding: 0 8px 0 12px; border-radius: 24px; background: #f3f4f6; }
 .w24dp_popup .w24dp_popup_actions { display: flex; justify-content: center; gap: 12px; margin-top: 20px; }
 .w24dp_popup .w24dp_popup_actions button { min-width: 105px; min-height: 48px; font-weight: bold; }
+
+.w24dp_dialog.w24dp_mobile:not(.w24dp_popup) { flex-direction: column; }
+.w24dp_dialog.w24dp_mobile:not(.w24dp_popup) .w24dp_main { max-width: 100%; }
+.w24dp_dialog.w24dp_mobile:not(.w24dp_popup) .w24dp_side { width: 100%; border-left: 0; border-top: 1px solid #d6d6d6; }
+.w24dp_dialog.w24dp_mobile:not(.w24dp_popup) .w24dp_list {
+    position: static; max-height: 108px; min-height: 36px; overflow-y: auto;
+}

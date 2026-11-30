@@ -2043,6 +2043,7 @@ function swiperActiveIndex(swiper) {
                 .appendTo($cell);
 
             $cell.attr('aria-label', label);
+            if (key === current) $cell.attr('aria-current', state.monthOnly ? 'true' : 'date');
             if (!enabled) {
                 $cell.attr('aria-disabled', 'true');
                 continue;
@@ -2050,7 +2051,6 @@ function swiperActiveIndex(swiper) {
 
             var focused = key === format(date, state.monthOnly);
             $cell.attr({ 'data-dp-date': key, tabindex: focused ? '0' : '-1', 'aria-selected': String(selected) });
-            if (key === current) $cell.attr('aria-current', state.monthOnly ? 'true' : 'date');
             if (!state.monthOnly && selected) {
                 var prev = format(new Date(item.getFullYear(), item.getMonth(), item.getDate() - 1), false);
                 var next = format(new Date(item.getFullYear(), item.getMonth(), item.getDate() + 1), false);
@@ -2064,7 +2064,20 @@ function swiperActiveIndex(swiper) {
         if (focusDate) focusCalendar(state);
     }
 
+    function countOption($trigger, attribute, fallback) {
+        var value = $trigger.attr(attribute);
+        return /^\d+$/.test(value) ? Number(value) : fallback;
+    }
+
+    function canApply(state) {
+        var count = state.draft.length;
+        if (!state.multi) return count === 1;
+        return count >= countOption(state.$trigger, 'data-dp-min-count', 0) &&
+            count <= countOption(state.$trigger, 'data-dp-max-count', Infinity);
+    }
+
     function renderSelection(state) {
+        if (state.$apply) state.$apply.prop('disabled', !canApply(state));
         if (!state.multi) return;
         state.$count.text((state.popup && state.lang === 'ko' ? '총 ' : '') + state.draft.length + (state.lang === 'ko' ? '일' : ''));
         state.$list.empty();
@@ -2098,13 +2111,16 @@ function swiperActiveIndex(swiper) {
     function select(state, key) {
         if (!state.multi) {
             state.draft = [key];
-            close(state, true);
-            return;
+            if (!state.confirmSelection) {
+                close(state, true);
+                return;
+            }
+        } else {
+            var index = $.inArray(key, state.draft);
+            if (index === -1) state.draft.push(key);
+            else state.draft.splice(index, 1);
+            state.draft.sort();
         }
-        var index = $.inArray(key, state.draft);
-        if (index === -1) state.draft.push(key);
-        else state.draft.splice(index, 1);
-        state.draft.sort();
         render(state, true);
         renderSelection(state);
     }
@@ -2177,6 +2193,7 @@ function swiperActiveIndex(swiper) {
             handlePopupKey(state, event);
         }).on('click', function (event) {
             event.work24DatepickerInside = true;
+            if (state.popup && event.target === this) close(state, false);
         }).on('click', '[data-dp-date]', function () {
             state.cursor = parse($(this).attr('data-dp-date'), state.monthOnly);
             select(state, $(this).attr('data-dp-date'));
@@ -2194,8 +2211,10 @@ function swiperActiveIndex(swiper) {
             render(state, false);
         }).on('click', '[data-dp-action]', function () {
             var action = $(this).attr('data-dp-action');
-            if (action === 'close' || action === 'apply') {
-                close(state, action === 'apply');
+            if (action === 'close') {
+                close(state, false);
+            } else if (action === 'apply') {
+                if (canApply(state)) close(state, true);
             } else if (action === 'remove' || action === 'reset') {
                 var index = state.$list.find('button').index(this);
                 var value = $(this).attr('data-dp-remove');
@@ -2216,6 +2235,9 @@ function swiperActiveIndex(swiper) {
     }
 
     function open(state) {
+        state.mobile = window.matchMedia ? window.matchMedia('(max-width: 768px)').matches : $(window).width() <= 768;
+        state.confirmSelection = state.multi || state.mobile;
+        state.$apply = null;
         var words = state.words;
         var now = new Date();
         state.today = new Date(now.getFullYear(), now.getMonth(), state.monthOnly ? 1 : now.getDate());
@@ -2238,7 +2260,8 @@ function swiperActiveIndex(swiper) {
             '<section class="full_pop large w24dp_dialog w24dp_popup" role="dialog" aria-modal="true">' :
             '<div class="w24dp_dialog" role="dialog">')
             .attr({ id: id, lang: state.lang, 'aria-label': state.label })
-            .toggleClass('w24dp_month_dialog', state.monthOnly).appendTo(state.$layer);
+            .toggleClass('w24dp_month_dialog', state.monthOnly)
+            .toggleClass('w24dp_mobile', state.mobile).appendTo(state.$layer);
         var $content = state.$dialog;
         if (state.popup) {
             state.$layer.addClass('w24dp_popup_layer');
@@ -2305,6 +2328,9 @@ function swiperActiveIndex(swiper) {
             state.$today.appendTo($footer);
             $('<span>').text(format(state.today, state.monthOnly)).appendTo($footer);
             button(words.close, 'close').appendTo($footer);
+            if (state.confirmSelection && !state.multi) {
+                state.$apply = button(words.apply, 'apply').appendTo($footer);
+            }
         }
 
         if (state.multi) {
@@ -2319,8 +2345,8 @@ function swiperActiveIndex(swiper) {
             state.$reset = button(words.reset, 'reset').prepend($('<span aria-hidden="true">').text('⟲ '))
                 .appendTo(state.popup ? $summary : $actions);
             if (state.popup) button(words.close, 'close').addClass('btn big type01 closed').appendTo($actions);
-            var $apply = button(words.apply, 'apply').appendTo($actions);
-            if (state.popup) $apply.addClass('btn big type01 fill');
+            state.$apply = button(words.apply, 'apply').appendTo($actions);
+            if (state.popup) state.$apply.addClass('btn big type01 fill');
         }
 
         active = state;
@@ -2343,20 +2369,17 @@ function swiperActiveIndex(swiper) {
                 close(state, false);
                 return;
             }
-            if (active && active.multi) {
-                focusCalendar(active);
-                return;
-            }
             if (active) close(active, false, false);
             if (!state.$display.prop('disabled')) open(state);
         }).on('keydown.work24Datepicker', trigger, function (event) {
             if (active && active.$trigger[0] === this) handlePopupKey(active, event);
-        }).on('click.work24Datepicker focusin.work24Datepicker', function (event) {
-            if (!active || active.multi || event.work24DatepickerInside) return;
+        }).on('click.work24Datepicker', function (event) {
+            if (!active || event.work24DatepickerInside) return;
             var target = event.target;
             if (target === active.$trigger[0] || $.contains(active.$trigger[0], target) ||
                 target === active.$dialog[0] || $.contains(active.$dialog[0], target)) return;
-            close(active, false, false);
+            var focused = document.activeElement;
+            close(active, false, focused === document.body || $.contains(active.$dialog[0], focused));
         });
     });
 })(jQuery);
