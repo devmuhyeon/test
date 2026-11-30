@@ -338,7 +338,7 @@
         <h2>API</h2>
         <h3>동적 폼 초기화</h3><pre><code>HpDateLip.init(document);</code></pre>
         <h3>공휴일 등록</h3><pre><code>HpDateLip.holidays = ['2026-12-25'];</code></pre>
-        <h3>값 변경 이벤트</h3><pre><code>$(document).on('work24datepicker:change', '[w24-picker]', function (event, value) {
+        <h3>값 변경 이벤트</h3><pre><code>jQuery(document).on('work24datepicker:change', '[w24-picker]', function (event, value) {
     console.log(value);
 });</code></pre>
         <p>단일 날짜·월은 문자열, 다중 날짜·근무일은 배열을 이벤트로 전달합니다. 다중 선택의 폼 전송값은 쉼표로 구분한 hidden input입니다.</p>

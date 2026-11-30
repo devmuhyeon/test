@@ -131,8 +131,8 @@ PC 단일 날짜는 날짜 선택 즉시 반영하고 닫힙니다. 그 외 유�
 페이지가 준비되면 기존 버튼을 자동 초기화합니다. AJAX로 폼을 추가하면 삽입 직후 `HpDateLip.init(폼요소)`를 호출하세요. 같은 영역에 여러 번 호출해도 같은 버튼의 인스턴스를 재사용합니다. `HpDateLip.init(root)`는 초기화된 인스턴스 배열을 반환합니다. `HpDateLip.get(button)`은 해당 버튼의 인스턴스를 반환하며, 기존 인스턴스가 없으면 초기화합니다. 연결할 기존 텍스트 input이 없으면 `null`을 반환합니다.
 
 ```js
-var pickerA = HpDateLip.get($('#dateA')[0]);
-var pickerB = HpDateLip.get($('#dateB')[0]);
+var pickerA = HpDateLip.get(jQuery('#dateA')[0]);
+var pickerB = HpDateLip.get(jQuery('#dateB')[0]);
 ```
 
 각 인스턴스는 설정, 선택값 및 임시 선택 상태를 독립적으로 관리합니다. `open()`, `close(false)`, `reset()`으로 개별 객체를 제어할 수 있습니다. 화면에 표시되는 팝업은 기존 동작대로 한 번에 하나입니다. 기존 `work24datepicker:change` 이벤트는 유지됩니다. `$.w24picker` 전역 확장은 제거되었습니다.

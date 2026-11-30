@@ -1,5 +1,5 @@
 /* w24picker v2.0.0 | HpDateLip | 고용24 PC·MO 공통 데이트피커 | jQuery 3.6.1 */
-;(function (window, $) {
+;(function (window, jQuery) {
     'use strict';
 
     if (window.HpDateLip) return;
@@ -44,9 +44,9 @@
     };
 
     HpDateLip.button = function (text, action, label) {
-        var $button = $('<button type="button">').attr('w24-picker-action', action).text(text);
-        if (label) $button.attr('aria-label', label);
-        return $button;
+        var jqButton = jQuery('<button type="button">').attr('w24-picker-action', action).text(text);
+        if (label) jqButton.attr('aria-label', label);
+        return jqButton;
     };
 
     var legacyOptionNames = {
@@ -60,30 +60,30 @@
         'max': 'max-count'
     };
 
-    HpDateLip.dateOption = function ($trigger, name) {
-        var value = $trigger.attr('w24-picker-' + name);
+    HpDateLip.dateOption = function (jqTrigger, name) {
+        var value = jqTrigger.attr('w24-picker-' + name);
         if (value !== undefined) return value;
 
         var legacyName = legacyOptionNames[name] || name;
-        value = $trigger.attr('w24-date-' + legacyName);
-        return value === undefined ? $trigger.attr('data-dp-' + legacyName) : value;
+        value = jqTrigger.attr('w24-date-' + legacyName);
+        return value === undefined ? jqTrigger.attr('data-dp-' + legacyName) : value;
     };
 
-    HpDateLip.dateList = function ($trigger, attribute) {
-        var raw = HpDateLip.dateOption($trigger, attribute) || '';
-        return $.grep(raw.split(/[,\s]+/), function (value) { return !!HpDateLip.parse(value, false); });
+    HpDateLip.dateList = function (jqTrigger, attribute) {
+        var raw = HpDateLip.dateOption(jqTrigger, attribute) || '';
+        return jQuery.grep(raw.split(/[,\s]+/), function (value) { return !!HpDateLip.parse(value, false); });
     };
 
-    HpDateLip.buildHolidays = function ($trigger) {
+    HpDateLip.buildHolidays = function (jqTrigger) {
         var holidays = {};
-        var dates = ($.isArray(HpDateLip.holidays) ? HpDateLip.holidays : []).concat(
-            HpDateLip.dateList($trigger, 'holidays'),
-            HpDateLip.dateList($trigger, 'holiday-add')
+        var dates = (jQuery.isArray(HpDateLip.holidays) ? HpDateLip.holidays : []).concat(
+            HpDateLip.dateList(jqTrigger, 'holidays'),
+            HpDateLip.dateList(jqTrigger, 'holiday-add')
         );
-        $.each(dates, function (_, value) {
+        jQuery.each(dates, function (_, value) {
             if (HpDateLip.parse(value, false)) holidays[value] = true;
         });
-        $.each(HpDateLip.dateList($trigger, 'holiday-exclude'), function (_, value) {
+        jQuery.each(HpDateLip.dateList(jqTrigger, 'holiday-exclude'), function (_, value) {
             delete holidays[value];
         });
         return holidays;
@@ -111,14 +111,14 @@
         return null;
     };
 
-    HpDateLip.configuredYear = function ($trigger, attribute) {
-        var value = HpDateLip.dateOption($trigger, attribute);
+    HpDateLip.configuredYear = function (jqTrigger, attribute) {
+        var value = HpDateLip.dateOption(jqTrigger, attribute);
         return /^[1-9]\d{3}$/.test(value) ? Number(value) : null;
     };
 
-    HpDateLip.yearBounds = function ($trigger) {
-        var min = HpDateLip.configuredYear($trigger, 'min-year');
-        var max = HpDateLip.configuredYear($trigger, 'max-year');
+    HpDateLip.yearBounds = function (jqTrigger) {
+        var min = HpDateLip.configuredYear(jqTrigger, 'min-year');
+        var max = HpDateLip.configuredYear(jqTrigger, 'max-year');
         return min && max && min > max ? { min: null, max: null } : { min: min, max: max };
     };
 
@@ -133,108 +133,108 @@
         var state = this;
         var range = HpDateLip.yearOptions(state.years, year);
         var key = range.min + ':' + range.max;
-        if (state.$year.data('yearRange') !== key) {
-            state.$year.empty().data('yearRange', key);
+        if (state.jqYear.data('yearRange') !== key) {
+            state.jqYear.empty().data('yearRange', key);
             for (var optionYear = range.min; optionYear <= range.max; optionYear++) {
-                $('<option>').val(optionYear).text(optionYear + (state.lang === 'ko' ? '년' : '')).appendTo(state.$year);
+                jQuery('<option>').val(optionYear).text(optionYear + (state.lang === 'ko' ? '년' : '')).appendTo(state.jqYear);
             }
         }
-        state.$year.val(year);
+        state.jqYear.val(year);
     };
 
     HpDateLip.isMobile = function () {
-        return $('link[rel~="stylesheet"]').filter(function () {
-            return /(?:^|\/)w24picker_mo\.css(?:[?#].*)?$/i.test($(this).attr('href') || '');
+        return jQuery('link[rel~="stylesheet"]').filter(function () {
+            return /(?:^|\/)w24picker_mo\.css(?:[?#].*)?$/i.test(jQuery(this).attr('href') || '');
         }).length > 0;
     };
 
-    HpDateLip.countInput = function ($trigger) {
-        var selector = HpDateLip.dateOption($trigger, 'count');
-        if (!selector) return $();
-        var $scope = $trigger.closest('[w24-picker-scope], [w24-date-scope], [data-dp-scope]');
-        if (!$scope.length) $scope = $trigger.closest('form');
+    HpDateLip.countInput = function (jqTrigger) {
+        var selector = HpDateLip.dateOption(jqTrigger, 'count');
+        if (!selector) return jQuery();
+        var jqScope = jqTrigger.closest('[w24-picker-scope], [w24-date-scope], [data-dp-scope]');
+        if (!jqScope.length) jqScope = jqTrigger.closest('form');
         try {
-            if ($scope.length) return $scope.find(selector).filter('input').first();
-            if (/^#[\w-]+$/.test(selector)) return $(document.getElementById(selector.slice(1))).filter('input');
+            if (jqScope.length) return jqScope.find(selector).filter('input').first();
+            if (/^#[\w-]+$/.test(selector)) return jQuery(document.getElementById(selector.slice(1))).filter('input');
         } catch (error) {
             // A malformed selector must not stop initialization of the page.
         }
-        return $();
+        return jQuery();
     };
 
     function HpDateLip(element, options) {
         if (!(this instanceof HpDateLip)) return HpDateLip.get(element, options);
-        var $trigger = $(element).first();
-        if (!$trigger.is(trigger)) throw new TypeError('HpDateLip requires a picker button.');
-        var existing = $trigger.data('HpDateLip');
+        var jqTrigger = jQuery(element).first();
+        if (!jqTrigger.is(trigger)) throw new TypeError('HpDateLip requires a picker button.');
+        var existing = jqTrigger.data('HpDateLip');
         if (existing) return existing;
-        var $display = $trigger.prev('input[type="text"], input:not([type])');
-        if (!$display.length) throw new TypeError('HpDateLip requires an existing text input.');
+        var jqDisplay = jqTrigger.prev('input[type="text"], input:not([type])');
+        if (!jqDisplay.length) throw new TypeError('HpDateLip requires an existing text input.');
         var state = this;
         state.id = ++HpDateLip._nextId;
         state.namespace = '.HpDateLip' + state.id;
         state.isOpen = false;
-        var mode = $trigger.attr('w24-picker');
-        if (mode === undefined) mode = $trigger.attr('w24-datepicker');
-        if (mode === undefined) mode = $trigger.attr('w24-date-picker');
-        if (mode === undefined) mode = $trigger.attr('data-work24-datepicker');
+        var mode = jqTrigger.attr('w24-picker');
+        if (mode === undefined) mode = jqTrigger.attr('w24-datepicker');
+        if (mode === undefined) mode = jqTrigger.attr('w24-date-picker');
+        if (mode === undefined) mode = jqTrigger.attr('data-work24-datepicker');
         if (mode === 'multiple') mode = 'multi';
         if (mode !== 'month' && mode !== 'multi' && mode !== 'workday') mode = 'day';
         var workday = mode === 'workday';
         var mobile = options && typeof options.mobile === 'boolean' ? options.mobile : HpDateLip.isMobile();
         var multi = mode === 'multi' || workday;
 
-        var lang = HpDateLip.dateOption($trigger, 'lang') === 'en' ? 'en' : 'ko';
-        var $name = $trigger.children('.blind').first();
-        var authoredName = $trigger.attr('aria-label') || $trigger.attr('aria-labelledby');
-        var buttonText = ($name.length ? $name : $trigger).text().replace(/\s+/g, ' ').trim();
-        var label = $trigger.attr('aria-label') || buttonText;
-        label = label || $trigger.attr('title');
-        if ($display.attr('title') && label) label = $display.attr('title') + ' ' + label;
+        var lang = HpDateLip.dateOption(jqTrigger, 'lang') === 'en' ? 'en' : 'ko';
+        var jqName = jqTrigger.children('.blind').first();
+        var authoredName = jqTrigger.attr('aria-label') || jqTrigger.attr('aria-labelledby');
+        var buttonText = (jqName.length ? jqName : jqTrigger).text().replace(/\s+/g, ' ').trim();
+        var label = jqTrigger.attr('aria-label') || buttonText;
+        label = label || jqTrigger.attr('title');
+        if (jqDisplay.attr('title') && label) label = jqDisplay.attr('title') + ' ' + label;
 
-        var $field = $trigger.parent('.box_ipt, .w24dp_field');
-        if (!$field.length) {
-            $display.add($trigger).wrapAll('<div class="w24dp_field">');
-            $field = $trigger.parent();
+        var jqField = jqTrigger.parent('.box_ipt, .w24dp_field');
+        if (!jqField.length) {
+            jqDisplay.add(jqTrigger).wrapAll('<div class="w24dp_field">');
+            jqField = jqTrigger.parent();
         }
-        $field.toggleClass('w24dp_field_wide', multi);
-        var $value = multi ? $('<input type="hidden">') : $display;
-        var disableWeekends = HpDateLip.dateOption($trigger, 'skip-weekends');
-        var displayName = $display.attr('name');
-        var name = displayName || HpDateLip.dateOption($trigger, 'name');
-        var initial = HpDateLip.dateOption($trigger, 'value');
+        jqField.toggleClass('w24dp_field_wide', multi);
+        var jqValue = multi ? jQuery('<input type="hidden">') : jqDisplay;
+        var disableWeekends = HpDateLip.dateOption(jqTrigger, 'skip-weekends');
+        var displayName = jqDisplay.attr('name');
+        var name = displayName || HpDateLip.dateOption(jqTrigger, 'name');
+        var initial = HpDateLip.dateOption(jqTrigger, 'value');
         var hasInitial = initial !== undefined;
-        if (initial === undefined) initial = $display.val();
+        if (initial === undefined) initial = jqDisplay.val();
         if (name && multi) {
-            $display.removeAttr('name');
-            $value.attr('name', name).prop('disabled', $display.prop('disabled')).insertAfter($trigger);
-            if ($display.attr('form')) $value.attr('form', $display.attr('form'));
+            jqDisplay.removeAttr('name');
+            jqValue.attr('name', name).prop('disabled', jqDisplay.prop('disabled')).insertAfter(jqTrigger);
+            if (jqDisplay.attr('form')) jqValue.attr('form', jqDisplay.attr('form'));
             new MutationObserver(function () {
-                $value.prop('disabled', $display.prop('disabled'));
-            }).observe($display[0], { attributes: true, attributeFilter: ['disabled'] });
+                jqValue.prop('disabled', jqDisplay.prop('disabled'));
+            }).observe(jqDisplay[0], { attributes: true, attributeFilter: ['disabled'] });
         } else if (name && !displayName) {
-            $display.attr('name', name);
+            jqDisplay.attr('name', name);
         }
 
-        var years = HpDateLip.yearBounds($trigger);
-        var monthSetting = HpDateLip.dateOption($trigger, 'month');
+        var years = HpDateLip.yearBounds(jqTrigger);
+        var monthSetting = HpDateLip.dateOption(jqTrigger, 'month');
         var absoluteMonth = HpDateLip.parse(monthSetting, true);
-        var fixedYear = absoluteMonth ? absoluteMonth.getFullYear() : HpDateLip.configuredYear($trigger, 'year');
+        var fixedYear = absoluteMonth ? absoluteMonth.getFullYear() : HpDateLip.configuredYear(jqTrigger, 'year');
         var fixedMonth = absoluteMonth ? absoluteMonth.getMonth() :
             (/^(0?[1-9]|1[0-2])$/.test(monthSetting) ? Number(monthSetting) - 1 : null);
         if (mode === 'month' && !years.min && !years.max) years = { min: 1950, max: 2050 };
         if (fixedYear) years = { min: fixedYear, max: fixedYear };
-        $.extend(state, {
-            $trigger: $trigger, $display: $display, $field: $field, $value: $value, mode: mode, lang: lang, words: languages[lang],
+        jQuery.extend(state, {
+            jqTrigger: jqTrigger, jqDisplay: jqDisplay, jqField: jqField, jqValue: jqValue, mode: mode, lang: lang, words: languages[lang],
             monthOnly: mode === 'month', multi: multi,
-            $countTarget: multi ? HpDateLip.countInput($trigger) : $(),
+            jqCountTarget: multi ? HpDateLip.countInput(jqTrigger) : jQuery(),
             years: years,
             min: new Date(years.min || 1000, 0, 1), max: new Date(years.max || 9999, 11, 31),
             fixedYear: fixedYear, fixedMonth: fixedMonth,
             disableWeekends: disableWeekends === undefined ? workday : disableWeekends === 'true',
             mobile: mobile,
             popup: workday,
-            holidays: HpDateLip.buildHolidays($trigger),
+            holidays: HpDateLip.buildHolidays(jqTrigger),
             label: label || languages[lang][mode], authoredName: authoredName
         });
 
@@ -243,38 +243,38 @@
             state.max = new Date(state.max.getFullYear(), fixedMonth + 1, 0);
         }
 
-        $trigger.data('HpDateLip', state).attr({
+        jqTrigger.data('HpDateLip', state).attr({
             'aria-haspopup': 'dialog', 'aria-expanded': 'false', lang: lang
         });
 
-        $trigger.addClass('btn_calendar');
-        if (!$trigger.attr('type')) $trigger.attr('type', 'button');
-        $field.addClass('w24dp_field');
-        $display.addClass('w24dp_display');
-        if (!$display.attr('placeholder')) {
-            $display.attr('placeholder', mode === 'month' ? 'YYYY-MM' : 'YYYY-MM-DD');
+        jqTrigger.addClass('btn_calendar');
+        if (!jqTrigger.attr('type')) jqTrigger.attr('type', 'button');
+        jqField.addClass('w24dp_field');
+        jqDisplay.addClass('w24dp_display');
+        if (!jqDisplay.attr('placeholder')) {
+            jqDisplay.attr('placeholder', mode === 'month' ? 'YYYY-MM' : 'YYYY-MM-DD');
         }
-        var inputId = $display.attr('id');
-        var hasLabel = $display.closest('label').length || (inputId && $('label').filter(function () {
+        var inputId = jqDisplay.attr('id');
+        var hasLabel = jqDisplay.closest('label').length || (inputId && jQuery('label').filter(function () {
             return this.htmlFor === inputId;
         }).length);
-        if (!hasLabel && !$display.attr('aria-label') && !$display.attr('aria-labelledby') && !$display.attr('title')) {
-            $display.attr('aria-label', state.label);
+        if (!hasLabel && !jqDisplay.attr('aria-label') && !jqDisplay.attr('aria-labelledby') && !jqDisplay.attr('title')) {
+            jqDisplay.attr('aria-label', state.label);
         }
         var initialValues = String(initial || '').trim().split(/\s*,\s*/);
-        var values = $.grep(initialValues, function (value, index) {
+        var values = jQuery.grep(initialValues, function (value, index) {
             var date = HpDateLip.parse(value, state.monthOnly);
-            return date && state.canSelect(date) && $.inArray(value, initialValues) === index;
+            return date && state.canSelect(date) && jQuery.inArray(value, initialValues) === index;
         }).sort();
         if (state.multi || values.length || hasInitial) {
             state.setValue(state.multi ? values : values.slice(0, 1));
         } else {
             state.updateTriggerName();
         }
-        state.initialValue = state.$value.val();
+        state.initialValue = state.jqValue.val();
         state.initialRestriction = state.disableWeekends;
         state.validateInput();
-        $display.on('input' + state.namespace + ' change' + state.namespace, function () {
+        jqDisplay.on('input' + state.namespace + ' change' + state.namespace, function () {
             state.validateInput();
             state.updateTriggerName();
         });
@@ -288,14 +288,14 @@
             text += state.lang === 'ko' ? ' 외 ' + (values.length - 1) + '일' : ' + ' + (values.length - 1) + ' more';
         }
         state.displaySummary = text;
-        state.$display.val(text);
-        if (state.multi) state.$display[0].setCustomValidity(state.validCount(values.length) ? '' : state.countMessage());
+        state.jqDisplay.val(text);
+        if (state.multi) state.jqDisplay[0].setCustomValidity(state.validCount(values.length) ? '' : state.countMessage());
         state.updateTriggerName();
         if (state.multi) {
             state.summaryValues = values.join(',');
-            state.$value.val(state.summaryValues);
+            state.jqValue.val(state.summaryValues);
         }
-        state.$countTarget.val(values.length);
+        state.jqCountTarget.val(values.length);
     };
 
     HpDateLip.prototype.validateInput = function () {
@@ -304,19 +304,19 @@
             state.syncTypedDates();
             return;
         }
-        var value = state.$display.val();
+        var value = state.jqDisplay.val();
         var date = HpDateLip.parse(value, state.monthOnly);
         var hint = state.monthOnly ? 'YYYY-MM' : 'YYYY-MM-DD';
         var message = state.lang === 'ko' ? '선택 가능한 값을 입력해 주세요. ' : 'Enter an available value. ';
-        state.$display[0].setCustomValidity(!value || (date && state.canSelect(date)) ? '' : message + hint);
+        state.jqDisplay[0].setCustomValidity(!value || (date && state.canSelect(date)) ? '' : message + hint);
     };
 
     HpDateLip.prototype.syncTypedDates = function () {
         var state = this;
-        var text = state.$display.val().trim();
-        if (state.$display.val() === state.displaySummary) text = state.summaryValues;
+        var text = state.jqDisplay.val().trim();
+        if (state.jqDisplay.val() === state.displaySummary) text = state.summaryValues;
         var entries = text ? text.split(/\s*,\s*/) : [];
-        var values = $.grep(entries, function (entry) {
+        var values = jQuery.grep(entries, function (entry) {
             var date = HpDateLip.parse(entry, false);
             return date && state.canSelect(date);
         });
@@ -325,27 +325,27 @@
             '선택할 수 있는 날짜를 YYYY-MM-DD 형식으로 입력하고 쉼표로 구분해 주세요.' :
             'Enter selectable dates in YYYY-MM-DD format, separated by commas.';
 
-        var unique = valid ? $.grep(values, function (entry, index) {
-            return $.inArray(entry, values) === index;
+        var unique = valid ? jQuery.grep(values, function (entry, index) {
+            return jQuery.inArray(entry, values) === index;
         }).sort() : [];
         if (valid && !state.validCount(unique.length)) {
             valid = false;
             message = state.countMessage();
         }
-        state.$display[0].setCustomValidity(valid ? '' : message);
+        state.jqDisplay[0].setCustomValidity(valid ? '' : message);
         var value = valid ? unique.join(',') : '';
-        if (state.$value.val() !== value) state.$value.val(value).trigger('change');
+        if (state.jqValue.val() !== value) state.jqValue.val(value).trigger('change');
         var count = String(valid ? unique.length : 0);
-        if (state.$countTarget.length && state.$countTarget.val() !== count) {
-            state.$countTarget.val(count).trigger('change');
+        if (state.jqCountTarget.length && state.jqCountTarget.val() !== count) {
+            state.jqCountTarget.val(count).trigger('change');
         }
     };
 
     HpDateLip.prototype.updateTriggerName = function () {
         var state = this;
         if (state.authoredName) return;
-        var text = state.$display.val();
-        state.$trigger.attr('aria-label', text ? state.label + ' ' + text : state.label);
+        var text = state.jqDisplay.val();
+        state.jqTrigger.attr('aria-label', text ? state.label + ' ' + text : state.label);
     };
 
     HpDateLip.describe = function (state, date) {
@@ -363,15 +363,15 @@
     HpDateLip.prototype.position = function () {
         var state = this;
         if (state.modal) return;
-        var rect = state.$field[0].getBoundingClientRect();
-        var width = state.$dialog.outerWidth();
-        var height = state.$dialog.outerHeight();
+        var rect = state.jqField[0].getBoundingClientRect();
+        var width = state.jqDialog.outerWidth();
+        var height = state.jqDialog.outerHeight();
         var left = Math.max(8, Math.min(rect.left, document.documentElement.clientWidth - width - 8));
         var top = rect.bottom + 4;
         if (top + height > document.documentElement.clientHeight - 8) {
             top = Math.max(8, rect.top - height - 4);
         }
-        state.$dialog.css({ left: left, top: top });
+        state.jqDialog.css({ left: left, top: top });
     };
 
     HpDateLip.prototype.clamp = function (date) {
@@ -388,8 +388,8 @@
 
     HpDateLip.prototype.focusCalendar = function () {
         var state = this;
-        var $date = state.$body.find('[tabindex="0"]');
-        var target = ($date.length ? $date : state.$dialog.find('[w24-picker-action="close"]'))[0];
+        var jqDate = state.jqBody.find('[tabindex="0"]');
+        var target = (jqDate.length ? jqDate : state.jqDialog.find('[w24-picker-action="close"]'))[0];
         if (target) target.focus();
     };
 
@@ -421,59 +421,59 @@
         var start = new Date(year, month, 1).getDay();
         var period = state.monthOnly ? String(year) + (state.lang === 'ko' ? '년' : '') :
             HpDateLip.describe({ words: words, lang: state.lang, monthOnly: true }, date);
-        if (state.$heading.text() !== period) state.$heading.text(period);
+        if (state.jqHeading.text() !== period) state.jqHeading.text(period);
 
         state.updateYearOptions(year);
-        state.$month.val(month);
+        state.jqMonth.val(month);
         var step = state.monthOnly || state.fixedMonth !== null ? 12 : 1;
-        state.$prev.prop('disabled', HpDateLip.moveMonth(date, -step).getFullYear() < state.min.getFullYear());
-        state.$next.prop('disabled', HpDateLip.moveMonth(date, step).getFullYear() > state.max.getFullYear());
+        state.jqPrev.prop('disabled', HpDateLip.moveMonth(date, -step).getFullYear() < state.min.getFullYear());
+        state.jqNext.prop('disabled', HpDateLip.moveMonth(date, step).getFullYear() > state.max.getFullYear());
         var current = HpDateLip.format(state.today, state.monthOnly);
-        state.$today.prop('disabled', state.todayButtonDisabled(date));
+        state.jqToday.prop('disabled', state.todayButtonDisabled(date));
 
-        state.$body.empty();
+        state.jqBody.empty();
         var cursorKey = HpDateLip.format(date, state.monthOnly);
         var lastDay = new Date(year, month + 1, 0).getDate();
-        var $row;
+        var jqRow;
         for (var i = 0; i < count; i++) {
-            if (i % columns === 0) $row = $('<tr>').appendTo(state.$body);
+            if (i % columns === 0) jqRow = jQuery('<tr>').appendTo(state.jqBody);
             var item = state.monthOnly ? new Date(year, i, 1) : new Date(year, month, i - start + 1);
             var key = HpDateLip.format(item, state.monthOnly);
             var inPeriod = state.monthOnly || item.getMonth() === month;
-            var $cell = $('<td>').appendTo($row);
+            var jqCell = jQuery('<td>').appendTo(jqRow);
             if (!inPeriod) continue;
 
             var enabled = state.canSelect(item);
-            var selected = enabled && $.inArray(key, state.draft) !== -1;
+            var selected = enabled && jQuery.inArray(key, state.draft) !== -1;
             var label = state.monthOnly && state.lang === 'en' ? words.months[i].slice(0, 3) + ' ' + year : HpDateLip.describe(state, item);
-            $('<span class="w24dp_date">')
+            jQuery('<span class="w24dp_date">')
                 .text(state.monthOnly ? (state.lang === 'ko' ? words.months[i] : words.months[i].slice(0, 3)) : (state.popup ? HpDateLip.pad(item.getDate()) : item.getDate()))
-                .appendTo($cell);
+                .appendTo(jqCell);
 
-            $cell.attr('aria-label', label);
-            if (key === current) $cell.attr('aria-current', state.monthOnly ? 'true' : 'date');
+            jqCell.attr('aria-label', label);
+            if (key === current) jqCell.attr('aria-current', state.monthOnly ? 'true' : 'date');
             if (!enabled) {
-                $cell.attr('aria-disabled', 'true');
+                jqCell.attr('aria-disabled', 'true');
                 continue;
             }
 
             var focused = key === cursorKey;
-            $cell.attr({ 'w24-picker-date': key, tabindex: focused ? '0' : '-1', 'aria-selected': String(selected) });
+            jqCell.attr({ 'w24-picker-date': key, tabindex: focused ? '0' : '-1', 'aria-selected': String(selected) });
             if (!state.monthOnly && selected) {
                 var prev = HpDateLip.format(new Date(item.getFullYear(), item.getMonth(), item.getDate() - 1), false);
                 var next = HpDateLip.format(new Date(item.getFullYear(), item.getMonth(), item.getDate() + 1), false);
-                $cell.toggleClass('w24dp_joined_prev', i % columns !== 0 &&
-                    item.getDate() > 1 && $.inArray(prev, state.draft) !== -1);
-                $cell.toggleClass('w24dp_joined_next', i % columns !== columns - 1 && item.getDate() < lastDay &&
-                    $.inArray(next, state.draft) !== -1);
+                jqCell.toggleClass('w24dp_joined_prev', i % columns !== 0 &&
+                    item.getDate() > 1 && jQuery.inArray(prev, state.draft) !== -1);
+                jqCell.toggleClass('w24dp_joined_next', i % columns !== columns - 1 && item.getDate() < lastDay &&
+                    jQuery.inArray(next, state.draft) !== -1);
             }
         }
 
         if (focusDate) state.focusCalendar();
     };
 
-    HpDateLip.countOption = function ($trigger, attribute, fallback) {
-        var value = HpDateLip.dateOption($trigger, attribute);
+    HpDateLip.countOption = function (jqTrigger, attribute, fallback) {
+        var value = HpDateLip.dateOption(jqTrigger, attribute);
         return /^\d+$/.test(value) ? Number(value) : fallback;
     };
 
@@ -484,51 +484,51 @@
 
     HpDateLip.prototype.validCount = function (count) {
         var state = this;
-        return count >= HpDateLip.countOption(state.$trigger, 'min', 0) &&
-            count <= HpDateLip.countOption(state.$trigger, 'max', Infinity);
+        return count >= HpDateLip.countOption(state.jqTrigger, 'min', 0) &&
+            count <= HpDateLip.countOption(state.jqTrigger, 'max', Infinity);
     };
 
     HpDateLip.prototype.countMessage = function () {
         var state = this;
-        var min = HpDateLip.countOption(state.$trigger, 'min', 0);
-        var max = HpDateLip.countOption(state.$trigger, 'max', Infinity);
+        var min = HpDateLip.countOption(state.jqTrigger, 'min', 0);
+        var max = HpDateLip.countOption(state.jqTrigger, 'max', Infinity);
         return state.lang === 'ko' ? '최소 ' + min + '일' + (isFinite(max) ? ', 최대 ' + max + '일' : '') + ' 선택' :
             'Select at least ' + min + (isFinite(max) ? ' and at most ' + max : '') + ' dates';
     };
 
     HpDateLip.prototype.renderSelection = function () {
         var state = this;
-        state.$apply.prop('disabled', !state.canApply());
+        state.jqApply.prop('disabled', !state.canApply());
         if (!state.multi) return;
-        state.$count.text((state.popup && state.lang === 'ko' ? '총 ' : '') + state.draft.length + (state.lang === 'ko' ? '일' : ''));
-        state.$list.empty();
-        $.each(state.draft, function (_, value) {
+        state.jqCount.text((state.popup && state.lang === 'ko' ? '총 ' : '') + state.draft.length + (state.lang === 'ko' ? '일' : ''));
+        state.jqList.empty();
+        jQuery.each(state.draft, function (_, value) {
             var label = state.lang === 'ko' ? value + ' ' + state.words.remove : state.words.remove + ' ' + value;
-            $('<li>').append($('<span>').text(value), HpDateLip.button('×', 'remove', label).attr('w24-picker-remove', value))
-                .appendTo(state.$list);
+            jQuery('<li>').append(jQuery('<span>').text(value), HpDateLip.button('×', 'remove', label).attr('w24-picker-remove', value))
+                .appendTo(state.jqList);
         });
     };
 
     HpDateLip.prototype.close = function (commit, restoreFocus) {
         var state = this;
         if (!state.isOpen) return;
-        var previous = state.$value.val();
+        var previous = state.jqValue.val();
         if (commit) state.setValue(state.draft);
         state.isOpen = false;
         if (HpDateLip.active === state) HpDateLip.active = null;
-        $(window).off(state.namespace);
-        state.$layer.remove();
+        jQuery(window).off(state.namespace);
+        state.jqLayer.remove();
         if (state.modal) {
-            state.$background.removeAttr('inert');
+            state.jqBackground.removeAttr('inert');
             if (!commit) state.disableWeekends = state.originalRestriction;
         }
-        state.$trigger.attr('aria-expanded', 'false').removeAttr('aria-controls');
-        if (restoreFocus !== false && $.contains(document, state.$trigger[0]) && !state.$trigger.is(':disabled')) state.$trigger[0].focus();
-        if (commit && previous !== state.$value.val()) {
-            state.$value.trigger('change');
-            if (state.multi) state.$display.trigger('change');
-            state.$countTarget.trigger('change');
-            state.$trigger.trigger('work24datepicker:change', [state.multi ? state.draft.slice() : state.$value.val()]);
+        state.jqTrigger.attr('aria-expanded', 'false').removeAttr('aria-controls');
+        if (restoreFocus !== false && jQuery.contains(document, state.jqTrigger[0]) && !state.jqTrigger.is(':disabled')) state.jqTrigger[0].focus();
+        if (commit && previous !== state.jqValue.val()) {
+            state.jqValue.trigger('change');
+            if (state.multi) state.jqDisplay.trigger('change');
+            state.jqCountTarget.trigger('change');
+            state.jqTrigger.trigger('work24datepicker:change', [state.multi ? state.draft.slice() : state.jqValue.val()]);
         }
     };
 
@@ -543,7 +543,7 @@
                 return;
             }
         } else {
-            var index = $.inArray(key, state.draft);
+            var index = jQuery.inArray(key, state.draft);
             if (index === -1) state.draft.push(key);
             else state.draft.splice(index, 1);
             state.draft.sort();
@@ -554,7 +554,7 @@
 
     HpDateLip.prototype.gridKey = function (event) {
         var state = this;
-        var date = HpDateLip.parse($(event.target).attr('w24-picker-date'), state.monthOnly);
+        var date = HpDateLip.parse(jQuery(event.target).attr('w24-picker-date'), state.monthOnly);
         if (!date) return;
         var code = event.which || event.keyCode;
         var step = state.monthOnly ? 4 : 7;
@@ -602,15 +602,15 @@
             event.stopPropagation();
             state.close(false);
         } else if (code === 9) {
-            var $stops = state.$dialog.find('button, select, input, [tabindex="0"]');
-            $stops = $stops.filter(':visible:not(:disabled)');
-            var index = $stops.index(document.activeElement);
-            var next = index < 0 ? (event.shiftKey ? $stops.length - 1 : 0) :
-                (index + (event.shiftKey ? -1 : 1) + $stops.length) % $stops.length;
-            if (!$stops.length) return;
+            var jqStops = state.jqDialog.find('button, select, input, [tabindex="0"]');
+            jqStops = jqStops.filter(':visible:not(:disabled)');
+            var index = jqStops.index(document.activeElement);
+            var next = index < 0 ? (event.shiftKey ? jqStops.length - 1 : 0) :
+                (index + (event.shiftKey ? -1 : 1) + jqStops.length) % jqStops.length;
+            if (!jqStops.length) return;
             event.preventDefault();
             event.stopPropagation();
-            $stops[next].focus();
+            jqStops[next].focus();
         } else {
             state.gridKey(event);
         }
@@ -618,44 +618,44 @@
 
     HpDateLip.prototype.bind = function () {
         var state = this;
-        state.$layer.on('keydown' + state.namespace, function (event) {
+        state.jqLayer.on('keydown' + state.namespace, function (event) {
             state.handlePopupKey(event);
         }).on('click', function (event) {
             (event.originalEvent || event).HpDateLipInside = true;
-            if (state.modal && (event.target === this || $(event.target).is('.dimmed'))) state.close(false);
+            if (state.modal && (event.target === this || jQuery(event.target).is('.dimmed'))) state.close(false);
         }).on('click', '[w24-picker-date]', function () {
-            var key = $(this).attr('w24-picker-date');
+            var key = jQuery(this).attr('w24-picker-date');
             var date = HpDateLip.parse(key, state.monthOnly);
             if (!date || !state.canSelect(date)) return;
             state.cursor = date;
             state.select(key);
         }).on('change', '[w24-picker-restriction]', function () {
             state.disableWeekends = this.checked;
-            state.draft = $.grep(state.draft, function (key) {
+            state.draft = jQuery.grep(state.draft, function (key) {
                 return state.canSelect(HpDateLip.parse(key, false));
             });
             state.render(false);
             state.renderSelection();
         }).on('change', 'select', function () {
-            var month = state.monthOnly || state.fixedMonth !== null ? state.cursor.getMonth() : +state.$month.val();
-            var amount = ((state.fixedYear || +state.$year.val()) - state.cursor.getFullYear()) * 12 + month - state.cursor.getMonth();
+            var month = state.monthOnly || state.fixedMonth !== null ? state.cursor.getMonth() : +state.jqMonth.val();
+            var amount = ((state.fixedYear || +state.jqYear.val()) - state.cursor.getFullYear()) * 12 + month - state.cursor.getMonth();
             state.cursor = state.clamp(HpDateLip.moveMonth(state.cursor, amount));
             state.render(false);
         }).on('click', '[w24-picker-action]', function () {
-            var action = $(this).attr('w24-picker-action');
+            var action = jQuery(this).attr('w24-picker-action');
             if (action === 'close') {
                 state.close(false);
             } else if (action === 'apply') {
                 if (state.canApply()) state.close(true);
             } else if (action === 'remove' || action === 'reset') {
-                var index = state.$list.find('button').index(this);
-                var value = $(this).attr('w24-picker-remove');
-                state.draft = action === 'reset' ? [] : $.grep(state.draft, function (item) { return item !== value; });
+                var index = state.jqList.find('button').index(this);
+                var value = jQuery(this).attr('w24-picker-remove');
+                state.draft = action === 'reset' ? [] : jQuery.grep(state.draft, function (item) { return item !== value; });
                 state.render(false);
                 state.renderSelection();
                 if (action === 'remove') {
-                    var $remaining = state.$list.find('button');
-                    ($remaining.length ? $remaining.eq(Math.min(index, $remaining.length - 1)) : state.$reset).trigger('focus');
+                    var jqRemaining = state.jqList.find('button');
+                    (jqRemaining.length ? jqRemaining.eq(Math.min(index, jqRemaining.length - 1)) : state.jqReset).trigger('focus');
                 }
             } else {
                 var amount = (action === 'prev' ? -1 : 1) * (state.monthOnly || state.fixedMonth !== null ? 12 : 1);
@@ -668,15 +668,15 @@
 
     HpDateLip.prototype.open = function () {
         var state = this;
-        if (state.isOpen || state.$trigger.is(':disabled') || state.$display.is(':disabled')) return;
+        if (state.isOpen || state.jqTrigger.is(':disabled') || state.jqDisplay.is(':disabled')) return;
         if (HpDateLip.active) HpDateLip.active.close(false, false);
         var words = state.words;
         var now = new Date();
-        state.holidays = HpDateLip.buildHolidays(state.$trigger);
+        state.holidays = HpDateLip.buildHolidays(state.jqTrigger);
         state.today = new Date(now.getFullYear(), now.getMonth(), state.monthOnly ? 1 : now.getDate());
         if (state.multi) state.syncTypedDates();
         state.originalRestriction = state.disableWeekends;
-        var current = state.$value.val();
+        var current = state.jqValue.val();
         var selected = HpDateLip.parse(current, state.monthOnly);
         state.draft = state.multi ? (current ? current.split(',') : []) :
             (selected && state.canSelect(selected) ? [current] : []);
@@ -690,159 +690,159 @@
         state.modal = mobile || state.popup;
         var id = 'w24dp_dialog_' + state.id;
         while (document.getElementById(id) || document.getElementById(id + '_heading') || document.getElementById(id + '_title')) id += '_1';
-        state.$apply = $();
-        state.$layer = $('<div>').addClass(mobile ? 'm_layer' : 'w24dp_layer').appendTo('body');
-        state.$dialog = $(mobile ?
+        state.jqApply = jQuery();
+        state.jqLayer = jQuery('<div>').addClass(mobile ? 'm_layer' : 'w24dp_layer').appendTo('body');
+        state.jqDialog = jQuery(mobile ?
             (state.popup ? '<section class="popup_full in_page dvh100">' : '<div class="bottom_layer half_layer type_title">') :
             (state.popup ? '<section class="full_pop large w24dp_dialog w24dp_popup">' : '<div class="w24dp_dialog">'))
             .attr({ id: id, lang: state.lang, role: 'dialog', 'aria-label': state.label })
-            .appendTo(state.$layer);
-        if (!mobile) state.$dialog.toggleClass('w24dp_month_dialog', state.monthOnly);
-        if (state.modal) state.$dialog.attr('aria-modal', 'true');
-        var $content = state.$dialog;
+            .appendTo(state.jqLayer);
+        if (!mobile) state.jqDialog.toggleClass('w24dp_month_dialog', state.monthOnly);
+        if (state.modal) state.jqDialog.attr('aria-modal', 'true');
+        var jqContent = state.jqDialog;
         if (mobile) {
-            state.$dialog.removeAttr('aria-label').attr('aria-labelledby', id + '_title');
+            state.jqDialog.removeAttr('aria-label').attr('aria-labelledby', id + '_title');
             var title = state.mode === 'workday' ? (state.lang === 'ko' ? '근무일 선택' : 'Select workdays') : words[state.mode];
-            var $title = state.popup ? $('<h1>').appendTo($('<div class="popup_header">').appendTo($content)) :
-                $('<strong class="title">').appendTo($content);
-            $title.attr('id', id + '_title').text(title);
-            $content = $('<div>').addClass(state.popup ? 'contents_popup' : 'layer_contents').appendTo(state.$dialog);
-            if (!state.popup) $content = $('<div class="contents_area">').appendTo($content);
-            $content.addClass('w24dp_content').toggleClass('w24dp_popup', state.popup);
-            $('<div class="dimmed" aria-hidden="true">').appendTo(state.$layer);
-            state.$layer.show();
-            state.$dialog.show();
+            var jqTitle = state.popup ? jQuery('<h1>').appendTo(jQuery('<div class="popup_header">').appendTo(jqContent)) :
+                jQuery('<strong class="title">').appendTo(jqContent);
+            jqTitle.attr('id', id + '_title').text(title);
+            jqContent = jQuery('<div>').addClass(state.popup ? 'contents_popup' : 'layer_contents').appendTo(state.jqDialog);
+            if (!state.popup) jqContent = jQuery('<div class="contents_area">').appendTo(jqContent);
+            jqContent.addClass('w24dp_content').toggleClass('w24dp_popup', state.popup);
+            jQuery('<div class="dimmed" aria-hidden="true">').appendTo(state.jqLayer);
+            state.jqLayer.show();
+            state.jqDialog.show();
         } else if (state.popup) {
-            state.$layer.addClass('w24dp_popup_layer');
-            var $head = $('<div class="head">').appendTo(state.$dialog);
-            $('<h1 class="h2_sb">').attr('id', id + '_title')
-                .text(state.mode === 'workday' ? (state.lang === 'ko' ? '근무일 선택' : 'Select workdays') : words.multi).appendTo($head);
-            state.$dialog.removeAttr('aria-label').attr('aria-labelledby', id + '_title');
-            HpDateLip.button('×', 'close', words.close).addClass('closed w24dp_popup_close').appendTo(state.$dialog);
-            $content = $('<div class="cont">').appendTo(state.$dialog);
+            state.jqLayer.addClass('w24dp_popup_layer');
+            var jqHead = jQuery('<div class="head">').appendTo(state.jqDialog);
+            jQuery('<h1 class="h2_sb">').attr('id', id + '_title')
+                .text(state.mode === 'workday' ? (state.lang === 'ko' ? '근무일 선택' : 'Select workdays') : words.multi).appendTo(jqHead);
+            state.jqDialog.removeAttr('aria-label').attr('aria-labelledby', id + '_title');
+            HpDateLip.button('×', 'close', words.close).addClass('closed w24dp_popup_close').appendTo(state.jqDialog);
+            jqContent = jQuery('<div class="cont">').appendTo(state.jqDialog);
         }
         if (state.popup) {
-            var $toolbar = $('<div class="w24dp_popup_toolbar">').appendTo($content);
-            var $legend = $('<div class="w24dp_legend">').appendTo($toolbar);
-            $('<span class="w24dp_legend_available">').text(state.lang === 'ko' ? '선택 가능일' : 'Available').appendTo($legend);
-            $('<span class="w24dp_legend_disabled">').text(state.lang === 'ko' ? '선택 불가능일' : 'Unavailable').appendTo($legend);
-            var $label = $('<label class="w24dp_restriction">')
-                .text(state.lang === 'ko' ? '주말 및 공휴일 선택 제한' : 'Exclude weekends and holidays').appendTo($toolbar);
-            $('<input type="checkbox" w24-picker-restriction>').prop('checked', state.disableWeekends).appendTo($label);
+            var jqToolbar = jQuery('<div class="w24dp_popup_toolbar">').appendTo(jqContent);
+            var jqLegend = jQuery('<div class="w24dp_legend">').appendTo(jqToolbar);
+            jQuery('<span class="w24dp_legend_available">').text(state.lang === 'ko' ? '선택 가능일' : 'Available').appendTo(jqLegend);
+            jQuery('<span class="w24dp_legend_disabled">').text(state.lang === 'ko' ? '선택 불가능일' : 'Unavailable').appendTo(jqLegend);
+            var jqLabel = jQuery('<label class="w24dp_restriction">')
+                .text(state.lang === 'ko' ? '주말 및 공휴일 선택 제한' : 'Exclude weekends and holidays').appendTo(jqToolbar);
+            jQuery('<input type="checkbox" w24-picker-restriction>').prop('checked', state.disableWeekends).appendTo(jqLabel);
         }
-        var $main = $('<div class="w24dp_main">').appendTo($content);
-        var $header = $('<div class="w24dp_header">').appendTo($main);
+        var jqMain = jQuery('<div class="w24dp_main">').appendTo(jqContent);
+        var jqHeader = jQuery('<div class="w24dp_header">').appendTo(jqMain);
         var moveByYear = state.monthOnly || state.fixedMonth !== null;
         var unit = moveByYear ? words.year : words.monthField;
         var prevLabel = state.lang === 'ko' ? words.prev + ' ' + (moveByYear ? '해' : '달') : words.prev + ' ' + unit.toLowerCase();
         var nextLabel = state.lang === 'ko' ? words.next + ' ' + (moveByYear ? '해' : '달') : words.next + ' ' + unit.toLowerCase();
         var hideNavigation = state.fixedYear && moveByYear;
-        state.$prev = HpDateLip.button('‹', 'prev', prevLabel);
-        state.$next = HpDateLip.button('›', 'next', nextLabel);
-        state.$year = $('<select>').attr('aria-label', words.year);
-        state.$month = $('<select>').attr('aria-label', words.monthField);
-        if (!hideNavigation) state.$prev.appendTo($header);
+        state.jqPrev = HpDateLip.button('‹', 'prev', prevLabel);
+        state.jqNext = HpDateLip.button('›', 'next', nextLabel);
+        state.jqYear = jQuery('<select>').attr('aria-label', words.year);
+        state.jqMonth = jQuery('<select>').attr('aria-label', words.monthField);
+        if (!hideNavigation) state.jqPrev.appendTo(jqHeader);
         if (state.fixedYear) {
             var yearLabel = String(state.fixedYear) + (state.lang === 'ko' ? '년' : '');
             if (state.fixedMonth !== null) {
                 yearLabel = state.popup ? state.fixedYear + '. ' + HpDateLip.pad(state.fixedMonth + 1) :
                     yearLabel + ' ' + words.months[state.fixedMonth];
             }
-            $('<span>').text(yearLabel).appendTo($header);
+            jQuery('<span>').text(yearLabel).appendTo(jqHeader);
         } else {
-            state.$year.appendTo($header);
-            if (state.fixedMonth !== null) $('<span>').text(words.months[state.fixedMonth]).appendTo($header);
+            state.jqYear.appendTo(jqHeader);
+            if (state.fixedMonth !== null) jQuery('<span>').text(words.months[state.fixedMonth]).appendTo(jqHeader);
         }
-        if (!state.monthOnly && state.fixedMonth === null) state.$month.appendTo($header);
-        if (!hideNavigation) state.$next.appendTo($header);
-        else $header.css('justify-content', 'center');
-        state.$heading = $('<h2 class="w24dp_sr" aria-live="polite" aria-atomic="true">')
-            .attr('id', id + '_heading').appendTo($main);
+        if (!state.monthOnly && state.fixedMonth === null) state.jqMonth.appendTo(jqHeader);
+        if (!hideNavigation) state.jqNext.appendTo(jqHeader);
+        else jqHeader.css('justify-content', 'center');
+        state.jqHeading = jQuery('<h2 class="w24dp_sr" aria-live="polite" aria-atomic="true">')
+            .attr('id', id + '_heading').appendTo(jqMain);
 
-        $.each(words.months, function (month, label) {
-            $('<option>').val(month).text(label).appendTo(state.$month);
+        jQuery.each(words.months, function (month, label) {
+            jQuery('<option>').val(month).text(label).appendTo(state.jqMonth);
         });
 
-        var $grid = $('<table role="grid" class="w24dp_grid">')
-            .attr('aria-labelledby', id + '_heading').toggleClass('w24dp_month_grid', state.monthOnly).appendTo($main);
-        if (state.multi) $grid.attr('aria-multiselectable', 'true');
+        var jqGrid = jQuery('<table role="grid" class="w24dp_grid">')
+            .attr('aria-labelledby', id + '_heading').toggleClass('w24dp_month_grid', state.monthOnly).appendTo(jqMain);
+        if (state.multi) jqGrid.attr('aria-multiselectable', 'true');
         if (!state.monthOnly) {
-            var $week = $('<tr>').appendTo($('<thead>').appendTo($grid));
-            $.each(words.short, function (index, label) {
-                $('<th scope="col">').attr('aria-label', words.days[index]).text(label).appendTo($week);
+            var jqWeek = jQuery('<tr>').appendTo(jQuery('<thead>').appendTo(jqGrid));
+            jQuery.each(words.short, function (index, label) {
+                jQuery('<th scope="col">').attr('aria-label', words.days[index]).text(label).appendTo(jqWeek);
             });
         }
-        state.$body = $('<tbody>').appendTo($grid);
+        state.jqBody = jQuery('<tbody>').appendTo(jqGrid);
         if (mobile && state.popup) {
-            $legend.insertBefore($grid);
-            $label.insertAfter($grid);
-            $toolbar.remove();
+            jqLegend.insertBefore(jqGrid);
+            jqLabel.insertAfter(jqGrid);
+            jqToolbar.remove();
         }
-        state.$today = HpDateLip.button(state.monthOnly ? words.thisMonth : words.today, 'today');
+        state.jqToday = HpDateLip.button(state.monthOnly ? words.thisMonth : words.today, 'today');
         if (!state.popup && !mobile) {
-            var $footer = $('<div class="w24dp_footer">').appendTo($main);
-            state.$today.appendTo($footer);
-            $('<span>').text(HpDateLip.format(state.today, state.monthOnly)).appendTo($footer);
-            HpDateLip.button(words.close, 'close').appendTo($footer);
+            var jqFooter = jQuery('<div class="w24dp_footer">').appendTo(jqMain);
+            state.jqToday.appendTo(jqFooter);
+            jQuery('<span>').text(HpDateLip.format(state.today, state.monthOnly)).appendTo(jqFooter);
+            HpDateLip.button(words.close, 'close').appendTo(jqFooter);
             if (state.monthOnly) {
-                state.$apply = HpDateLip.button(words.apply, 'apply').appendTo($footer);
+                state.jqApply = HpDateLip.button(words.apply, 'apply').appendTo(jqFooter);
             }
         }
 
         if (state.multi) {
-            var $side = $('<div class="w24dp_side">').appendTo($content);
+            var jqSide = jQuery('<div class="w24dp_side">').appendTo(jqContent);
             var countLabel = state.popup && state.mode === 'workday' && state.lang === 'ko' ? '선택한 근무일' : words.count;
-            if (HpDateLip.dateOption(state.$trigger, 'min') || HpDateLip.dateOption(state.$trigger, 'max')) {
-                $('<p>').text(state.countMessage()).appendTo($main);
+            if (HpDateLip.dateOption(state.jqTrigger, 'min') || HpDateLip.dateOption(state.jqTrigger, 'max')) {
+                jQuery('<p>').text(state.countMessage()).appendTo(jqMain);
             }
-            var $summary = $('<div class="w24dp_summary" aria-live="polite" aria-atomic="true">').text(countLabel).appendTo($side);
-            state.$count = $('<strong>').appendTo($summary);
-            state.$list = $('<ul class="w24dp_list">').attr('aria-label', countLabel).appendTo($side);
-            var $actions = $summary;
+            var jqSummary = jQuery('<div class="w24dp_summary" aria-live="polite" aria-atomic="true">').text(countLabel).appendTo(jqSide);
+            state.jqCount = jQuery('<strong>').appendTo(jqSummary);
+            state.jqList = jQuery('<ul class="w24dp_list">').attr('aria-label', countLabel).appendTo(jqSide);
+            var jqActions = jqSummary;
             if (!mobile) {
-                $actions = state.popup ?
-                    $('<div class="box_btn_wrap flex_al_r w24dp_popup_actions">').appendTo($content) :
-                    $('<div class="w24dp_footer">').appendTo($side);
-                if (state.popup) HpDateLip.button(words.close, 'close').addClass('btn big type01 closed').appendTo($actions);
-                state.$apply = HpDateLip.button(words.apply, 'apply').appendTo($actions);
-                if (state.popup) state.$apply.addClass('btn big type01 fill');
+                jqActions = state.popup ?
+                    jQuery('<div class="box_btn_wrap flex_al_r w24dp_popup_actions">').appendTo(jqContent) :
+                    jQuery('<div class="w24dp_footer">').appendTo(jqSide);
+                if (state.popup) HpDateLip.button(words.close, 'close').addClass('btn big type01 closed').appendTo(jqActions);
+                state.jqApply = HpDateLip.button(words.apply, 'apply').appendTo(jqActions);
+                if (state.popup) state.jqApply.addClass('btn big type01 fill');
             }
-            state.$reset = HpDateLip.button(words.reset, 'reset').prepend($('<span aria-hidden="true">').text('⟲ '))
-                .appendTo(mobile || state.popup ? $summary : $actions);
-            if (!mobile && !state.popup) state.$reset.insertBefore(state.$apply);
+            state.jqReset = HpDateLip.button(words.reset, 'reset').prepend(jQuery('<span aria-hidden="true">').text('⟲ '))
+                .appendTo(mobile || state.popup ? jqSummary : jqActions);
+            if (!mobile && !state.popup) state.jqReset.insertBefore(state.jqApply);
         }
         if (mobile) {
-            var $bar = $('<ul class="btn_group bottom_btn_group">').appendTo(state.$dialog);
-            var $first = state.popup ? HpDateLip.button(words.close, 'close').addClass('cancel') : state.$today;
-            $first.addClass('btn large white').appendTo($('<li>').appendTo($bar));
-            state.$apply = HpDateLip.button(words.apply, 'apply').addClass('btn large blue').appendTo($('<li>').appendTo($bar));
+            var jqBar = jQuery('<ul class="btn_group bottom_btn_group">').appendTo(state.jqDialog);
+            var jqFirst = state.popup ? HpDateLip.button(words.close, 'close').addClass('cancel') : state.jqToday;
+            jqFirst.addClass('btn large white').appendTo(jQuery('<li>').appendTo(jqBar));
+            state.jqApply = HpDateLip.button(words.apply, 'apply').addClass('btn large blue').appendTo(jQuery('<li>').appendTo(jqBar));
             HpDateLip.button('', 'close', words.close).addClass(state.popup ? 'popup_close layer_close' : 'layer_close')
-                .append($('<span class="blind">').text(words.close)).appendTo(state.$dialog);
+                .append(jQuery('<span class="blind">').text(words.close)).appendTo(state.jqDialog);
         }
 
         HpDateLip.active = state;
         state.isOpen = true;
-        if (state.modal) state.$background = state.$layer.siblings().not('[inert], script, style, link').attr('inert', '');
+        if (state.modal) state.jqBackground = state.jqLayer.siblings().not('[inert], script, style, link').attr('inert', '');
         state.bind();
         state.renderSelection();
-        state.$trigger.attr({ 'aria-expanded': 'true', 'aria-controls': id });
+        state.jqTrigger.attr({ 'aria-expanded': 'true', 'aria-controls': id });
         state.render(false);
         state.position();
         state.focusCalendar();
-        if (!state.modal) $(window).on('resize' + state.namespace + ' scroll' + state.namespace, function () { state.position(); });
+        if (!state.modal) jQuery(window).on('resize' + state.namespace + ' scroll' + state.namespace, function () { state.position(); });
     };
 
     HpDateLip.prototype.reset = function () {
         if (this.isOpen) this.close(false);
         this.disableWeekends = this.initialRestriction;
         if (this.multi) this.setValue(this.initialValue ? this.initialValue.split(',') : []);
-        else this.$display.val(this.initialValue);
+        else this.jqDisplay.val(this.initialValue);
         this.validateInput();
         this.updateTriggerName();
     };
 
     HpDateLip.prototype.toggle = function () {
-        if (this.$trigger.is(':disabled') || this.$display.is(':disabled')) return;
+        if (this.jqTrigger.is(':disabled') || this.jqDisplay.is(':disabled')) return;
         if (this.isOpen) this.close(false);
         else this.open();
     };
@@ -853,18 +853,18 @@
     HpDateLip._nextId = 0;
 
     HpDateLip.get = function (element, options) {
-        var $trigger = $(element).first();
-        if (!$trigger.is(trigger)) return null;
-        var instance = $trigger.data('HpDateLip');
+        var jqTrigger = jQuery(element).first();
+        if (!jqTrigger.is(trigger)) return null;
+        var instance = jqTrigger.data('HpDateLip');
         if (instance) return instance;
-        if (!$trigger.prev('input[type="text"], input:not([type])').length) return null;
-        return new HpDateLip($trigger[0], options);
+        if (!jqTrigger.prev('input[type="text"], input:not([type])').length) return null;
+        return new HpDateLip(jqTrigger[0], options);
     };
 
     HpDateLip.init = function (root, options) {
-        var $root = $(root || document);
+        var jqRoot = jQuery(root || document);
         var instances = [];
-        $root.find(trigger).add($root.filter(trigger)).each(function () {
+        jqRoot.find(trigger).add(jqRoot.filter(trigger)).each(function () {
             var instance = HpDateLip.get(this, options);
             if (instance) instances.push(instance);
         });
@@ -873,34 +873,34 @@
 
     window.HpDateLip = HpDateLip;
 
-    $(function () {
+    jQuery(function () {
         HpDateLip.init(document);
-        $(document).on('reset.HpDateLip', 'form', function (event) {
-            var $form = $(this);
+        jQuery(document).on('reset.HpDateLip', 'form', function (event) {
+            var jqForm = jQuery(this);
             window.setTimeout(function () {
                 if (event.isDefaultPrevented()) return;
-                $form.find(trigger).each(function () {
-                    var instance = $(this).data('HpDateLip');
+                jqForm.find(trigger).each(function () {
+                    var instance = jQuery(this).data('HpDateLip');
                     if (instance) instance.reset();
                 });
             }, 0);
         });
-        $(document).on('click.HpDateLip', trigger, function (event) {
+        jQuery(document).on('click.HpDateLip', trigger, function (event) {
             (event.originalEvent || event).HpDateLipInside = true;
             event.preventDefault();
             var instance = HpDateLip.get(this);
             if (instance) instance.toggle();
         }).on('keydown.HpDateLip', trigger, function (event) {
             var instance = HpDateLip.active;
-            if (instance && instance.$trigger[0] === this) instance.handlePopupKey(event);
+            if (instance && instance.jqTrigger[0] === this) instance.handlePopupKey(event);
         }).on('click.HpDateLip', function (event) {
             var instance = HpDateLip.active;
             if (!instance || (event.originalEvent || event).HpDateLipInside) return;
             var target = event.target;
-            if (target === instance.$trigger[0] || $.contains(instance.$trigger[0], target) ||
-                target === instance.$dialog[0] || $.contains(instance.$dialog[0], target)) return;
+            if (target === instance.jqTrigger[0] || jQuery.contains(instance.jqTrigger[0], target) ||
+                target === instance.jqDialog[0] || jQuery.contains(instance.jqDialog[0], target)) return;
             var focused = document.activeElement;
-            instance.close(false, focused === document.body || $.contains(instance.$dialog[0], focused));
+            instance.close(false, focused === document.body || jQuery.contains(instance.jqDialog[0], focused));
         });
     });
 })(window, jQuery);
