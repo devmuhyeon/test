@@ -28,11 +28,8 @@
 }
 .w24dp_field_wide input.w24dp_display { width: 200px; }
 .w24dp_field input.w24dp_display::placeholder { color: #666; }
-.box_ipt > button.btn_calendar:is([w24-picker], [w24-datepicker], [w24-date-picker], [data-work24-datepicker]),
-.w24dp_field button.btn_calendar:is([w24-picker], [w24-datepicker], [w24-date-picker], [data-work24-datepicker]) {
+.w24dp_field button.btn_calendar {
     background: center / 20px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none' stroke='%23333' stroke-width='1.4'%3E%3Crect x='1.5' y='3.5' width='17' height='15' rx='2.5'/%3E%3Cpath d='M5.5 1v5m9-5v5M2 8h16m-12 3h1m2.5 0h1m2.5 0h1m-8 3h1m2.5 0h1m2.5 0h1'/%3E%3C/svg%3E");
-}
-.w24dp_field button.btn_calendar:is([w24-picker], [w24-datepicker], [w24-date-picker], [data-work24-datepicker]) {
     position: absolute;
     top: 50%;
     right: 8px;
@@ -45,7 +42,7 @@
     text-indent: 0;
     cursor: pointer;
 }
-.w24dp_field button.btn_calendar:is([w24-picker], [w24-datepicker], [w24-date-picker], [data-work24-datepicker]):disabled { cursor: default; opacity: .45; }
+.w24dp_field button.btn_calendar:disabled { cursor: default; opacity: .45; }
 .w24dp_layer { position: fixed; z-index: 10090; top: 0; right: 0; bottom: 0; left: 0; pointer-events: none; }
 .w24dp_dialog {
     position: fixed;
@@ -189,14 +186,13 @@
 }
 .w24dp_list li { display: flex; align-items: center; justify-content: space-between; min-height: 36px; }
 .w24dp_dialog .w24dp_list button { border-color: transparent; background: transparent; color: #606060; }
-.box_ipt > button.btn_calendar:is([w24-picker], [w24-datepicker], [w24-date-picker], [data-work24-datepicker]):focus,
 .w24dp_field input.w24dp_display:focus,
-.w24dp_field button.btn_calendar:is([w24-picker], [w24-datepicker], [w24-date-picker], [data-work24-datepicker]):focus { outline: 2px solid #1d308c; outline-offset: 1px; }
+.w24dp_field button.btn_calendar:focus { outline: 2px solid #1d308c; outline-offset: 1px; }
 .w24dp_dialog button:focus,
 .w24dp_dialog select:focus,
 .w24dp_dialog [w24-picker-date]:focus { position: relative; z-index: 1; outline: 2px solid #1d308c; outline-offset: 1px; }
 .w24dp_dialog [w24-picker-date]:focus .w24dp_date { box-shadow: inset 0 0 0 2px #fff; }
-button:is([w24-picker], [w24-datepicker], [w24-date-picker], [data-work24-datepicker]) > .blind,
+.w24dp_field .btn_calendar > .blind,
 .w24dp_dialog .w24dp_sr {
     position: absolute;
     width: 1px;
@@ -209,10 +205,8 @@ button:is([w24-picker], [w24-datepicker], [w24-date-picker], [data-work24-datepi
     border: 0;
 }
 @media (forced-colors: active) {
-    .box_ipt > button.btn_calendar:is([w24-picker], [w24-datepicker], [w24-date-picker], [data-work24-datepicker]),
-    .w24dp_field button.btn_calendar:is([w24-picker], [w24-datepicker], [w24-date-picker], [data-work24-datepicker]) { forced-color-adjust: none; background-color: #fff; }
-    .box_ipt > button.btn_calendar:is([w24-picker], [w24-datepicker], [w24-date-picker], [data-work24-datepicker]):focus,
-    .w24dp_field button.btn_calendar:is([w24-picker], [w24-datepicker], [w24-date-picker], [data-work24-datepicker]):focus { outline-color: Highlight; }
+    .w24dp_field button.btn_calendar { forced-color-adjust: none; background-color: #fff; }
+    .w24dp_field button.btn_calendar:focus { outline-color: Highlight; }
     .w24dp_dialog select { appearance: auto; background: Canvas; padding-right: 3px; }
     .w24dp_grid [aria-selected="true"] .w24dp_date { border: 2px solid Highlight; }
     .w24dp_grid [aria-current] .w24dp_date { text-decoration: underline; }
@@ -221,14 +215,14 @@ button:is([w24-picker], [w24-datepicker], [w24-date-picker], [data-work24-datepi
 /* Full-size workday calendar */
 .w24dp_popup_layer { pointer-events: auto; background: rgba(0, 0, 0, .48); }
 .full_pop.large.w24dp_dialog.w24dp_popup {
-    display: block; width: 800px; max-width: calc(100% - 24px);
+    display: block; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 800px; max-width: calc(100% - 24px);
     max-height: calc(100% - 24px); padding: clamp(16px, 4vw, 40px);
     overflow: auto; color: #222; font-size: 16px; border: 0; border-radius: 0;
 }
 .w24dp_popup.full_pop > .head { border-color: #e4e5e7; }
 .w24dp_popup.full_pop > .cont { overflow: visible; max-height: none; height: auto; }
 .w24dp_popup.full_pop > .w24dp_popup_close {
-    top: clamp(16px, 4vw, 40px); right: clamp(16px, 4vw, 40px);
+    position: absolute; top: clamp(16px, 4vw, 40px); right: clamp(16px, 4vw, 40px);
     background: none; border: 0; font-size: 36px; line-height: 28px; padding: 0;
 }
 .w24dp_popup_toolbar, .w24dp_popup .w24dp_summary {
@@ -265,7 +259,7 @@ button:is([w24-picker], [w24-datepicker], [w24-date-picker], [data-work24-datepi
 .w24dp_popup .w24dp_grid [aria-selected="true"]:hover .w24dp_date { background: #e2edfc; }
 .w24dp_popup .w24dp_grid [aria-disabled="true"] .w24dp_date { color: #666; }
 .w24dp_popup .w24dp_side {
-    width: 100%; margin-top: 16px; padding: 12px; border: 0; border-radius: 12px; background: #f3f4f6;
+    box-sizing: border-box; width: 100%; margin-top: 16px; padding: 12px; border: 0; border-radius: 12px; background: #f3f4f6;
 }
 .w24dp_popup .w24dp_summary { justify-content: flex-start; background: transparent; border: 0; text-align: left; }
 .w24dp_popup .w24dp_summary button { margin-left: auto; border: 0; background: transparent; }
@@ -277,9 +271,11 @@ button:is([w24-picker], [w24-datepicker], [w24-date-picker], [data-work24-datepi
 .w24dp_popup .w24dp_popup_actions { display: flex; justify-content: center; gap: 12px; margin-top: 20px; }
 .w24dp_popup .w24dp_popup_actions button { min-width: 105px; min-height: 48px; font-weight: bold; }
 
-.w24dp_dialog.w24dp_mobile:not(.w24dp_popup) { flex-direction: column; }
-.w24dp_dialog.w24dp_mobile:not(.w24dp_popup) .w24dp_main { max-width: 100%; }
-.w24dp_dialog.w24dp_mobile:not(.w24dp_popup) .w24dp_side { width: 100%; border-left: 0; border-top: 1px solid #d6d6d6; }
-.w24dp_dialog.w24dp_mobile:not(.w24dp_popup) .w24dp_list {
+@media (max-width: 768px) {
+.w24dp_dialog:not(.w24dp_popup) { flex-direction: column; }
+.w24dp_dialog:not(.w24dp_popup) .w24dp_main { max-width: 100%; }
+.w24dp_dialog:not(.w24dp_popup) .w24dp_side { width: 100%; border-left: 0; border-top: 1px solid #d6d6d6; }
+.w24dp_dialog:not(.w24dp_popup) .w24dp_list {
     position: static; max-height: 108px; min-height: 36px; overflow-y: auto;
+}
 }

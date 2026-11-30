@@ -3,12 +3,8 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>고용24 PC 공통 데이트피커</title>
-    <link rel="stylesheet" href="common.css?v=w24picker-1">
-    <link rel="stylesheet" href="layout.css">
-    <link rel="stylesheet" href="jquery-ui.css">
-    <link rel="stylesheet" href="w24picker.css?v=2">
+    <title>고용24 공통 데이트피커</title>
+    <link rel="stylesheet" href="w24picker.css">
     <style>
         .datepicker_page { max-width: 720px; margin: 48px auto; padding: 0 16px; }
         .datepicker_page_list { display: flex; flex-direction: column; gap: 28px; margin-top: 24px; }
@@ -18,8 +14,7 @@
         .datepicker_page_item > #w24dp_date_count { width: 80px; padding: 4px 8px; }
     </style>
     <script src="jquery-3.6.1.min.js" defer></script>
-    <script src="common.js?v=w24picker-1" defer></script>
-    <script src="w24picker.js?v=3" defer></script>
+    <script src="w24picker.js" defer></script>
 </head>
 <body>
     <main class="datepicker_page">
@@ -99,15 +94,17 @@
                 <h2>기간 월 선택 · 시작월과 종료월</h2>
                 <div class="box_table_group box_datepicker flx-dir-col">
                     <div class="cell">
+                        <label for="startSchoolList">재학기간 시작날짜</label>
                         <span class="box_ipt">
-                            <input type="text" class="input_txt" name="startSchoolList" title="재학기간 시작날짜" placeholder="YYYY-MM">
+                            <input type="text" class="input_txt" name="startSchoolList" id="startSchoolList" placeholder="YYYY-MM">
                             <button type="button" class="btn_calendar" w24-picker="month"><span class="blind">달력선택</span></button>
                         </span>
                     </div>
                     <div class="cell flx-dir-row" style="flex-direction: row;">
                         <i class="date_line b1_r" aria-hidden="true">~</i>
+                        <label for="endSchoolList">재학기간 종료날짜</label>
                         <span class="box_ipt">
-                            <input type="text" class="input_txt" name="endSchoolList" title="재학기간 종료날짜" placeholder="YYYY-MM">
+                            <input type="text" class="input_txt" name="endSchoolList" id="endSchoolList" placeholder="YYYY-MM">
                             <button type="button" class="btn_calendar" w24-picker="month"><span class="blind">달력선택</span></button>
                         </span>
                     </div>
@@ -117,15 +114,17 @@
                 <h2>기간 날짜 선택 · 시작일과 종료일</h2>
                 <div class="box_table_group box_datepicker flx-dir-col">
                     <div class="cell">
+                        <label for="startDateList">기간 시작날짜</label>
                         <span class="box_ipt">
-                            <input type="text" class="input_txt" name="startDateList" title="기간 시작날짜" placeholder="YYYY-MM-DD">
+                            <input type="text" class="input_txt" name="startDateList" id="startDateList" placeholder="YYYY-MM-DD">
                             <button type="button" class="btn_calendar" w24-picker="single"><span class="blind">달력선택</span></button>
                         </span>
                     </div>
                     <div class="cell flx-dir-row" style="flex-direction: row;">
                         <i class="date_line b1_r" aria-hidden="true">~</i>
+                        <label for="endDateList">기간 종료날짜</label>
                         <span class="box_ipt">
-                            <input type="text" class="input_txt" name="endDateList" title="기간 종료날짜" placeholder="YYYY-MM-DD">
+                            <input type="text" class="input_txt" name="endDateList" id="endDateList" placeholder="YYYY-MM-DD">
                             <button type="button" class="btn_calendar" w24-picker="single"><span class="blind">달력선택</span></button>
                         </span>
                     </div>

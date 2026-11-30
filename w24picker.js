@@ -2,8 +2,7 @@
 ;(function ($) {
     'use strict';
 
-    // YYYY-MM-DD 형식의 공통 공휴일을 이 목록에 등록합니다.
-    var commonHolidays = [];
+    if ($.w24picker) return;
 
     var trigger = 'button[w24-picker], button[w24-datepicker], button[w24-date-picker], button[data-work24-datepicker]';
     var active;
@@ -79,7 +78,7 @@
 
     function buildHolidays($trigger) {
         var holidays = {};
-        var dates = commonHolidays.concat(
+        var dates = $.w24picker.holidays.concat(
             dateList($trigger, 'holidays'),
             dateList($trigger, 'holiday-add')
         );
@@ -94,7 +93,7 @@
 
     function canSelect(state, date) {
         if (date < state.min || date > state.max) return false;
-        if (state.fixedMonth !== null && state.fixedMonth !== undefined && date.getMonth() !== state.fixedMonth) return false;
+        if (state.fixedMonth !== null && date.getMonth() !== state.fixedMonth) return false;
         if (state.monthOnly || (state.popup && !state.disableWeekends)) return true;
         var weekday = date.getDay();
         if (state.disableWeekends && (weekday === 0 || weekday === 6)) return false;
@@ -151,6 +150,7 @@
         if (mode === 'multiple') mode = 'multi';
         if (mode !== 'month' && mode !== 'multi' && mode !== 'workday') mode = 'day';
         var workday = mode === 'workday';
+        var mobile = $trigger.closest('[w24-picker-device]').attr('w24-picker-device') === 'mo';
         var multi = mode === 'multi' || workday;
 
         var state = $trigger.data('work24Datepicker');
@@ -185,7 +185,11 @@
         if (initial === undefined) initial = $display.val();
         if (name && multi) {
             $display.removeAttr('name');
-            $value.attr('name', name).insertAfter($trigger);
+            $value.attr('name', name).prop('disabled', $display.prop('disabled')).insertAfter($trigger);
+            if ($display.attr('form')) $value.attr('form', $display.attr('form'));
+            new MutationObserver(function () {
+                $value.prop('disabled', $display.prop('disabled'));
+            }).observe($display[0], { attributes: true, attributeFilter: ['disabled'] });
         } else if (name && !displayName) {
             $display.attr('name', name);
         }
@@ -196,6 +200,7 @@
         var fixedYear = absoluteMonth ? absoluteMonth.getFullYear() : configuredYear($trigger, 'year');
         var fixedMonth = absoluteMonth ? absoluteMonth.getMonth() :
             (/^(0?[1-9]|1[0-2])$/.test(monthSetting) ? Number(monthSetting) - 1 : null);
+        if (mode === 'month' && !years.min && !years.max) years = { min: 1950, max: 2050 };
         if (fixedYear) years = { min: fixedYear, max: fixedYear };
         state = {
             $trigger: $trigger, $display: $display, $field: $field, $value: $value, mode: mode, lang: lang, words: languages[lang],
@@ -205,7 +210,8 @@
             min: new Date(years.min || 1000, 0, 1), max: new Date(years.max || 9999, 11, 31),
             fixedYear: fixedYear, fixedMonth: fixedMonth,
             disableWeekends: disableWeekends === undefined ? workday : disableWeekends === 'true',
-            popup: multi && dateOption($trigger, 'view') === 'popup',
+            mobile: mobile,
+            popup: multi && (dateOption($trigger, 'view') === 'popup' || (mobile && workday)),
             holidays: buildHolidays($trigger),
             label: label || languages[lang][mode], authoredName: authoredName
         };
@@ -220,11 +226,13 @@
         });
 
         $trigger.addClass('btn_calendar');
+        if (!$trigger.attr('type')) $trigger.attr('type', 'button');
         if (!authoredName && !buttonText) {
             if (!$name.length) $name = $('<span class="blind">').appendTo($trigger);
             $name.text(state.label);
         }
-        if (!$field.is('.box_ipt')) $display.addClass('w24dp_display');
+        $field.addClass('w24dp_field');
+        $display.addClass('w24dp_display');
         if (!$display.attr('placeholder')) {
             $display.attr('placeholder', mode === 'month' ? 'YYYY-MM' : 'YYYY-MM-DD');
         }
@@ -235,7 +243,7 @@
         if (!hasLabel && !$display.attr('aria-label') && !$display.attr('aria-labelledby') && !$display.attr('title')) {
             $display.attr('aria-label', state.label);
         }
-        var initialValues = initial.split(',');
+        var initialValues = initial.trim().split(/\s*,\s*/);
         var values = $.grep(initialValues, function (value, index) {
             var date = parse(value, state.monthOnly);
             return date && canSelect(state, date) && $.inArray(value, initialValues) === index;
@@ -245,10 +253,11 @@
         } else {
             updateTriggerName(state);
         }
+        state.initialValue = state.$value.val();
+        state.initialRestriction = state.disableWeekends;
+        validateInput(state);
         $display.on('input.work24Datepicker change.work24Datepicker', function () {
-            if (state.multi) {
-                syncTypedDates(state);
-            }
+            validateInput(state);
             updateTriggerName(state);
         });
         return state;
@@ -270,6 +279,18 @@
         state.$countTarget.val(values.length);
     }
 
+    function validateInput(state) {
+        if (state.multi) {
+            syncTypedDates(state);
+            return;
+        }
+        var value = state.$display.val();
+        var date = parse(value, state.monthOnly);
+        var hint = state.monthOnly ? 'YYYY-MM' : 'YYYY-MM-DD';
+        var message = state.lang === 'ko' ? '선택 가능한 값을 입력해 주세요. ' : 'Enter an available value. ';
+        state.$display[0].setCustomValidity(!value || (date && canSelect(state, date)) ? '' : message + hint);
+    }
+
     function syncTypedDates(state) {
         var text = state.$display.val().trim();
         if (state.$display.val() === state.displaySummary) text = state.summaryValues;
@@ -282,14 +303,19 @@
         var message = state.lang === 'ko' ?
             '선택할 수 있는 날짜를 YYYY-MM-DD 형식으로 입력하고 쉼표로 구분해 주세요.' :
             'Enter selectable dates in YYYY-MM-DD format, separated by commas.';
-        state.$display[0].setCustomValidity(valid ? '' : message);
+
         var unique = valid ? $.grep(values, function (entry, index) {
             return $.inArray(entry, values) === index;
         }).sort() : [];
-        var value = unique.join(',');
+        if (valid && !validCount(state, unique.length)) {
+            valid = false;
+            message = countMessage(state);
+        }
+        state.$display[0].setCustomValidity(valid ? '' : message);
+        var value = valid ? unique.join(',') : '';
         if (state.$value.val() !== value) {
             state.$value.val(value).trigger('change');
-            state.$countTarget.val(unique.length).trigger('change');
+            state.$countTarget.val(valid ? unique.length : 0).trigger('change');
         }
     }
 
@@ -303,15 +329,16 @@
         var words = state.words;
         var month = words.months[date.getMonth()];
         if (state.lang === 'ko') {
-            return date.getFullYear() + '년 ' + month +
-                (state.monthOnly ? '' : ' ' + date.getDate() + '일 ' + words.days[date.getDay()]);
+            if (state.monthOnly) return date.getFullYear() + '년 ' + month;
+            return date.getFullYear() + '. ' + (date.getMonth() + 1) + '. ' +
+                (state.popup ? pad(date.getDate()) : date.getDate()) + '. ' + words.days[date.getDay()];
         }
         return month + (state.monthOnly ? ' ' : ' ' + date.getDate() + ', ') +
             date.getFullYear() + (state.monthOnly ? '' : ', ' + words.days[date.getDay()]);
     }
 
     function position(state) {
-        if (state.popup) return;
+        if (state.modal) return;
         var rect = state.$field[0].getBoundingClientRect();
         var width = state.$dialog.outerWidth();
         var height = state.$dialog.outerHeight();
@@ -377,6 +404,8 @@
         state.$today.prop('disabled', todayButtonDisabled(state, date));
 
         state.$body.empty();
+        var cursorKey = format(date, state.monthOnly);
+        var lastDay = new Date(year, month + 1, 0).getDate();
         var $row;
         for (var i = 0; i < count; i++) {
             if (i % columns === 0) $row = $('<tr>').appendTo(state.$body);
@@ -388,8 +417,8 @@
 
             var enabled = canSelect(state, item);
             var selected = enabled && $.inArray(key, state.draft) !== -1;
-            var label = describe(state, item);
-            var $item = $('<span class="w24dp_date">')
+            var label = state.monthOnly && state.lang === 'en' ? words.months[i].slice(0, 3) + ' ' + year : describe(state, item);
+            $('<span class="w24dp_date">')
                 .text(state.monthOnly ? (state.lang === 'ko' ? words.months[i] : words.months[i].slice(0, 3)) : (state.popup ? pad(item.getDate()) : item.getDate()))
                 .appendTo($cell);
 
@@ -400,14 +429,14 @@
                 continue;
             }
 
-            var focused = key === format(date, state.monthOnly);
+            var focused = key === cursorKey;
             $cell.attr({ 'w24-picker-date': key, tabindex: focused ? '0' : '-1', 'aria-selected': String(selected) });
             if (!state.monthOnly && selected) {
                 var prev = format(new Date(item.getFullYear(), item.getMonth(), item.getDate() - 1), false);
                 var next = format(new Date(item.getFullYear(), item.getMonth(), item.getDate() + 1), false);
                 $cell.toggleClass('w24dp_joined_prev', i % columns !== 0 &&
                     item.getDate() > 1 && $.inArray(prev, state.draft) !== -1);
-                $cell.toggleClass('w24dp_joined_next', i % columns !== columns - 1 && item.getDate() < new Date(year, month + 1, 0).getDate() &&
+                $cell.toggleClass('w24dp_joined_next', i % columns !== columns - 1 && item.getDate() < lastDay &&
                     $.inArray(next, state.draft) !== -1);
             }
         }
@@ -421,14 +450,23 @@
     }
 
     function canApply(state) {
-        var count = state.draft.length;
-        if (!state.multi) return count === 1;
+        return state.multi ? validCount(state, state.draft.length) : state.draft.length === 1;
+    }
+
+    function validCount(state, count) {
         return count >= countOption(state.$trigger, 'min', 0) &&
             count <= countOption(state.$trigger, 'max', Infinity);
     }
 
+    function countMessage(state) {
+        var min = countOption(state.$trigger, 'min', 0);
+        var max = countOption(state.$trigger, 'max', Infinity);
+        return state.lang === 'ko' ? '최소 ' + min + '일' + (isFinite(max) ? ', 최대 ' + max + '일' : '') + ' 선택' :
+            'Select at least ' + min + (isFinite(max) ? ' and at most ' + max : '') + ' dates';
+    }
+
     function renderSelection(state) {
-        if (state.$apply) state.$apply.prop('disabled', !canApply(state));
+        state.$apply.prop('disabled', !canApply(state));
         if (!state.multi) return;
         state.$count.text((state.popup && state.lang === 'ko' ? '총 ' : '') + state.draft.length + (state.lang === 'ko' ? '일' : ''));
         state.$list.empty();
@@ -445,7 +483,8 @@
         active = null;
         $(window).off('.work24Datepicker');
         state.$layer.remove();
-        if (state.popup) {
+        if (state.mobile) $('html').removeClass('w24dp_modal_open');
+        if (state.modal) {
             state.$background.removeAttr('inert');
             if (!commit) state.disableWeekends = state.originalRestriction;
         }
@@ -462,10 +501,6 @@
     function select(state, key) {
         if (!state.multi) {
             state.draft = [key];
-            if (!state.confirmSelection) {
-                close(state, true);
-                return;
-            }
         } else {
             var index = $.inArray(key, state.draft);
             if (index === -1) state.draft.push(key);
@@ -525,7 +560,6 @@
             close(state, false);
         } else if (code === 9) {
             var $stops = state.$dialog.find('button, select, input, [tabindex="0"]');
-            if (!state.popup) $stops = state.$trigger.add($stops);
             $stops = $stops.filter(':visible:not(:disabled)');
             var index = $stops.index(document.activeElement);
             var next = index < 0 ? (event.shiftKey ? $stops.length - 1 : 0) :
@@ -544,7 +578,7 @@
             handlePopupKey(state, event);
         }).on('click', function (event) {
             (event.originalEvent || event).work24DatepickerInside = true;
-            if (state.popup && event.target === this) close(state, false);
+            if (state.modal && (event.target === this || $(event.target).is('.dimmed'))) close(state, false);
         }).on('click', '[w24-picker-date]', function () {
             state.cursor = parse($(this).attr('w24-picker-date'), state.monthOnly);
             select(state, $(this).attr('w24-picker-date'));
@@ -556,8 +590,8 @@
             render(state, false);
             renderSelection(state);
         }).on('change', 'select', function () {
-            var month = state.monthOnly ? state.cursor.getMonth() : +state.$month.val();
-            var amount = (+state.$year.val() - state.cursor.getFullYear()) * 12 + month - state.cursor.getMonth();
+            var month = state.monthOnly || state.fixedMonth !== null ? state.cursor.getMonth() : +state.$month.val();
+            var amount = ((state.fixedYear || +state.$year.val()) - state.cursor.getFullYear()) * 12 + month - state.cursor.getMonth();
             state.cursor = clamp(state, moveMonth(state.cursor, amount));
             render(state, false);
         }).on('click', '[w24-picker-action]', function () {
@@ -586,11 +620,9 @@
     }
 
     function open(state) {
-        state.mobile = window.matchMedia ? window.matchMedia('(max-width: 768px)').matches : $(window).width() <= 768;
-        state.confirmSelection = state.multi || state.mobile;
-        state.$apply = null;
         var words = state.words;
         var now = new Date();
+        state.holidays = buildHolidays(state.$trigger);
         state.today = new Date(now.getFullYear(), now.getMonth(), state.monthOnly ? 1 : now.getDate());
         if (state.multi) syncTypedDates(state);
         state.originalRestriction = state.disableWeekends;
@@ -604,24 +636,39 @@
         }
         state.cursor = clamp(state, initial);
 
+        var mobile = state.mobile;
+        state.modal = mobile || state.popup;
         var id = 'w24dp_dialog';
-        while (document.getElementById(id) || document.getElementById(id + '_heading')) id += '_1';
-        state.$layer = $('<div class="w24dp_layer">').appendTo('body');
+        while (document.getElementById(id) || document.getElementById(id + '_heading') || document.getElementById(id + '_title')) id += '_1';
+        state.$layer = $('<div class="w24dp_layer">').toggleClass('m_layer w24dp_mo', mobile).appendTo('body');
         state.$dialog = $(state.popup ?
             '<section class="full_pop large w24dp_dialog w24dp_popup" role="dialog" aria-modal="true">' :
             '<div class="w24dp_dialog" role="dialog">')
             .attr({ id: id, lang: state.lang, 'aria-label': state.label })
-            .toggleClass('w24dp_month_dialog', state.monthOnly)
-            .toggleClass('w24dp_mobile', state.mobile).appendTo(state.$layer);
+            .toggleClass('w24dp_month_dialog', state.monthOnly).appendTo(state.$layer);
+        if (state.modal) state.$dialog.attr('aria-modal', 'true');
         var $content = state.$dialog;
-        if (state.popup) {
+        if (mobile) {
+            state.$dialog.removeClass('full_pop large').addClass(state.popup ?
+                'popup_full in_page dvh100' : 'bottom_layer half_layer type_title');
+            state.$dialog.removeAttr('aria-label').attr('aria-labelledby', id + '_title');
+            var title = state.mode === 'workday' ? (state.lang === 'ko' ? '근무일 선택' : 'Select workdays') : words[state.mode];
+            var $title = state.popup ? $('<h1>').appendTo($('<div class="popup_header">').appendTo($content)) :
+                $('<strong class="title">').appendTo($content);
+            $title.attr('id', id + '_title').text(title);
+            $content = $('<div>').addClass(state.popup ? 'contents_popup' : 'layer_contents').appendTo(state.$dialog);
+            if (!state.popup) $content = $('<div class="contents_area">').appendTo($content);
+            $('<div class="dimmed" aria-hidden="true">').appendTo(state.$layer);
+        } else if (state.popup) {
             state.$layer.addClass('w24dp_popup_layer');
             var $head = $('<div class="head">').appendTo(state.$dialog);
             $('<h1 class="h2_sb">').attr('id', id + '_title')
-                .text(state.lang === 'ko' ? '근무일 선택' : 'Select workdays').appendTo($head);
+                .text(state.mode === 'workday' ? (state.lang === 'ko' ? '근무일 선택' : 'Select workdays') : words.multi).appendTo($head);
             state.$dialog.removeAttr('aria-label').attr('aria-labelledby', id + '_title');
             button('×', 'close', words.close).addClass('closed w24dp_popup_close').appendTo(state.$dialog);
             $content = $('<div class="cont">').appendTo(state.$dialog);
+        }
+        if (state.popup) {
             var $toolbar = $('<div class="w24dp_popup_toolbar">').appendTo($content);
             var $legend = $('<div class="w24dp_legend">').appendTo($toolbar);
             $('<span class="w24dp_legend_available">').text(state.lang === 'ko' ? '선택 가능일' : 'Available').appendTo($legend);
@@ -673,46 +720,91 @@
             });
         }
         state.$body = $('<tbody>').appendTo($grid);
+        if (mobile && state.popup) {
+            $legend.insertBefore($grid);
+            $label.insertAfter($grid);
+            $toolbar.remove();
+        }
         state.$today = button(state.monthOnly ? words.thisMonth : words.today, 'today');
-        if (!state.popup) {
+        if (!state.popup && !mobile) {
             var $footer = $('<div class="w24dp_footer">').appendTo($main);
             state.$today.appendTo($footer);
             $('<span>').text(format(state.today, state.monthOnly)).appendTo($footer);
             button(words.close, 'close').appendTo($footer);
-            if (state.confirmSelection && !state.multi) {
+            if (!state.multi) {
                 state.$apply = button(words.apply, 'apply').appendTo($footer);
             }
         }
 
         if (state.multi) {
             var $side = $('<div class="w24dp_side">').appendTo($content);
-            var countLabel = state.popup && state.lang === 'ko' ? '선택한 근무일' : words.count;
+            var countLabel = state.popup && state.mode === 'workday' && state.lang === 'ko' ? '선택한 근무일' : words.count;
+            if (dateOption(state.$trigger, 'min') || dateOption(state.$trigger, 'max')) {
+                $('<p>').text(countMessage(state)).appendTo($main);
+            }
             var $summary = $('<div class="w24dp_summary" aria-live="polite" aria-atomic="true">').text(countLabel).appendTo($side);
             state.$count = $('<strong>').appendTo($summary);
             state.$list = $('<ul class="w24dp_list">').attr('aria-label', countLabel).appendTo($side);
-            var $actions = state.popup ?
-                $('<div class="box_btn_wrap flex_al_r w24dp_popup_actions">').appendTo($content) :
-                $('<div class="w24dp_footer">').appendTo($side);
+            var $actions = $summary;
+            if (!mobile) {
+                $actions = state.popup ?
+                    $('<div class="box_btn_wrap flex_al_r w24dp_popup_actions">').appendTo($content) :
+                    $('<div class="w24dp_footer">').appendTo($side);
+                if (state.popup) button(words.close, 'close').addClass('btn big type01 closed').appendTo($actions);
+                state.$apply = button(words.apply, 'apply').appendTo($actions);
+                if (state.popup) state.$apply.addClass('btn big type01 fill');
+            }
             state.$reset = button(words.reset, 'reset').prepend($('<span aria-hidden="true">').text('⟲ '))
-                .appendTo(state.popup ? $summary : $actions);
-            if (state.popup) button(words.close, 'close').addClass('btn big type01 closed').appendTo($actions);
-            state.$apply = button(words.apply, 'apply').appendTo($actions);
-            if (state.popup) state.$apply.addClass('btn big type01 fill');
+                .appendTo(mobile || state.popup ? $summary : $actions);
+            if (!mobile && !state.popup) state.$reset.insertBefore(state.$apply);
+        }
+        if (mobile) {
+            var $bar = $('<ul class="btn_group bottom_btn_group">').appendTo(state.$dialog);
+            var $first = state.popup ? button(words.close, 'close').addClass('cancel') : state.$today;
+            $first.addClass('btn large white').appendTo($('<li>').appendTo($bar));
+            state.$apply = button(words.apply, 'apply').addClass('btn large blue').appendTo($('<li>').appendTo($bar));
+            button('×', 'close', words.close).addClass(state.popup ? 'popup_close layer_close' : 'layer_close')
+                .appendTo(state.$dialog);
         }
 
         active = state;
-        if (state.popup) state.$background = state.$layer.siblings().not('[inert], script, style, link').attr('inert', '');
+        if (mobile) $('html').addClass('w24dp_modal_open');
+        if (state.modal) state.$background = state.$layer.siblings().not('[inert], script, style, link').attr('inert', '');
         bind(state);
         renderSelection(state);
         state.$trigger.attr({ 'aria-expanded': 'true', 'aria-controls': id });
         render(state, false);
         position(state);
         focusCalendar(state);
-        $(window).on('resize.work24Datepicker scroll.work24Datepicker', function () { position(state); });
+        if (!state.modal) $(window).on('resize.work24Datepicker scroll.work24Datepicker', function () { position(state); });
     }
 
+    $.w24picker = {
+        holidays: [],
+        init: function (root) {
+            var $root = $(root || document);
+            $root.find(trigger).add($root.filter(trigger)).each(function () { setup(this); });
+        }
+    };
+
     $(function () {
-        $(trigger).each(function () { setup(this); });
+        $.w24picker.init(document);
+        $(document).on('reset.work24Datepicker', 'form', function (event) {
+            var $form = $(this);
+            window.setTimeout(function () {
+                if (event.isDefaultPrevented()) return;
+                $form.find(trigger).each(function () {
+                    var state = $(this).data('work24Datepicker');
+                    if (!state) return;
+                    if (active === state) close(state, false);
+                    state.disableWeekends = state.initialRestriction;
+                    if (state.multi) setValue(state, state.initialValue ? state.initialValue.split(',') : []);
+                    else state.$display.val(state.initialValue);
+                    validateInput(state);
+                    updateTriggerName(state);
+                });
+            }, 0);
+        });
         $(document).on('click.work24Datepicker', trigger, function (event) {
             (event.originalEvent || event).work24DatepickerInside = true;
             var state = setup(this);
