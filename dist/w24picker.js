@@ -173,8 +173,7 @@
         var buttonText = ($name.length ? $name : $trigger).text().replace(/\s+/g, ' ').trim();
         var label = $trigger.attr('aria-label') || buttonText;
         var $display = $trigger.prev('input[type="text"], input:not([type])');
-        var generatedInput = !$display.length;
-        if (generatedInput) $display = $('<input type="text" class="input_txt">').insertBefore($trigger);
+        if (!$display.length) return null;
         label = label || $trigger.attr('title');
         if ($display.attr('title') && label) label = $display.attr('title') + ' ' + label;
 
@@ -259,7 +258,7 @@
             var date = parse(value, state.monthOnly);
             return date && canSelect(state, date) && $.inArray(value, initialValues) === index;
         }).sort();
-        if (state.multi || values.length || generatedInput || hasInitial) {
+        if (state.multi || values.length || hasInitial) {
             setValue(state, state.multi ? values : values.slice(0, 1));
         } else {
             updateTriggerName(state);
@@ -824,6 +823,10 @@
         $(document).on('click.work24Datepicker', trigger, function (event) {
             (event.originalEvent || event).work24DatepickerInside = true;
             var state = setup(this);
+            if (!state) {
+                event.preventDefault();
+                return;
+            }
             if (active === state) {
                 close(state, false);
                 return;

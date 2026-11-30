@@ -22,6 +22,8 @@
 
 ## 빠른 시작
 
+기존 텍스트 input 바로 뒤에 버튼을 배치합니다. 연결할 input이 없으면 초기화하지 않습니다.
+
 ```html
 <button type="button" w24-picker="single"></button>
 ```
