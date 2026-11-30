@@ -150,7 +150,8 @@
         if (mode === 'multiple') mode = 'multi';
         if (mode !== 'month' && mode !== 'multi' && mode !== 'workday') mode = 'day';
         var workday = mode === 'workday';
-        var mobile = $trigger.closest('[w24-picker-device]').attr('w24-picker-device') === 'mo';
+        // The JSP loads exactly one environment stylesheet; demo sections may override it.
+        var mobile = ($trigger.css('--w24picker-layout') || '').trim() === 'mo';
         var multi = mode === 'multi' || workday;
 
         var state = $trigger.data('work24Datepicker');

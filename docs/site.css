@@ -43,3 +43,7 @@
 .datepicker_page .doc_table thead th{background:#f6f8fa}
 @media(max-width:850px){.datepicker_page .demo_row{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.datepicker_page{padding:16px 12px 40px}.datepicker_page .doc_install,.datepicker_page .demo_examples{grid-template-columns:minmax(0,1fr)}.datepicker_page .datepicker_page_item{padding:12px}}
+
+/* 통합 데모에서만 두 환경을 나란히 실행하기 위한 구분값 */
+.datepicker_page .demo_pc { --w24picker-layout: pc; }
+.datepicker_page .demo_mo { --w24picker-layout: mo; }

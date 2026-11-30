@@ -1,3 +1,4 @@
+:root { --w24picker-layout: pc; }
 /* 고용24 PC 공통 날짜 선택 */
 .w24dp_dialog button,
 .w24dp_dialog select {
