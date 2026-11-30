@@ -30,7 +30,7 @@
 &lt;script src="w24picker.js" defer&gt;&lt;/script&gt;</code></pre><p><a href="dist/w24picker_mo.css" download>MO CSS 다운로드</a></p><p>모바일 JSP에서는 이 CSS만 연결하면 자동으로 MO로 동작합니다. 기존 모바일 공통 레이어 CSS가 필요합니다. PC용 CSS는 함께 로드하지 않습니다.</p></section>
         </div>
         <h3>기본 사용법</h3><pre><code>&lt;button type="button" w24-picker&gt;&lt;/button&gt;</code></pre>
-        <p>기존 input이 없으면 자동 생성합니다. 업무별 접근성 이름은 <code>aria-label</code>을 지정합니다.</p>
+        <p>기존 input이 없으면 자동 생성합니다. 아래 HTML은 유형별 기본 버튼 예시입니다. 실제 업무에서는 시작·종료 등 입력란과 버튼의 접근성 이름을 구분하고, 날짜 개수를 반영할 input의 선택자를 지정하세요.</p>
     </section>
     <section class="doc_section" id="examples">
         <h2>사용 예제</h2><p>모든 예제를 한 페이지에서 PC·MO로 비교하고 실행할 수 있습니다. MO 레이어는 현재 브라우저 뷰포트 기준으로 표시됩니다.</p>
@@ -86,7 +86,7 @@
                     </div>
                 </div></div>
                 </div>
-                <div class="demo_source"><p class="source_title">HTML</p><pre><code>&lt;button type="button" w24-picker="multiple" w24-picker-year="2026" w24-picker-month="12" w24-picker-value="2026-12-05,2026-12-08,2026-12-09,2026-12-12" aria-label="지정 월 내 날짜 선택"&gt;&lt;/button&gt;</code></pre></div>
+                <div class="demo_source"><p class="source_title">HTML</p><pre><code>&lt;button type="button" w24-picker="multiple" w24-picker-month="2026-12"&gt;&lt;/button&gt;</code></pre></div>
             </div>
         </section>
         <section class="datepicker_page_item" aria-labelledby="example_3">
@@ -113,7 +113,7 @@
                     </div>
                 </div></div>
                 </div>
-                <div class="demo_source"><p class="source_title">HTML</p><pre><code>&lt;button type="button" w24-picker="multiple" aria-label="여러 날짜 선택"&gt;&lt;/button&gt;</code></pre></div>
+                <div class="demo_source"><p class="source_title">HTML</p><pre><code>&lt;button type="button" w24-picker="multiple"&gt;&lt;/button&gt;</code></pre></div>
             </div>
         </section>
         <section class="datepicker_page_item" aria-labelledby="example_4">
@@ -144,7 +144,7 @@
                 <label for="w24dp_date_count_mo">날짜 개수</label>
                 <input id="w24dp_date_count_mo" type="text" class="input_txt" name="workdayCount_mo"></div>
                 </div>
-                <div class="demo_source"><p class="source_title">HTML</p><pre><code>&lt;button type="button" w24-picker="workday" w24-picker-count="#w24dp_date_count" w24-picker-holidays="2026-12-25" w24-picker-holiday-add="2026-12-24,2026-12-31" w24-picker-holiday-exclude="2026-12-24" w24-picker-value="2026-12-29" aria-label="날짜 선택"&gt;&lt;/button&gt;</code></pre></div>
+                <div class="demo_source"><p class="source_title">HTML</p><pre><code>&lt;button type="button" w24-picker="workday" w24-picker-holiday-add="2026-12-24,2026-12-31" w24-picker-holiday-exclude="2026-12-24" w24-picker-count="#w24dp_date_count"&gt;&lt;/button&gt;</code></pre></div>
             </div>
         </section>
         <section class="datepicker_page_item" aria-labelledby="example_5">
@@ -175,7 +175,7 @@
                 <label for="w24dp_popup_date_count_mo">날짜 개수</label>
                 <input id="w24dp_popup_date_count_mo" type="text" class="input_txt" name="popupWorkdayCount_mo"></div>
                 </div>
-                <div class="demo_source"><p class="source_title">HTML</p><pre><code>&lt;button type="button" w24-picker="workday" w24-picker-view="popup" w24-picker-month="2026-10" w24-picker-holiday-add="2026-10-05,2026-10-09" w24-picker-count="#w24dp_popup_date_count" aria-label="근무일 선택"&gt;&lt;/button&gt;</code></pre></div>
+                <div class="demo_source"><p class="source_title">HTML</p><pre><code>&lt;button type="button" w24-picker="workday" w24-picker-view="popup" w24-picker-count="#w24dp_popup_date_count"&gt;&lt;/button&gt;</code></pre></div>
             </div>
         </section>
         <section class="datepicker_page_item" aria-labelledby="example_6">
@@ -202,7 +202,7 @@
                     </div>
                 </div></div>
                 </div>
-                <div class="demo_source"><p class="source_title">HTML</p><pre><code>&lt;button type="button" w24-picker="month" w24-picker-min-year="1950" w24-picker-max-year="2050" aria-label="월 선택"&gt;&lt;/button&gt;</code></pre></div>
+                <div class="demo_source"><p class="source_title">HTML</p><pre><code>&lt;button type="button" w24-picker="month"&gt;&lt;/button&gt;</code></pre></div>
             </div>
         </section>
         <section class="datepicker_page_item" aria-labelledby="example_7">
@@ -243,8 +243,7 @@
                     </div>
                 </div></div>
                 </div>
-                <div class="demo_source"><p class="source_title">HTML</p><pre><code>&lt;button type="button" w24-picker="month" aria-label="재학기간 시작월 선택"&gt;&lt;/button&gt;
-&lt;button type="button" w24-picker="month" aria-label="재학기간 종료월 선택"&gt;&lt;/button&gt;</code></pre></div>
+                <div class="demo_source"><p class="source_title">HTML</p><pre><code>&lt;button type="button" w24-picker="month"&gt;&lt;/button&gt;</code></pre></div>
             </div>
         </section>
         <section class="datepicker_page_item" aria-labelledby="example_8">
@@ -285,8 +284,7 @@
                     </div>
                 </div></div>
                 </div>
-                <div class="demo_source"><p class="source_title">HTML</p><pre><code>&lt;button type="button" w24-picker="single" aria-label="기간 시작일 선택"&gt;&lt;/button&gt;
-&lt;button type="button" w24-picker="single" aria-label="기간 종료일 선택"&gt;&lt;/button&gt;</code></pre></div>
+                <div class="demo_source"><p class="source_title">HTML</p><pre><code>&lt;button type="button" w24-picker&gt;&lt;/button&gt;</code></pre></div>
             </div>
         </section>
         <section class="datepicker_page_item" aria-labelledby="example_9">
@@ -313,7 +311,7 @@
                     </div>
                 </div></div>
                 </div>
-                <div class="demo_source"><p class="source_title">HTML</p><pre><code>&lt;button type="button" w24-picker="single" w24-picker-lang="en" aria-label="Choose date"&gt;&lt;/button&gt;</code></pre></div>
+                <div class="demo_source"><p class="source_title">HTML</p><pre><code>&lt;button type="button" w24-picker-lang="en"&gt;&lt;/button&gt;</code></pre></div>
             </div>
         </section>
         </form>
