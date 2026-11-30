@@ -12,7 +12,7 @@
 .datepicker_page a:focus-visible,.datepicker_page [tabindex="0"]:focus-visible{outline:3px solid #245bc3;outline-offset:2px}
 .datepicker_page .doc_nav{display:flex;gap:8px 20px;flex-wrap:wrap}
 .datepicker_page .doc_nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
-.datepicker_page .doc_section{margin-top:32px;scroll-margin-top:32px;padding:26px 0;padding-top:116px;border-bottom:1px solid var(--gray_30)}
+.datepicker_page .doc_section{margin-top:32px;scroll-margin-top:32px;padding:26px 0;padding-top:136px;border-bottom:1px solid var(--gray_30)}
 .datepicker_page .doc_install{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}
 .datepicker_page .doc_install section,.datepicker_page .datepicker_page_item{border:1px solid var(--gray_30);padding:16px;border-radius:8px;min-width:0}
 .datepicker_page pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;margin:0;padding:12px;border:1px solid var(--gray_30);border-radius:6px;background:#f6f8fa;color:var(--gray_90);font:13px/1.65 Consolas,monospace}
