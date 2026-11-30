@@ -1683,7 +1683,7 @@ function swiperActiveIndex(swiper) {
     // YYYY-MM-DD 형식의 공통 공휴일을 이 목록에 등록합니다.
     var commonHolidays = [];
 
-    var trigger = 'button[w24-date-picker], button[w24-datepicker], button[data-work24-datepicker]';
+    var trigger = 'button[w24-picker], button[w24-datepicker], button[w24-date-picker], button[data-work24-datepicker]';
     var active;
     var languages = {
         ko: {
@@ -1724,14 +1724,30 @@ function swiperActiveIndex(swiper) {
     }
 
     function button(text, action, label) {
-        var $button = $('<button type="button">').attr('data-dp-action', action).text(text);
+        var $button = $('<button type="button">').attr('w24-picker-action', action).text(text);
         if (label) $button.attr('aria-label', label);
         return $button;
     }
 
+    var legacyOptionNames = {
+        'holiday-add': 'holidays-add',
+        'holiday-exclude': 'holidays-exclude',
+        'year': 'locked-year',
+        'month': 'locked-month',
+        'count': 'count-target',
+        'skip-weekends': 'disable-weekends',
+        'view': 'presentation',
+        'min': 'min-count',
+        'max': 'max-count'
+    };
+
     function dateOption($trigger, name) {
-        var value = $trigger.attr('w24-date-' + name);
-        return value === undefined ? $trigger.attr('data-dp-' + name) : value;
+        var value = $trigger.attr('w24-picker-' + name);
+        if (value !== undefined) return value;
+
+        var legacyName = legacyOptionNames[name] || name;
+        value = $trigger.attr('w24-date-' + legacyName);
+        return value === undefined ? $trigger.attr('data-dp-' + legacyName) : value;
     }
 
     function dateList($trigger, attribute) {
@@ -1743,12 +1759,12 @@ function swiperActiveIndex(swiper) {
         var holidays = {};
         var dates = commonHolidays.concat(
             dateList($trigger, 'holidays'),
-            dateList($trigger, 'holidays-add')
+            dateList($trigger, 'holiday-add')
         );
         $.each(dates, function (_, value) {
             if (parse(value, false)) holidays[value] = true;
         });
-        $.each(dateList($trigger, 'holidays-exclude'), function (_, value) {
+        $.each(dateList($trigger, 'holiday-exclude'), function (_, value) {
             delete holidays[value];
         });
         return holidays;
@@ -1806,7 +1822,8 @@ function swiperActiveIndex(swiper) {
 
     function setup(element) {
         var $trigger = $(element);
-        var mode = $trigger.attr('w24-datepicker');
+        var mode = $trigger.attr('w24-picker');
+        if (mode === undefined) mode = $trigger.attr('w24-datepicker');
         if (mode === undefined) mode = $trigger.attr('w24-date-picker');
         if (mode === undefined) mode = $trigger.attr('data-work24-datepicker');
         if (mode === 'multiple') mode = 'multi';
@@ -1833,10 +1850,10 @@ function swiperActiveIndex(swiper) {
         }
         $field.toggleClass('w24dp_field_wide', multi);
         var $value = multi ? $('<input type="hidden">') : $display;
-        var countTarget = dateOption($trigger, 'count-target');
-        var $countScope = $trigger.closest('[w24-date-scope], [data-dp-scope]');
+        var countTarget = dateOption($trigger, 'count');
+        var $countScope = $trigger.closest('[w24-picker-scope], [w24-date-scope], [data-dp-scope]');
         if (!$countScope.length) $countScope = $trigger.closest('form');
-        var disableWeekends = dateOption($trigger, 'disable-weekends');
+        var disableWeekends = dateOption($trigger, 'skip-weekends');
         var displayName = $display.attr('name');
         var name = displayName || dateOption($trigger, 'name');
         var initial = dateOption($trigger, 'value');
@@ -1850,9 +1867,9 @@ function swiperActiveIndex(swiper) {
         }
 
         var years = yearBounds($trigger);
-        var monthSetting = dateOption($trigger, 'locked-month');
+        var monthSetting = dateOption($trigger, 'month');
         var absoluteMonth = parse(monthSetting, true);
-        var fixedYear = absoluteMonth ? absoluteMonth.getFullYear() : configuredYear($trigger, 'locked-year');
+        var fixedYear = absoluteMonth ? absoluteMonth.getFullYear() : configuredYear($trigger, 'year');
         var fixedMonth = absoluteMonth ? absoluteMonth.getMonth() :
             (/^(0?[1-9]|1[0-2])$/.test(monthSetting) ? Number(monthSetting) - 1 : null);
         if (fixedYear) years = { min: fixedYear, max: fixedYear };
@@ -1864,7 +1881,7 @@ function swiperActiveIndex(swiper) {
             min: new Date(years.min || 1000, 0, 1), max: new Date(years.max || 9999, 11, 31),
             fixedYear: fixedYear, fixedMonth: fixedMonth,
             disableWeekends: disableWeekends === undefined ? workday : disableWeekends === 'true',
-            popup: multi && dateOption($trigger, 'presentation') === 'popup',
+            popup: multi && dateOption($trigger, 'view') === 'popup',
             holidays: buildHolidays($trigger),
             label: label || languages[lang][mode]
         };
@@ -1992,7 +2009,7 @@ function swiperActiveIndex(swiper) {
 
     function focusCalendar(state) {
         var $date = state.$body.find('[tabindex="0"]');
-        var target = ($date.length ? $date : state.$dialog.find('[data-dp-action="close"]'))[0];
+        var target = ($date.length ? $date : state.$dialog.find('[w24-picker-action="close"]'))[0];
         if (target) target.focus();
     }
 
@@ -2057,7 +2074,7 @@ function swiperActiveIndex(swiper) {
             }
 
             var focused = key === format(date, state.monthOnly);
-            $cell.attr({ 'data-dp-date': key, tabindex: focused ? '0' : '-1', 'aria-selected': String(selected) });
+            $cell.attr({ 'w24-picker-date': key, tabindex: focused ? '0' : '-1', 'aria-selected': String(selected) });
             if (!state.monthOnly && selected) {
                 var prev = format(new Date(item.getFullYear(), item.getMonth(), item.getDate() - 1), false);
                 var next = format(new Date(item.getFullYear(), item.getMonth(), item.getDate() + 1), false);
@@ -2079,8 +2096,8 @@ function swiperActiveIndex(swiper) {
     function canApply(state) {
         var count = state.draft.length;
         if (!state.multi) return count === 1;
-        return count >= countOption(state.$trigger, 'min-count', 0) &&
-            count <= countOption(state.$trigger, 'max-count', Infinity);
+        return count >= countOption(state.$trigger, 'min', 0) &&
+            count <= countOption(state.$trigger, 'max', Infinity);
     }
 
     function renderSelection(state) {
@@ -2090,7 +2107,7 @@ function swiperActiveIndex(swiper) {
         state.$list.empty();
         $.each(state.draft, function (_, value) {
             var label = state.lang === 'ko' ? value + ' ' + state.words.remove : state.words.remove + ' ' + value;
-            $('<li>').append($('<span>').text(value), button('×', 'remove', label).attr('data-dp-remove', value))
+            $('<li>').append($('<span>').text(value), button('×', 'remove', label).attr('w24-picker-remove', value))
                 .appendTo(state.$list);
         });
     }
@@ -2133,7 +2150,7 @@ function swiperActiveIndex(swiper) {
     }
 
     function gridKey(state, event) {
-        var date = parse($(event.target).attr('data-dp-date'), state.monthOnly);
+        var date = parse($(event.target).attr('w24-picker-date'), state.monthOnly);
         if (!date) return;
         var code = event.which || event.keyCode;
         var step = state.monthOnly ? 4 : 7;
@@ -2201,10 +2218,10 @@ function swiperActiveIndex(swiper) {
         }).on('click', function (event) {
             event.work24DatepickerInside = true;
             if (state.popup && event.target === this) close(state, false);
-        }).on('click', '[data-dp-date]', function () {
-            state.cursor = parse($(this).attr('data-dp-date'), state.monthOnly);
-            select(state, $(this).attr('data-dp-date'));
-        }).on('change', '[data-dp-restriction]', function () {
+        }).on('click', '[w24-picker-date]', function () {
+            state.cursor = parse($(this).attr('w24-picker-date'), state.monthOnly);
+            select(state, $(this).attr('w24-picker-date'));
+        }).on('change', '[w24-picker-restriction]', function () {
             state.disableWeekends = this.checked;
             state.draft = $.grep(state.draft, function (key) {
                 return canSelect(state, parse(key, false));
@@ -2216,15 +2233,15 @@ function swiperActiveIndex(swiper) {
             var amount = (+state.$year.val() - state.cursor.getFullYear()) * 12 + month - state.cursor.getMonth();
             state.cursor = clamp(state, moveMonth(state.cursor, amount));
             render(state, false);
-        }).on('click', '[data-dp-action]', function () {
-            var action = $(this).attr('data-dp-action');
+        }).on('click', '[w24-picker-action]', function () {
+            var action = $(this).attr('w24-picker-action');
             if (action === 'close') {
                 close(state, false);
             } else if (action === 'apply') {
                 if (canApply(state)) close(state, true);
             } else if (action === 'remove' || action === 'reset') {
                 var index = state.$list.find('button').index(this);
-                var value = $(this).attr('data-dp-remove');
+                var value = $(this).attr('w24-picker-remove');
                 state.draft = action === 'reset' ? [] : $.grep(state.draft, function (item) { return item !== value; });
                 render(state, false);
                 renderSelection(state);
@@ -2284,7 +2301,7 @@ function swiperActiveIndex(swiper) {
             $('<span class="w24dp_legend_disabled">').text(state.lang === 'ko' ? '선택 불가능일' : 'Unavailable').appendTo($legend);
             var $label = $('<label class="w24dp_restriction">')
                 .text(state.lang === 'ko' ? '주말 및 공휴일 선택 제한' : 'Exclude weekends and holidays').appendTo($toolbar);
-            $('<input type="checkbox" data-dp-restriction>').prop('checked', state.disableWeekends).appendTo($label);
+            $('<input type="checkbox" w24-picker-restriction>').prop('checked', state.disableWeekends).appendTo($label);
         }
         var $main = $('<div class="w24dp_main">').appendTo($content);
         var $header = $('<div class="w24dp_header">').appendTo($main);
