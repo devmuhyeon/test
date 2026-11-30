@@ -216,3 +216,15 @@
 .bottom_btn_group button[w24-picker-action] {width:100%;min-height:44px}
 .bottom_btn_group button[w24-picker-action]:focus-visible {outline:2px solid #1d308c;outline-offset:2px}
 @media (forced-colors: active) {.w24dp_content select {appearance:auto;background:Canvas;padding-right:3px}.w24dp_content [aria-selected="true"] .w24dp_date {border:2px solid Highlight}}
+
+/* 근무일 풀팝업 내부: 바텀시트와 분리 */
+.w24dp_content.w24dp_popup .w24dp_header {min-height:48px;font-size:16px}
+.w24dp_content.w24dp_popup .w24dp_grid th {height:44px}
+.w24dp_content.w24dp_popup .w24dp_grid .w24dp_date,
+.w24dp_content.w24dp_popup .w24dp_grid td:empty::after {height:clamp(34px,9.6vw,54px);line-height:normal}
+.w24dp_content.w24dp_popup .w24dp_grid .w24dp_date {display:grid;place-items:center}
+.w24dp_content.w24dp_popup .w24dp_restriction {display:inline-flex;align-self:flex-start;min-height:44px}
+.w24dp_content.w24dp_popup .w24dp_side {padding:0;margin-top:12px;border-radius:0;background:transparent}
+.w24dp_content.w24dp_popup .w24dp_summary {padding:7px 8px;gap:6px}
+.w24dp_content.w24dp_popup .w24dp_list {padding:4px;margin-top:8px;min-height:0;background:transparent}
+.w24dp_content.w24dp_popup .w24dp_list li {background:#f1f2f3}

@@ -9,7 +9,7 @@
         (function ($) {
             var mobile = /(?:^|[?&])device=mo(?:&|$)/.test(window.location.search);
             var $head = $('head');
-            var styles = mobile ? ['include/mobile/demo-layer.css', 'w24picker.mo.css'] :
+            var styles = mobile ? ['include/mobile/demo-layer.css', 'w24picker_mo.css'] :
                 ['include/pc/common.css', 'include/pc/layout.css', 'include/pc/jquery-ui.css', 'w24picker.css'];
 
             $.each(styles, function (_, href) {
@@ -59,6 +59,8 @@
         }
         body[w24-picker-device="mo"] .datepicker_page .demo_range .btn_calendar { right: 2px; }
         body[w24-picker-device="mo"] .datepicker_page .demo_range .date_line { flex: 0 0 auto; }
+        .datepicker_page .doc_install {padding:16px;border:1px solid #d5dce4;border-radius:8px;margin:24px 0}
+        .datepicker_page .doc_install pre {white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;background:#f6f8fa}
     </style>
     <script src="w24picker.js" defer></script>
 </head>
@@ -68,7 +70,13 @@
             <a href="index.html" data-test-device="pc">PC</a>
             <a href="index.html?device=mo" data-test-device="mo">Mobile</a>
         </nav>
-        <h1>고용24 공통 데이트피커</h1>
+        <h1>w24picker</h1>
+        <p>고용24 PC·모바일 공통 데이트피커 · jQuery 3.6.1</p>
+        <section class="doc_install"><h2>설치</h2><p>기존 jQuery와 공통 CSS 뒤에 환경별 CSS 하나와 공통 JS 하나를 추가합니다.</p>
+        <p><a href="dist/w24picker.css" download>PC CSS</a> · <a href="dist/w24picker_mo.css" download>MO CSS</a> · <a href="dist/w24picker.js" download>공통 JS</a></p>
+        <pre><code>&lt;button type="button" w24-picker&gt;&lt;/button&gt;</code></pre>
+        <p><a href="w24picker-pc.html">PC 적용 가이드</a> · <a href="w24picker-mo.html">모바일 적용 가이드</a> · <a href="https://github.com/devmuhyeon/test/blob/main/docs/reference.md">전체 옵션·API</a></p></section>
+        <h2>사용 예제</h2>
         <form class="datepicker_page_list">
             <div class="datepicker_page_item">
                 <h2>단일 날짜 선택</h2>
