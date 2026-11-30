@@ -24,8 +24,8 @@ PC는 `w24picker.js`와 `w24picker.css`를, 모바일은 `w24picker.js`와 `w24p
 
 ```html
 <link rel="stylesheet" href="w24picker.css">
-<script src="jquery-3.6.1.min.js" defer></script>
-<script src="w24picker.js" defer></script>
+<script src="jquery-3.6.1.min.js"></script>
+<script src="w24picker.js"></script>
 ```
 
 jQuery를 이미 로드하는 레이아웃은 기존 jQuery 로딩을 사용합니다.

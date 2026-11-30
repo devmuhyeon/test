@@ -15,7 +15,7 @@
 
 ```html
 <link rel="stylesheet" href="w24picker.css">
-<script src="w24picker.js" defer></script>
+<script src="w24picker.js"></script>
 ```
 
 모바일 JSP는 `w24picker_mo.css`를, PC JSP는 `w24picker.css`를 연결합니다. 공통 JS가 연결된 모바일 CSS 파일명(w24picker_mo.css)을 확인해 자동 구분하므로 별도의 body·폼 속성이나 초기화 설정은 필요하지 않습니다. 운영에서는 두 CSS를 동시에 로드하지 않습니다. 기존 모바일 공통 레이어 CSS가 필요합니다.
