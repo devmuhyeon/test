@@ -1,0 +1,67 @@
+/* 테스트 전용 공통 레이어 모형. 운영 배포 제외. */
+
+.w24dp_field {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+    vertical-align: middle;
+}
+
+.w24dp_field input.w24dp_display {
+    display: block;
+    box-sizing: border-box;
+    width: 160px;
+    max-width: 100%;
+    height: 40px;
+    padding: 8px 42px 8px 15px;
+    border: 1px solid #767676;
+    border-radius: 4px;
+    background: #fff;
+    color: #333;
+    font: inherit;
+    font-size: 14px;
+}
+
+.w24dp_field_wide input.w24dp_display { width: 200px; }
+
+.w24dp_field input.w24dp_display::placeholder { color: #666; }
+
+.w24dp_field button.btn_calendar {
+    background: center / 20px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none' stroke='%23333' stroke-width='1.4'%3E%3Crect x='1.5' y='3.5' width='17' height='15' rx='2.5'/%3E%3Cpath d='M5.5 1v5m9-5v5M2 8h16m-12 3h1m2.5 0h1m2.5 0h1m-8 3h1m2.5 0h1m2.5 0h1'/%3E%3C/svg%3E");
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    left: auto;
+    width: 32px;
+    height: 32px;
+    margin: -16px 0 0;
+    padding: 0;
+    border: 0;
+    text-indent: 0;
+    cursor: pointer;
+}
+
+.w24dp_field button.btn_calendar:disabled { cursor: default; opacity: .45; }
+
+.w24dp_field input.w24dp_display:focus,
+.w24dp_field button.btn_calendar:focus { outline: 2px solid #1d308c; outline-offset: 1px; }
+body[w24-picker-device="mo"] > .m_layer {display:block;position:fixed;inset:0;pointer-events:auto;isolation:isolate;overscroll-behavior:contain}
+body[w24-picker-device="mo"] > .m_layer>.dimmed {display:block;position:absolute;inset:0;z-index:0;background:rgba(0,0,0,.36)}
+body[w24-picker-device="mo"] > .m_layer>:is(.bottom_layer,.popup_full) {display:flex;flex-direction:column;align-items:stretch;box-sizing:border-box;z-index:1;position:absolute;inset:auto 0 0;transform:none;margin:0 auto;padding:0;width:100%;max-width:40rem;max-height:94%;max-height:94dvh;overflow:hidden;border:0;border-radius:16px 16px 0 0;background:white;color:#222;font:16px/1.5 'Malgun Gothic',sans-serif}
+body[w24-picker-device="mo"] > .m_layer>.popup_full {inset:0;max-width:none;height:100%;max-height:100%;border-radius:0}
+body[w24-picker-device="mo"] > .m_layer>.bottom_layer::before {content:"";display:block;flex:none;width:66px;height:4px;margin:10px auto 0;border-radius:4px;background:#555}
+body[w24-picker-device="mo"] > .m_layer .title,body[w24-picker-device="mo"] > .m_layer .popup_header {display:block;flex:none;padding:16px 56px 12px 16px;font-size:18px;font-weight:700}
+body[w24-picker-device="mo"] > .m_layer .popup_header h1 {margin:0;font:inherit}
+body[w24-picker-device="mo"] > .m_layer :is(.bottom_layer,.popup_full)>.layer_close {display:block;position:absolute;z-index:2;inset:12px 4px auto auto;width:44px;height:44px;min-width:0;padding:0;background:white;color:#222;border:0;font:24px/1 sans-serif}
+body[w24-picker-device="mo"] > .m_layer .popup_full>.layer_close {top:4px}
+body[w24-picker-device="mo"] > .m_layer .contents_popup,body[w24-picker-device="mo"] > .m_layer .layer_contents {min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 16px 12px}
+body[w24-picker-device="mo"] > .m_layer .contents_popup {flex:1}
+body[w24-picker-device="mo"] > .m_layer .bottom_btn_group {position:static;display:flex;flex:none;gap:8px;margin:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));list-style:none;background:white}
+body[w24-picker-device="mo"] > .m_layer .bottom_btn_group li {flex:1}
+body[w24-picker-device="mo"] > .m_layer .bottom_layer .bottom_btn_group li:last-child {flex:2}
+body[w24-picker-device="mo"] > .m_layer .bottom_btn_group button {width:100%;min-height:48px;font-weight:bold}
+html:has(body > .m_layer),body:has(> .m_layer) {overflow:hidden}
+body[w24-picker-device="mo"] > .m_layer {z-index:10090}
+.layer_close::before {content:'×'}
+.blind {position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.bottom_btn_group button {border:1px solid #767676;border-radius:8px;background:#fff;color:#222;font:inherit}.bottom_btn_group button.blue {background:#3c51cb;border-color:#3c51cb;color:#fff}.bottom_btn_group button:disabled {background:#eee;color:#646464}

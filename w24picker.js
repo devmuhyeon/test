@@ -211,7 +211,7 @@
             fixedYear: fixedYear, fixedMonth: fixedMonth,
             disableWeekends: disableWeekends === undefined ? workday : disableWeekends === 'true',
             mobile: mobile,
-            popup: multi && (dateOption($trigger, 'view') === 'popup' || (mobile && workday)),
+            popup: (mobile ? workday : multi) && dateOption($trigger, 'view') === 'popup',
             holidays: buildHolidays($trigger),
             label: label || languages[lang][mode], authoredName: authoredName
         };
@@ -483,7 +483,6 @@
         active = null;
         $(window).off('.work24Datepicker');
         state.$layer.remove();
-        if (state.mobile) $('html').removeClass('w24dp_modal_open');
         if (state.modal) {
             state.$background.removeAttr('inert');
             if (!commit) state.disableWeekends = state.originalRestriction;
@@ -501,6 +500,10 @@
     function select(state, key) {
         if (!state.multi) {
             state.draft = [key];
+            if (!state.mobile && !state.monthOnly) {
+                close(state, true);
+                return;
+            }
         } else {
             var index = $.inArray(key, state.draft);
             if (index === -1) state.draft.push(key);
@@ -640,17 +643,17 @@
         state.modal = mobile || state.popup;
         var id = 'w24dp_dialog';
         while (document.getElementById(id) || document.getElementById(id + '_heading') || document.getElementById(id + '_title')) id += '_1';
-        state.$layer = $('<div class="w24dp_layer">').toggleClass('m_layer w24dp_mo', mobile).appendTo('body');
-        state.$dialog = $(state.popup ?
-            '<section class="full_pop large w24dp_dialog w24dp_popup" role="dialog" aria-modal="true">' :
-            '<div class="w24dp_dialog" role="dialog">')
-            .attr({ id: id, lang: state.lang, 'aria-label': state.label })
-            .toggleClass('w24dp_month_dialog', state.monthOnly).appendTo(state.$layer);
+        state.$apply = $();
+        state.$layer = $('<div>').addClass(mobile ? 'm_layer' : 'w24dp_layer').appendTo('body');
+        state.$dialog = $(mobile ?
+            (state.popup ? '<section class="popup_full in_page dvh100">' : '<div class="bottom_layer half_layer type_title">') :
+            (state.popup ? '<section class="full_pop large w24dp_dialog w24dp_popup">' : '<div class="w24dp_dialog">'))
+            .attr({ id: id, lang: state.lang, role: 'dialog', 'aria-label': state.label })
+            .appendTo(state.$layer);
+        if (!mobile) state.$dialog.toggleClass('w24dp_month_dialog', state.monthOnly);
         if (state.modal) state.$dialog.attr('aria-modal', 'true');
         var $content = state.$dialog;
         if (mobile) {
-            state.$dialog.removeClass('full_pop large').addClass(state.popup ?
-                'popup_full in_page dvh100' : 'bottom_layer half_layer type_title');
             state.$dialog.removeAttr('aria-label').attr('aria-labelledby', id + '_title');
             var title = state.mode === 'workday' ? (state.lang === 'ko' ? '근무일 선택' : 'Select workdays') : words[state.mode];
             var $title = state.popup ? $('<h1>').appendTo($('<div class="popup_header">').appendTo($content)) :
@@ -658,7 +661,10 @@
             $title.attr('id', id + '_title').text(title);
             $content = $('<div>').addClass(state.popup ? 'contents_popup' : 'layer_contents').appendTo(state.$dialog);
             if (!state.popup) $content = $('<div class="contents_area">').appendTo($content);
+            $content.addClass('w24dp_content').toggleClass('w24dp_popup', state.popup);
             $('<div class="dimmed" aria-hidden="true">').appendTo(state.$layer);
+            state.$layer.show();
+            state.$dialog.show();
         } else if (state.popup) {
             state.$layer.addClass('w24dp_popup_layer');
             var $head = $('<div class="head">').appendTo(state.$dialog);
@@ -731,7 +737,7 @@
             state.$today.appendTo($footer);
             $('<span>').text(format(state.today, state.monthOnly)).appendTo($footer);
             button(words.close, 'close').appendTo($footer);
-            if (!state.multi) {
+            if (state.monthOnly) {
                 state.$apply = button(words.apply, 'apply').appendTo($footer);
             }
         }
@@ -763,12 +769,11 @@
             var $first = state.popup ? button(words.close, 'close').addClass('cancel') : state.$today;
             $first.addClass('btn large white').appendTo($('<li>').appendTo($bar));
             state.$apply = button(words.apply, 'apply').addClass('btn large blue').appendTo($('<li>').appendTo($bar));
-            button('×', 'close', words.close).addClass(state.popup ? 'popup_close layer_close' : 'layer_close')
-                .appendTo(state.$dialog);
+            button('', 'close', words.close).addClass(state.popup ? 'popup_close layer_close' : 'layer_close')
+                .append($('<span class="blind">').text(words.close)).appendTo(state.$dialog);
         }
 
         active = state;
-        if (mobile) $('html').addClass('w24dp_modal_open');
         if (state.modal) state.$background = state.$layer.siblings().not('[inert], script, style, link').attr('inert', '');
         bind(state);
         renderSelection(state);
