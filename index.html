@@ -4,20 +4,49 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>고용24 공통 데이트피커</title>
-    <link rel="stylesheet" href="w24picker.css">
+    <script src="jquery-3.6.1.min.js"></script>
+    <script>
+        (function ($) {
+            var mobile = /(?:^|[?&])device=mo(?:&|$)/.test(window.location.search);
+            var $head = $('head');
+            var styles = mobile ? ['w24picker.css', 'w24picker.mo.css'] :
+                ['include/pc/common.css', 'include/pc/layout.css', 'include/pc/jquery-ui.css', 'w24picker.css'];
+
+            $.each(styles, function (_, href) {
+                $('<link>', { rel: 'stylesheet', href: href }).appendTo($head);
+            });
+            if (!mobile) $('<script>', { src: 'include/pc/common.js' }).appendTo($head);
+
+            $(function () {
+                $('body').attr('w24-picker-device', mobile ? 'mo' : 'pc');
+                $('[data-test-device="' + (mobile ? 'mo' : 'pc') + '"]').attr('aria-current', 'page');
+            });
+        })(jQuery);
+    </script>
     <style>
-        .datepicker_page { max-width: 720px; margin: 48px auto; padding: 0 16px; }
+        .datepicker_page { max-width: 720px; margin: 24px auto; padding: 0 16px; }
+        .datepicker_device { display: flex; gap: 8px; margin-bottom: 24px; }
+        .datepicker_device a {
+            display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px;
+            border: 1px solid #687487; border-radius: 6px; background: #fff; color: #25354b;
+            text-decoration: none;
+        }
+        .datepicker_device a[aria-current="page"] { background: #233a62; color: #fff; font-weight: 700; }
+        .datepicker_device a:focus-visible { outline: 3px solid #254ecb; outline-offset: 2px; }
         .datepicker_page_list { display: flex; flex-direction: column; gap: 28px; margin-top: 24px; }
         .datepicker_page_item { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
         .datepicker_page_item h2 { margin: 0; font-size: 16px; line-height: 1.5; }
         .datepicker_page_item > .box_datepicker { width: 360px; max-width: 100%; }
         .datepicker_page_item > #w24dp_date_count { width: 80px; padding: 4px 8px; }
     </style>
-    <script src="jquery-3.6.1.min.js" defer></script>
     <script src="w24picker.js" defer></script>
 </head>
 <body>
     <main class="datepicker_page">
+        <nav class="datepicker_device" aria-label="데이트피커 테스트 환경">
+            <a href="index.html" data-test-device="pc">PC</a>
+            <a href="index.html?device=mo" data-test-device="mo">Mobile</a>
+        </nav>
         <h1>고용24 공통 데이트피커</h1>
         <form class="datepicker_page_list">
             <div class="datepicker_page_item">
