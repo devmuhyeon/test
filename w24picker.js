@@ -141,6 +141,17 @@
         state.$year.val(year);
     }
 
+    function isMobile($trigger) {
+        // Only the bundled demos display both environments on one page.
+        var $demo = $trigger.closest('.demo_device.demo_pc, .demo_device.demo_mo, body.demo_mo');
+        if ($demo.length) return $demo.hasClass('demo_mo');
+
+        // The production JSP loads one environment stylesheet.
+        return $('link[rel~="stylesheet"]').filter(function () {
+            return /(?:^|\/)w24picker_mo\.css(?:[?#].*)?$/i.test($(this).attr('href') || '');
+        }).length > 0;
+    }
+
     function setup(element) {
         var $trigger = $(element);
         var mode = $trigger.attr('w24-picker');
@@ -150,8 +161,7 @@
         if (mode === 'multiple') mode = 'multi';
         if (mode !== 'month' && mode !== 'multi' && mode !== 'workday') mode = 'day';
         var workday = mode === 'workday';
-        // The JSP loads exactly one environment stylesheet; demo sections may override it.
-        var mobile = ($trigger.css('--w24picker-layout') || '').trim() === 'mo';
+        var mobile = isMobile($trigger);
         var multi = mode === 'multi' || workday;
 
         var state = $trigger.data('work24Datepicker');
