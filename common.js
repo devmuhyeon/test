@@ -1806,8 +1806,8 @@ function swiperActiveIndex(swiper) {
 
     function setup(element) {
         var $trigger = $(element);
-        var mode = $trigger.attr('w24-date-picker');
-        if (mode === undefined) mode = $trigger.attr('w24-datepicker');
+        var mode = $trigger.attr('w24-datepicker');
+        if (mode === undefined) mode = $trigger.attr('w24-date-picker');
         if (mode === undefined) mode = $trigger.attr('data-work24-datepicker');
         if (mode === 'multiple') mode = 'multi';
         if (mode !== 'month' && mode !== 'multi' && mode !== 'workday') mode = 'day';

@@ -8,24 +8,24 @@
 
 1. `datepicker.css` 내용을 첫 번째 공통 CSS의 아이콘 정의 앞에 삽입합니다.
 2. `datepicker.js` 내용을 공통 JS 최하단에 추가합니다. 기존 jQuery 3.6.1 로딩을 유지합니다.
-3. JSP에서 기존 `.box_table_group.box_datepicker > .cell > .box_ipt` 안에 `.input_txt`와 `.btn_calendar`를 배치합니다. 버튼의 `w24-date-picker`에 유형을 지정합니다. 값이 비어 있으면 단일 날짜입니다. 공통 스크립트는 `btn_calendar` 클래스와 기본 버튼명을 자동으로 붙입니다. jQuery UI 달력과 함께 사용하는 화면에서는 각각의 마크업을 사용합니다.
+3. JSP에서 기존 `.box_table_group.box_datepicker > .cell > .box_ipt` 안에 `.input_txt`와 `.btn_calendar`를 배치합니다. 버튼의 `w24-datepicker`에 유형을 지정합니다. 값이 비어 있으면 단일 날짜입니다. 공통 스크립트는 `btn_calendar` 클래스와 기본 버튼명을 자동으로 붙입니다. jQuery UI 달력과 함께 사용하는 화면에서는 각각의 마크업을 사용합니다.
 
 ```html
 <div class="box_table_group box_datepicker">
     <div class="cell">
         <span class="box_ipt">
             <input type="text" class="input_txt" placeholder="YYYY-MM-DD">
-            <button type="button" w24-date-picker></button>
+            <button type="button" w24-datepicker></button>
         </span>
     </div>
 </div>
 ```
 
-위 기본 입력란만으로 동작합니다. 폼 전송이 필요할 때 `name`을 지정합니다. 연결된 `label`, `aria-label`, `aria-labelledby`, `title`이 있으면 사용하며, 모두 없으면 달력 버튼의 이름으로 입력란에 `aria-label`을 생성합니다. 기존 입력란의 `id`, 직접 입력과 연결된 이벤트를 유지합니다. `single`·`month`는 기존 입력란의 `name`으로 값을 전송합니다. 기간 월 선택은 시작·종료 입력란에 각각 `w24-date-picker="month"`를, 기간 날짜 선택은 각각 `w24-date-picker="single"`을 지정합니다. 기존 jQuery UI에 바인딩된 필드를 전환할 경우, 해당 필드는 기존 초기화 대상에서 빼고 새 버튼에만 `w24-date-picker`를 적용합니다.
+위 기본 입력란만으로 동작합니다. 폼 전송이 필요할 때 `name`을 지정합니다. 연결된 `label`, `aria-label`, `aria-labelledby`, `title`이 있으면 사용하며, 모두 없으면 달력 버튼의 이름으로 입력란에 `aria-label`을 생성합니다. 기존 입력란의 `id`, 직접 입력과 연결된 이벤트를 유지합니다. `single`·`month`는 기존 입력란의 `name`으로 값을 전송합니다. 기간 월 선택은 시작·종료 입력란에 각각 `w24-datepicker="month"`를, 기간 날짜 선택은 각각 `w24-datepicker="single"`을 지정합니다. 기존 jQuery UI에 바인딩된 필드를 전환할 경우, 해당 필드는 기존 초기화 대상에서 빼고 새 버튼에만 `w24-datepicker`를 적용합니다.
 
 | 속성 | 값 |
 | --- | --- |
-| `w24-date-picker` | 값 생략 또는 `single` 단일 날짜, `multiple` 다중 날짜, `month` 월, `workday` 근무일 |
+| `w24-datepicker` | 값 생략 또는 `single` 단일 날짜, `multiple` 다중 날짜, `month` 월, `workday` 근무일 |
 | `w24-date-value` | 서버 초깃값. `2026-12-05`, `2026-12`, 또는 `2026-12-05,2026-12-12` |
 | `w24-date-locked-year` | `2026`처럼 연도를 고정합니다. |
 | `w24-date-locked-month` | `12`처럼 월을 고정하거나, `2026-12`처럼 연도와 월을 함께 고정합니다. |
@@ -33,7 +33,7 @@
 
 선택값은 각각 `YYYY-MM-DD`, `YYYY-MM`, 날짜 목록을 쉼표로 연결한 문자열입니다. 다중 선택은 **적용**에서 저장하며 빈 목록도 적용할 수 있습니다. 저장값이 바뀌면 hidden input의 `change`와 버튼의 `work24datepicker:change` 이벤트가 발생합니다. 버튼 이벤트의 두 번째 인수는 단일 날짜·월 모드에서 문자열이고 다중 모드에서 날짜 배열입니다.
 
-버튼 안의 `span.blind`에 `방문일`처럼 필드명을 넣으면 선택값과 함께 버튼의 `aria-label`을 자동 생성합니다. 버튼이 비어 있으면 유형별 기본 이름을 지정하고 `span.blind`를 생성합니다. `w24-date-picker`가 없는 기존 버튼에는 이 컴포넌트가 연결되지 않습니다.
+버튼 안의 `span.blind`에 `방문일`처럼 필드명을 넣으면 선택값과 함께 버튼의 `aria-label`을 자동 생성합니다. 버튼이 비어 있으면 유형별 기본 이름을 지정하고 `span.blind`를 생성합니다. `w24-datepicker`가 없는 기존 버튼에는 이 컴포넌트가 연결되지 않습니다.
 
 폼의 전송 이름은 `input`에 `name`으로 지정합니다. 다중 날짜와 근무일은 같은 이름의 hidden input에 날짜 목록을 저장합니다. 날짜를 직접 입력할 때 여러 건은 `YYYY-MM-DD` 형식의 날짜를 쉼표로 구분합니다.
 
@@ -45,7 +45,7 @@
 | 기간 날짜 선택 | `single` 입력란 두 개에 시작일과 종료일을 각각 선택 | 시작일 `2026-12-05`, 종료일 `2026-12-08` |
 | 기간 월 선택 | `month` 입력란 두 개에 시작월과 종료월을 각각 선택 | 시작월 `2026-10`, 종료월 `2026-12` |
 
-기존 `w24-datepicker`와 `data-dp-*` 설정도 읽습니다. 새 이름이 함께 있으면 `w24-date-*` 설정을 우선합니다.
+기존 `data-dp-*` 옵션과 `w24-date-picker` 별칭도 읽습니다. 새 이름이 함께 있으면 `w24-date-*` 설정을 우선합니다.
 
 ## 연도와 월 고정
 
@@ -71,7 +71,7 @@ var commonHolidays = ['2026-12-30', '2026-12-31'];
 <label for="work-dates">날짜</label>
 <div class="w24dp_field">
     <input type="text" id="work-dates" name="workDates">
-    <button type="button" class="btn_calendar" w24-date-picker="workday" w24-date-count-target="#w24dp_date_count" w24-date-holidays="2026-12-25" w24-date-holidays-add="2026-12-24,2026-12-31" w24-date-holidays-exclude="2026-12-24"><span class="blind">달력선택</span></button>
+    <button type="button" class="btn_calendar" w24-datepicker="workday" w24-date-count-target="#w24dp_date_count" w24-date-holidays="2026-12-25" w24-date-holidays-add="2026-12-24,2026-12-31" w24-date-holidays-exclude="2026-12-24"><span class="blind">달력선택</span></button>
 </div>
 <label for="w24dp_date_count">날짜 개수</label>
 <input id="w24dp_date_count" name="workdayCount" type="text">
@@ -93,7 +93,7 @@ var commonHolidays = ['2026-12-30', '2026-12-31'];
 
 ## 큰 달력 팝업
 
-`w24-date-picker="workday"` 버튼에 `w24-date-presentation="popup"`을 추가합니다. 지정 월만 표시하려면 `w24-date-locked-month="2026-10"`을 함께 사용합니다. 주말·공휴일 제한을 다시 켜면 선택 목록에서 제한 대상 날짜가 제거됩니다. **적용**은 날짜와 개수를 입력란에 반영하고, **닫기**와 `Esc`는 변경을 취소합니다.
+`w24-datepicker="workday"` 버튼에 `w24-date-presentation="popup"`을 추가합니다. 지정 월만 표시하려면 `w24-date-locked-month="2026-10"`을 함께 사용합니다. 주말·공휴일 제한을 다시 켜면 선택 목록에서 제한 대상 날짜가 제거됩니다. **적용**은 날짜와 개수를 입력란에 반영하고, **닫기**와 `Esc`는 변경을 취소합니다.
 
 ## 선택값 확정
 
