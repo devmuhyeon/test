@@ -543,7 +543,7 @@
         state.$layer.on('keydown', function (event) {
             handlePopupKey(state, event);
         }).on('click', function (event) {
-            event.work24DatepickerInside = true;
+            (event.originalEvent || event).work24DatepickerInside = true;
             if (state.popup && event.target === this) close(state, false);
         }).on('click', '[w24-picker-date]', function () {
             state.cursor = parse($(this).attr('w24-picker-date'), state.monthOnly);
@@ -714,7 +714,7 @@
     $(function () {
         $(trigger).each(function () { setup(this); });
         $(document).on('click.work24Datepicker', trigger, function (event) {
-            event.work24DatepickerInside = true;
+            (event.originalEvent || event).work24DatepickerInside = true;
             var state = setup(this);
             if (active === state) {
                 close(state, false);
@@ -725,7 +725,7 @@
         }).on('keydown.work24Datepicker', trigger, function (event) {
             if (active && active.$trigger[0] === this) handlePopupKey(active, event);
         }).on('click.work24Datepicker', function (event) {
-            if (!active || event.work24DatepickerInside) return;
+            if (!active || (event.originalEvent || event).work24DatepickerInside) return;
             var target = event.target;
             if (target === active.$trigger[0] || $.contains(active.$trigger[0], target) ||
                 target === active.$dialog[0] || $.contains(active.$dialog[0], target)) return;
