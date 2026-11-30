@@ -1,0 +1,45 @@
+/* index.html 전용 문서·데모 스타일. 운영 배포 제외. */
+.datepicker_page {--doc_ink:#192b3c;--doc_line:#d5dce4;--doc_link:#244ca1;box-sizing:border-box;max-width:1200px;margin:0 auto;padding:32px 24px 64px;color:var(--doc_ink);font:16px/1.6 system-ui,'Malgun Gothic',sans-serif;overflow-wrap:anywhere}
+.datepicker_page *{box-sizing:border-box}
+.datepicker_page .doc_header{border-bottom:1px solid var(--doc_line);padding:16px 0 24px}
+.datepicker_page .doc_eyebrow{font-size:13px;font-weight:700;letter-spacing:.06em;color:#46576a}
+.datepicker_page h1{font-size:42px;line-height:1.2;margin:8px 0 12px}
+.datepicker_page h2{font-size:24px;line-height:1.4;margin:0 0 16px}
+.datepicker_page h3{font-size:18px;line-height:1.4;margin:0 0 12px}
+.datepicker_page h4{font-size:14px;line-height:1.5;margin:0 0 8px;color:#46576a}
+.datepicker_page p{margin:8px 0 12px}
+.datepicker_page a{color:var(--doc_link);text-decoration:underline;text-underline-offset:3px}
+.datepicker_page a:focus-visible,.datepicker_page [tabindex="0"]:focus-visible{outline:3px solid #245bc3;outline-offset:2px}
+.datepicker_page .doc_nav{display:flex;gap:8px 20px;flex-wrap:wrap}
+.datepicker_page .doc_nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.datepicker_page .doc_section{padding:26px 0;border-bottom:1px solid var(--doc_line)}
+.datepicker_page .doc_install{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}
+.datepicker_page .doc_install section,.datepicker_page .datepicker_page_item{border:1px solid var(--doc_line);padding:16px;border-radius:8px;min-width:0}
+.datepicker_page pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;margin:0;padding:12px;border:1px solid var(--doc_line);border-radius:6px;background:#f6f8fa;color:var(--doc_ink);font:13px/1.65 Consolas,monospace}
+.datepicker_page code{font-family:Consolas,monospace}
+.datepicker_page .datepicker_page_list{display:flex;flex-direction:column;gap:16px}
+.datepicker_page .demo_row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:start}
+.datepicker_page .demo_examples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.datepicker_page .demo_device{min-width:0;padding:10px;border:1px solid var(--doc_line);border-radius:6px}
+.datepicker_page .demo_description,.datepicker_page .source_title{font-size:14px;color:#46576a}
+.datepicker_page .source_title{font-weight:700;margin:0 0 8px}
+.datepicker_page .demo_device > .box_datepicker{width:100%;max-width:100%;min-width:0}
+.datepicker_page .demo_device > label{display:inline-block;margin-top:12px}
+.datepicker_page .demo_device > input{width:64px;max-width:100%}
+.datepicker_page .demo_device .cell{min-width:0}
+.datepicker_page .demo_device .box_ipt{max-width:100%}
+.datepicker_page .demo_device .demo_range{display:flex;flex-flow:row nowrap;align-items:center;gap:6px}
+.datepicker_page .demo_device .demo_range > .cell{display:flex;flex:1 1 0;align-items:center;min-width:0;gap:4px}
+.datepicker_page .demo_device .demo_range > .cell:last-child{flex:1 1 0}
+.datepicker_page .demo_device .demo_range .box_ipt{flex:1 1 0;min-width:0;width:100%}
+.datepicker_page .demo_device .demo_range .w24dp_display{width:100%;min-width:0;padding-left:5px;padding-right:30px}
+.datepicker_page .demo_device .demo_range .btn_calendar{right:0;width:30px}
+.datepicker_page .demo_device .demo_range .date_line{flex:0 0 auto;margin:0;width:auto;align-self:center}
+.datepicker_page .demo_device:has(.demo_range){grid-column:1/-1}
+.datepicker_page .doc_table_wrap{max-width:100%;overflow:auto}
+.datepicker_page .doc_table{width:100%;min-width:600px;border-collapse:collapse;font-size:14px}
+.datepicker_page .doc_table caption{text-align:left;font-weight:700}
+.datepicker_page .doc_table th,.datepicker_page .doc_table td{text-align:left;padding:10px;border-bottom:1px solid var(--doc_line);vertical-align:top}
+.datepicker_page .doc_table thead th{background:#f6f8fa}
+@media(max-width:850px){.datepicker_page .demo_row{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.datepicker_page{padding:16px 12px 40px}.datepicker_page .doc_install,.datepicker_page .demo_examples{grid-template-columns:minmax(0,1fr)}.datepicker_page .datepicker_page_item{padding:12px}}

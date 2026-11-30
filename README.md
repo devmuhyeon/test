@@ -2,7 +2,7 @@
 
 고용24 PC·모바일 공통 데이트피커 · jQuery 3.6.1 기반
 
-[PC 데모](https://devmuhyeon.github.io/test/) · [모바일 데모](https://devmuhyeon.github.io/test/?device=mo) · [PC 적용 가이드](w24picker-pc.html) · [모바일 적용 가이드](w24picker-mo.html)
+[통합 사용 가이드 · PC/MO 라이브 예제](https://devmuhyeon.github.io/test/)
 
 ## 설치
 
