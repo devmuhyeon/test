@@ -1,6 +1,6 @@
 # w24picker
 
-고용24 PC·모바일 공통 데이트피커 · v1.0.0 · jQuery 3.6.1 기반
+고용24 PC·모바일 공통 데이트피커 · v1.1.0 · jQuery 3.6.1 기반
 
 [통합 사용 가이드 · PC/MO 라이브 예제](https://devmuhyeon.github.io/test/)
 
@@ -35,8 +35,8 @@
 | 단일 날짜 | `w24-picker="single"` | 즉시 반영 | 바텀시트·적용 |
 | 다중 날짜 | `w24-picker="multiple"` | 적용 | 바텀시트·적용 |
 | 월 | `w24-picker="month"` | 적용 | 바텀시트·적용 |
-| 근무일 | `w24-picker="workday"` | 적용 | 바텀시트·적용 |
-| 근무일 팝업 | 근무일 + `w24-picker-view="popup"` | 중앙 팝업 | 풀팝업 |
+| 다중 날짜 · 개수 계산 | `w24-picker="multiple"` + `w24-picker-count` | 적용 | 바텀시트·적용 |
+| 근무일 | `w24-picker="workday"` | 중앙 팝업·적용 | 풀팝업·적용 |
 
 ## 상세 문서
 

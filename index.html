@@ -60,35 +60,8 @@
                 <div class="demo_source"><p class="source_title">HTML</p><pre><code>&lt;button type="button" w24-picker="single"&gt;&lt;/button&gt;</code></pre></div>
             </div>
         </section>
-        <section class="datepicker_page_item" aria-labelledby="example_2">
-            <h3 id="example_2">다중 날짜 선택 · 선택 월 고정</h3>
-            <p class="demo_description">연도와 월을 고정합니다.</p>
-            <div class="demo_row">
-                <div class="demo_examples">
-                    <div class="demo_device demo_pc"><h4>PC</h4>
-                <div class="box_table_group box_datepicker">
-                    <div class="cell">
-                        <span class="box_ipt">
-                            <input type="text" class="input_txt" placeholder="YYYY-MM-DD">
-                            <button type="button" class="btn_calendar" w24-picker="multiple" w24-picker-year="2026" w24-picker-month="12" w24-picker-value="2026-12-05,2026-12-08,2026-12-09,2026-12-12" aria-label="지정 월 내 날짜 선택"></button>
-                        </span>
-                    </div>
-                </div></div>
-                    <div class="demo_device demo_mo"><h4>MO</h4>
-                <div class="box_table_group box_datepicker">
-                    <div class="cell">
-                        <span class="box_ipt">
-                            <input type="text" class="input_txt" placeholder="YYYY-MM-DD">
-                            <button type="button" class="btn_calendar" w24-picker="multiple" w24-picker-year="2026" w24-picker-month="12" w24-picker-value="2026-12-05,2026-12-08,2026-12-09,2026-12-12" aria-label="지정 월 내 날짜 선택"></button>
-                        </span>
-                    </div>
-                </div></div>
-                </div>
-                <div class="demo_source"><p class="source_title">HTML</p><pre><code>&lt;button type="button" w24-picker="multiple" w24-picker-month="2026-12"&gt;&lt;/button&gt;</code></pre></div>
-            </div>
-        </section>
         <section class="datepicker_page_item" aria-labelledby="example_3">
-            <h3 id="example_3">다중 날짜 선택 · 기간 제한 없음</h3>
+            <h3 id="example_3">다중 날짜 선택</h3>
             <p class="demo_description">다른 달로 이동해도 선택값이 유지됩니다.</p>
             <div class="demo_row">
                 <div class="demo_examples">
@@ -114,35 +87,62 @@
                 <div class="demo_source"><p class="source_title">HTML</p><pre><code>&lt;button type="button" w24-picker="multiple"&gt;&lt;/button&gt;</code></pre></div>
             </div>
         </section>
+        <section class="datepicker_page_item" aria-labelledby="example_2">
+            <h3 id="example_2">다중 날짜 선택 · 선택 월 고정</h3>
+            <p class="demo_description">연도와 월을 고정합니다.</p>
+            <div class="demo_row">
+                <div class="demo_examples">
+                    <div class="demo_device demo_pc"><h4>PC</h4>
+                <div class="box_table_group box_datepicker">
+                    <div class="cell">
+                        <span class="box_ipt">
+                            <input type="text" class="input_txt" placeholder="YYYY-MM-DD">
+                            <button type="button" class="btn_calendar" w24-picker="multiple" w24-picker-month="2026-12" w24-picker-value="2026-12-05,2026-12-08,2026-12-09,2026-12-12" aria-label="지정 월 내 날짜 선택"></button>
+                        </span>
+                    </div>
+                </div></div>
+                    <div class="demo_device demo_mo"><h4>MO</h4>
+                <div class="box_table_group box_datepicker">
+                    <div class="cell">
+                        <span class="box_ipt">
+                            <input type="text" class="input_txt" placeholder="YYYY-MM-DD">
+                            <button type="button" class="btn_calendar" w24-picker="multiple" w24-picker-month="2026-12" w24-picker-value="2026-12-05,2026-12-08,2026-12-09,2026-12-12" aria-label="지정 월 내 날짜 선택"></button>
+                        </span>
+                    </div>
+                </div></div>
+                </div>
+                <div class="demo_source"><p class="source_title">HTML</p><pre><code>&lt;button type="button" w24-picker="multiple" w24-picker-month="2026-12"&gt;&lt;/button&gt;</code></pre></div>
+            </div>
+        </section>
         <section class="datepicker_page_item" aria-labelledby="example_4">
-            <h3 id="example_4">근무일 선택</h3>
-            <p class="demo_description">주말 제외 및 날짜 개수 계산.</p>
+            <h3 id="example_4">다중 날짜 선택 · 개수 계산</h3>
+            <p class="demo_description">선택한 날짜 개수를 지정한 입력란에 반영합니다.</p>
             <div class="demo_row">
                 <div class="demo_examples">
                     <div class="demo_device demo_pc" w24-picker-scope><h4>PC</h4>
                 <div class="box_table_group box_datepicker">
                     <div class="cell">
                         <span class="box_ipt">
-                            <input type="text" class="input_txt" placeholder="YYYY-MM-DD" name="workDates_pc">
-                            <button type="button" w24-picker="workday" w24-picker-count="#w24dp_date_count_pc"></button>
+                            <input type="text" class="input_txt" placeholder="YYYY-MM-DD" name="multipleDates_pc">
+                            <button type="button" w24-picker="multiple" w24-picker-count="#w24dp_date_count_pc"></button>
                         </span>
                     </div>
                 </div>
                 <label for="w24dp_date_count_pc">날짜 개수</label>
-                <input id="w24dp_date_count_pc" type="text" class="input_txt" name="workdayCount_pc"></div>
+                <input id="w24dp_date_count_pc" type="text" class="input_txt" name="multipleCount_pc"></div>
                     <div class="demo_device demo_mo" w24-picker-scope><h4>MO</h4>
                 <div class="box_table_group box_datepicker">
                     <div class="cell">
                         <span class="box_ipt">
-                            <input type="text" class="input_txt" placeholder="YYYY-MM-DD" name="workDates_mo">
-                            <button type="button" w24-picker="workday" w24-picker-count="#w24dp_date_count_mo"></button>
+                            <input type="text" class="input_txt" placeholder="YYYY-MM-DD" name="multipleDates_mo">
+                            <button type="button" w24-picker="multiple" w24-picker-count="#w24dp_date_count_mo"></button>
                         </span>
                     </div>
                 </div>
                 <label for="w24dp_date_count_mo">날짜 개수</label>
-                <input id="w24dp_date_count_mo" type="text" class="input_txt" name="workdayCount_mo"></div>
+                <input id="w24dp_date_count_mo" type="text" class="input_txt" name="multipleCount_mo"></div>
                 </div>
-                <div class="demo_source"><p class="source_title">HTML</p><pre><code>&lt;button type="button" w24-picker="workday" w24-picker-count="#w24dp_date_count"&gt;&lt;/button&gt;</code></pre></div>
+                <div class="demo_source"><p class="source_title">HTML</p><pre><code>&lt;button type="button" w24-picker="multiple" w24-picker-count="#w24dp_date_count"&gt;&lt;/button&gt;</code></pre></div>
             </div>
         </section>
         <section class="datepicker_page_item" aria-labelledby="example_5">
@@ -155,7 +155,7 @@
                     <div class="cell">
                         <span class="box_ipt">
                             <input type="text" class="input_txt" placeholder="YYYY-MM-DD" name="popupWorkDates_pc">
-                            <button type="button" class="btn_calendar" w24-picker="workday" w24-picker-view="popup" w24-picker-month="2026-10" w24-picker-holiday-add="2026-10-05,2026-10-09" w24-picker-count="#w24dp_popup_date_count_pc" aria-label="근무일 선택"></button>
+                            <button type="button" w24-picker="workday" w24-picker-count="#w24dp_popup_date_count_pc"></button>
                         </span>
                     </div>
                 </div>
@@ -166,14 +166,14 @@
                     <div class="cell">
                         <span class="box_ipt">
                             <input type="text" class="input_txt" placeholder="YYYY-MM-DD" name="popupWorkDates_mo">
-                            <button type="button" class="btn_calendar" w24-picker="workday" w24-picker-view="popup" w24-picker-month="2026-10" w24-picker-holiday-add="2026-10-05,2026-10-09" w24-picker-count="#w24dp_popup_date_count_mo" aria-label="근무일 선택"></button>
+                            <button type="button" w24-picker="workday" w24-picker-count="#w24dp_popup_date_count_mo"></button>
                         </span>
                     </div>
                 </div>
                 <label for="w24dp_popup_date_count_mo">날짜 개수</label>
                 <input id="w24dp_popup_date_count_mo" type="text" class="input_txt" name="popupWorkdayCount_mo"></div>
                 </div>
-                <div class="demo_source"><p class="source_title">HTML</p><pre><code>&lt;button type="button" w24-picker="workday" w24-picker-view="popup" w24-picker-count="#w24dp_popup_date_count"&gt;&lt;/button&gt;</code></pre></div>
+                <div class="demo_source"><p class="source_title">HTML</p><pre><code>&lt;button type="button" w24-picker="workday" w24-picker-count="#w24dp_popup_date_count"&gt;&lt;/button&gt;</code></pre></div>
             </div>
         </section>
         <section class="datepicker_page_item" aria-labelledby="example_6">
@@ -309,7 +309,7 @@
                     </div>
                 </div></div>
                 </div>
-                <div class="demo_source"><p class="source_title">HTML</p><pre><code>&lt;button type="button" w24-picker-lang="en"&gt;&lt;/button&gt;</code></pre></div>
+                <div class="demo_source"><p class="source_title">HTML</p><pre><code>&lt;button type="button" w24-picker="single" w24-picker-lang="en"&gt;&lt;/button&gt;</code></pre></div>
             </div>
         </section>
         </form>
@@ -318,16 +318,15 @@
         <h2>옵션</h2>
         <div class="doc_table_wrap" tabindex="0" role="region" aria-label="옵션 표"><table class="doc_table"><caption>HTML 속성 및 기본값</caption><thead><tr><th scope="col">속성</th><th scope="col">설명</th><th scope="col">기본값</th></tr></thead><tbody>
         <tr><th scope="row"><code>w24-picker</code></th><td>single / multiple / month / workday</td><td>single</td></tr>
-<tr><th scope="row"><code>w24-picker-view</code></th><td>popup · 근무일 풀팝업(MO) / 중앙 팝업(PC)</td><td>미지정</td></tr>
 <tr><th scope="row"><code>w24-picker-value</code></th><td>초기값: YYYY-MM-DD, YYYY-MM 또는 쉼표로 구분한 날짜</td><td>입력값</td></tr>
 <tr><th scope="row"><code>w24-picker-year</code></th><td>연도 고정 (예: 2026)</td><td>미지정</td></tr>
 <tr><th scope="row"><code>w24-picker-month</code></th><td>월 또는 연·월 고정 (12 / 2026-12)</td><td>미지정</td></tr>
 <tr><th scope="row"><code>w24-picker-min-year / max-year</code></th><td>연도 선택 범위</td><td>월 선택 1950~2050</td></tr>
 <tr><th scope="row"><code>w24-picker-min / max</code></th><td>선택 개수 제한</td><td>0 / 제한 없음</td></tr>
-<tr><th scope="row"><code>w24-picker-skip-weekends</code></th><td>주말 제한 (true / false)</td><td>workday: true</td></tr>
+<tr><th scope="row"><code>w24-picker-skip-weekends</code></th><td>주말 제한 (true / false)</td><td>workday: true / 그 외: false</td></tr>
 <tr><th scope="row"><code>w24-picker-holiday-add</code></th><td>공휴일 추가 (쉼표 구분)</td><td>미지정</td></tr>
 <tr><th scope="row"><code>w24-picker-holiday-exclude</code></th><td>공휴일 제외 (쉼표 구분)</td><td>미지정</td></tr>
-<tr><th scope="row"><code>w24-picker-count</code></th><td>개수를 반영할 input 선택자</td><td>미지정</td></tr>
+<tr><th scope="row"><code>w24-picker-count</code></th><td>다중 날짜·근무일 개수를 반영할 input 선택자</td><td>미지정</td></tr>
 <tr><th scope="row"><code>w24-picker-scope</code></th><td>반복 폼의 날짜 개수 탐색 범위</td><td>가까운 form</td></tr>
 <tr><th scope="row"><code>w24-picker-lang</code></th><td>ko / en</td><td>ko</td></tr>
 <tr><th scope="row"><code>w24-picker-name</code></th><td>기존 입력란에 name이 없을 때 사용할 이름</td><td>미지정</td></tr>

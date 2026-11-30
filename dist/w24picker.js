@@ -1,4 +1,4 @@
-/* w24picker v1.0.0 | 고용24 PC·MO 공통 데이트피커 | jQuery 3.6.1 */
+/* w24picker v1.1.0 | 고용24 PC·MO 공통 데이트피커 | jQuery 3.6.1 */
 ;(function ($) {
     'use strict';
 
@@ -8,7 +8,7 @@
     var active;
     var languages = {
         ko: {
-            day: '날짜 선택', month: '월 선택', multi: '다중 날짜 선택', workday: '날짜 선택',
+            day: '날짜 선택', month: '월 선택', multi: '다중 날짜 선택', workday: '근무일 선택',
             year: '연도', monthField: '월', prev: '이전', next: '다음',
             today: '오늘', thisMonth: '이번 달', close: '닫기', apply: '적용',
             reset: '초기화', count: '날짜 개수', remove: '삭제',
@@ -17,7 +17,7 @@
             months: ['1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월']
         },
         en: {
-            day: 'Choose date', month: 'Choose month', multi: 'Choose dates', workday: 'Choose dates',
+            day: 'Choose date', month: 'Choose month', multi: 'Choose dates', workday: 'Select workdays',
             year: 'Year', monthField: 'Month', prev: 'Previous', next: 'Next',
             today: 'Today', thisMonth: 'This month', close: 'Close', apply: 'Apply',
             reset: 'Reset', count: 'Selected dates', remove: 'Remove',
@@ -57,7 +57,6 @@
         'month': 'locked-month',
         'count': 'count-target',
         'skip-weekends': 'disable-weekends',
-        'view': 'presentation',
         'min': 'min-count',
         'max': 'max-count'
     };
@@ -221,13 +220,13 @@
         state = {
             $trigger: $trigger, $display: $display, $field: $field, $value: $value, mode: mode, lang: lang, words: languages[lang],
             monthOnly: mode === 'month', multi: multi,
-            $countTarget: workday ? countInput($trigger) : $(),
+            $countTarget: multi ? countInput($trigger) : $(),
             years: years,
             min: new Date(years.min || 1000, 0, 1), max: new Date(years.max || 9999, 11, 31),
             fixedYear: fixedYear, fixedMonth: fixedMonth,
             disableWeekends: disableWeekends === undefined ? workday : disableWeekends === 'true',
             mobile: mobile,
-            popup: (mobile ? workday : multi) && dateOption($trigger, 'view') === 'popup',
+            popup: workday,
             holidays: buildHolidays($trigger),
             label: label || languages[lang][mode], authoredName: authoredName
         };
@@ -803,7 +802,7 @@
     }
 
     $.w24picker = {
-        version: '1.0.0',
+        version: '1.1.0',
         holidays: [],
         init: function (root, options) {
             var $root = $(root || document);
