@@ -336,8 +336,8 @@
     </section>
     <section class="doc_section" id="api">
         <h2>API</h2>
-        <h3>동적 폼 초기화</h3><pre><code>$.w24picker.init(document);</code></pre>
-        <h3>공휴일 등록</h3><pre><code>$.w24picker.holidays = ['2026-12-25'];</code></pre>
+        <h3>동적 폼 초기화</h3><pre><code>HpDateLip.init(document);</code></pre>
+        <h3>공휴일 등록</h3><pre><code>HpDateLip.holidays = ['2026-12-25'];</code></pre>
         <h3>값 변경 이벤트</h3><pre><code>$(document).on('work24datepicker:change', '[w24-picker]', function (event, value) {
     console.log(value);
 });</code></pre>
@@ -351,8 +351,8 @@
 </main>
 <script>
     // 통합 데모에서만 환경별로 초기화합니다. 운영 JSP에는 필요하지 않습니다.
-    $.w24picker.init('.demo_pc', { mobile: false });
-    $.w24picker.init('.demo_mo', { mobile: true });
+    HpDateLip.init('.demo_pc', { mobile: false });
+    HpDateLip.init('.demo_mo', { mobile: true });
 </script>
 </body>
 </html>

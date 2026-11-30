@@ -1,6 +1,6 @@
 # w24picker
 
-고용24 PC·모바일 공통 데이트피커 · v1.1.0 · jQuery 3.6.1 기반
+고용24 PC·모바일 공통 데이트피커 · v2.0.0 · jQuery 3.6.1 기반
 
 [통합 사용 가이드 · PC/MO 라이브 예제](https://devmuhyeon.github.io/test/)
 
@@ -37,6 +37,16 @@
 | 월 | `w24-picker="month"` | 적용 | 바텀시트·적용 |
 | 다중 날짜 · 개수 계산 | `w24-picker="multiple"` + `w24-picker-count` | 적용 | 바텀시트·적용 |
 | 근무일 | `w24-picker="workday"` | 중앙 팝업·적용 | 풀팝업·적용 |
+
+## JavaScript API
+
+기본 HTML은 기존과 동일하게 자동 초기화합니다. 각 버튼은 독립적인 `HpDateLip` 인스턴스로 관리합니다. jQuery 전역 객체에 라이브러리를 등록하지 않습니다.
+
+```js
+HpDateLip.init(document);
+HpDateLip.holidays = ['2026-12-25'];
+var picker = HpDateLip.get(document.querySelector('[w24-picker]'));
+```
 
 ## 상세 문서
 
