@@ -53,6 +53,18 @@
 
 같은 양식을 여러 번 배치할 때는 양식마다 `w24-picker-scope`를 둡니다. 같은 영역 안에 여러 달력과 개수 입력란이 있으면 각 쌍의 버튼과 입력란에 `w24-picker-target="days"`처럼 같은 값을 넣고, 쌍마다 다른 값을 사용합니다. 서로 다른 영역에서는 같은 값을 재사용할 수 있습니다.
 
+
+### 다른 영역에 개수 표시
+
+버튼과 개수 입력란이 서로 다른 영역이나 폼에 있으면 양쪽에 페이지 전체에서 고유한 값 하나를 지정합니다. 같은 피커 영역에 일치하는 입력란이 있으면 그 입력란을 먼저 사용합니다.
+
+```html
+<button type="button" w24-picker="multiple" w24-picker-target="leave-days"></button>
+
+<!-- 페이지의 다른 영역 -->
+<label>선택일수 <input type="text" class="input_txt" w24-picker-target="leave-days"></label>
+```
+
 ## JavaScript API
 
 기본 HTML은 기존과 동일하게 자동 초기화합니다. 각 버튼은 독립적인 `HpDateLip` 인스턴스로 관리합니다. jQuery 전역 객체에 라이브러리를 등록하지 않습니다.
