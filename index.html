@@ -155,33 +155,41 @@
         </section>
         <section class="datepicker_page_item" aria-labelledby="example_5">
             <h3 id="example_5">근무일 선택 · 팝업</h3>
-            <p class="demo_description">PC 중앙 팝업, MO 풀팝업으로 표시합니다.</p>
+            <p class="demo_description">PC 중앙 팝업, MO 풀팝업으로 표시합니다. 선택일수는 달력과 다른 영역에 반영합니다.</p>
             <div class="demo_row">
                 <div class="demo_examples">
-                    <div class="demo_device demo_pc" w24-picker-scope><h4>PC</h4>
-                <div class="box_table_group box_datepicker">
+                    <div class="demo_device demo_pc"><h4>PC</h4>
+                <div class="box_table_group box_datepicker" w24-picker-scope>
                     <div class="cell">
                         <span class="box_ipt">
-                            <input type="text" class="input_txt" placeholder="YYYY-MM-DD" name="popupWorkDates_pc">
-                            <button type="button" w24-picker="workday" w24-picker-count="#w24dp_popup_date_count_pc"></button>
+                            <input type="text" class="input_txt" placeholder="YYYY-MM-DD">
+                            <button type="button" w24-picker="workday" w24-picker-target="example-workdays-pc"></button>
                         </span>
                     </div>
                 </div>
-                <label for="w24dp_popup_date_count_pc">날짜 개수</label>
-                <input id="w24dp_popup_date_count_pc" type="text" class="input_txt" name="popupWorkdayCount_pc"></div>
-                    <div class="demo_device demo_mo" w24-picker-scope><h4>MO</h4>
-                <div class="box_table_group box_datepicker">
+                <div>
+                    <span>선택일수</span> <input type="text" class="input_txt" aria-label="선택일수" w24-picker-target="example-workdays-pc">
+                </div></div>
+                    <div class="demo_device demo_mo"><h4>MO</h4>
+                <div class="box_table_group box_datepicker" w24-picker-scope>
                     <div class="cell">
                         <span class="box_ipt">
-                            <input type="text" class="input_txt" placeholder="YYYY-MM-DD" name="popupWorkDates_mo">
-                            <button type="button" w24-picker="workday" w24-picker-count="#w24dp_popup_date_count_mo"></button>
+                            <input type="text" class="input_txt" placeholder="YYYY-MM-DD">
+                            <button type="button" w24-picker="workday" w24-picker-target="example-workdays-mo"></button>
                         </span>
                     </div>
                 </div>
-                <label for="w24dp_popup_date_count_mo">날짜 개수</label>
-                <input id="w24dp_popup_date_count_mo" type="text" class="input_txt" name="popupWorkdayCount_mo"></div>
+                <div>
+                    <span>선택일수</span> <input type="text" class="input_txt" aria-label="선택일수" w24-picker-target="example-workdays-mo">
+                </div></div>
                 </div>
-                <div class="demo_source"><p class="source_title">HTML</p><pre><code>&lt;button type="button" w24-picker="workday" w24-picker-count="#w24dp_popup_date_count"&gt;&lt;/button&gt;</code></pre></div>
+                <div class="demo_source"><p class="source_title">HTML</p><pre><code>&lt;div w24-picker-scope&gt;
+    &lt;input type="text" class="input_txt" placeholder="YYYY-MM-DD"&gt;
+    &lt;button type="button" w24-picker="workday" w24-picker-target="work-days"&gt;&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;!-- 페이지의 다른 영역 --&gt;
+&lt;input type="text" class="input_txt" aria-label="선택일수" w24-picker-target="work-days"&gt;</code></pre></div>
             </div>
         </section>
         <section class="datepicker_page_item" aria-labelledby="example_6">
