@@ -154,7 +154,7 @@
         var jqScope = jqTrigger.closest(scopeSelector);
         if (!selector) {
             if (!jqScope.length) return jQuery();
-            var targets = jqScope.find('input[w24picker-target]').filter(function () {
+            var targets = jqScope.find('input[w24-picker-target]').filter(function () {
                 return jQuery(this).closest(scopeSelector)[0] === jqScope[0];
             });
             return targets.length === 1 ? targets : jQuery();
