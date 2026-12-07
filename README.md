@@ -56,13 +56,13 @@
 
 ### 다른 영역에 개수 표시
 
-버튼과 개수 입력란이 서로 다른 영역이나 폼에 있으면 양쪽에 페이지 전체에서 고유한 값 하나를 지정합니다. 같은 피커 영역에 일치하는 입력란이 있으면 그 입력란을 먼저 사용합니다.
+버튼과 개수 입력란이 서로 다른 영역이나 폼에 있으면 양쪽에 페이지 전체에서 고유한 값 하나를 지정합니다. 같은 피커 영역에 일치하는 입력란이 있으면 그 입력란을 먼저 사용합니다. `label` 없이 배치하는 화면에서는 입력란에 `aria-label`로 접근 가능한 이름을 지정할 수 있습니다.
 
 ```html
 <button type="button" w24-picker="multiple" w24-picker-target="leave-days"></button>
 
 <!-- 페이지의 다른 영역 -->
-<label>선택일수 <input type="text" class="input_txt" w24-picker-target="leave-days"></label>
+<input type="text" class="input_txt" aria-label="선택일수" w24-picker-target="leave-days">
 ```
 
 ## JavaScript API
