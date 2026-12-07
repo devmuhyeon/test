@@ -163,22 +163,29 @@
         var scopeSelector = '[w24-picker-scope], [w24-date-scope], [data-dp-scope]';
         var jqScope = jqTrigger.closest(scopeSelector);
         if (!selector) {
-            if (!jqScope.length) return jQuery();
-            var targetAttribute = 'w24-picker-target';
-            var key = jqTrigger.attr(targetAttribute) || '';
-            var targets = jqScope.find('input[' + targetAttribute + ']').filter(function () {
-                var input = jQuery(this);
-                return input.closest(scopeSelector)[0] === jqScope[0] &&
-                    (input.attr(targetAttribute) || '') === key;
-            });
-            var owners = jqScope.find(trigger).filter(function () {
-                var button = jQuery(this);
-                var mode = HpDateLip.mode(button);
-                return (mode === 'multi' || mode === 'workday') &&
-                    !HpDateLip.dateOption(button, 'count') &&
-                    button.closest(scopeSelector)[0] === jqScope[0] &&
-                    (button.attr(targetAttribute) || '') === key;
-            });
+            var attribute = 'w24-picker-target';
+            var key = jqTrigger.attr(attribute) || '';
+            var matches = function () {
+                return (jQuery(this).attr(attribute) || '') === key;
+            };
+            var inScope = function () {
+                return jQuery(this).closest(scopeSelector)[0] === jqScope[0];
+            };
+            var targets = jqScope.find('input[' + attribute + ']').filter(matches).filter(inScope);
+            var local = targets.length > 0;
+
+            if (!local) {
+                if (!key) return jQuery();
+                targets = jQuery('input[' + attribute + ']').filter(matches);
+            }
+
+            var owners = (local ? jqScope.find(trigger).filter(inScope) : jQuery(trigger))
+                .filter(matches).filter(function () {
+                    var button = jQuery(this);
+                    var mode = HpDateLip.mode(button);
+                    return (mode === 'multi' || mode === 'workday') && !HpDateLip.dateOption(button, 'count');
+                });
+
             return targets.length === 1 && owners.length === 1 ? targets : jQuery();
         }
         if (!jqScope.length) jqScope = jqTrigger.closest('form');
