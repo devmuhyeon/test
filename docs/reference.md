@@ -97,13 +97,13 @@ HpDateLip.holidays = ['2026-12-30', '2026-12-31'];
 | 속성 | 값 |
 | --- | --- |
 | `w24-picker-skip-weekends` | `true`이면 토·일 선택 불가, `false`이면 주말 선택 가능. `workday`는 생략 시 `true`, 나머지 유형은 `false` |
-| `w24picker-target` | 개수를 받을 `input`에 지정합니다. 달력 버튼과 같은 `w24-picker-scope` 안에 둡니다. | 
-| `w24-picker-count` | 기존 선택자 방식입니다. 이 값이 지정되면 `w24picker-target`보다 우선합니다. |
+| `w24-picker-target` | 개수를 받을 `input`에 지정합니다. 달력 버튼과 같은 `w24-picker-scope` 안에 둡니다. | 
+| `w24-picker-count` | 기존 선택자 방식입니다. 이 값이 지정되면 `w24-picker-target`보다 우선합니다. |
 | `w24-picker-holidays` | 기존 마크업의 버튼별 공휴일 목록. 새 버튼은 `w24-picker-holiday-add` 사용 |
 | `w24-picker-holiday-add` | 기본 목록에 추가할 날짜 |
 | `w24-picker-holiday-exclude` | 기본·추가 목록에서 공휴일 처리를 해제할 날짜 |
 
-날짜는 `YYYY-MM-DD`로 지정하고 여러 날짜는 쉼표로 구분합니다. 공휴일 제외가 기본·추가 공휴일보다 우선합니다. 주말 비활성화가 켜져 있으면 공휴일 목록에서 제외한 토·일도 선택할 수 없습니다. 일 단위인 `single`, `multiple`, `workday`에 적용됩니다. 다중 날짜(`multiple`)와 근무일(`workday`)은 적용 시 `w24picker-target` 또는 기존 `w24-picker-count`로 지정한 입력란에 선택 일수가 반영됩니다. 공통으로 반영할 국가 공휴일도 `HpDateLip.holidays`에 등록합니다.
+날짜는 `YYYY-MM-DD`로 지정하고 여러 날짜는 쉼표로 구분합니다. 공휴일 제외가 기본·추가 공휴일보다 우선합니다. 주말 비활성화가 켜져 있으면 공휴일 목록에서 제외한 토·일도 선택할 수 없습니다. 일 단위인 `single`, `multiple`, `workday`에 적용됩니다. 다중 날짜(`multiple`)와 근무일(`workday`)은 적용 시 `w24-picker-target` 또는 기존 `w24-picker-count`로 지정한 입력란에 선택 일수가 반영됩니다. 공통으로 반영할 국가 공휴일도 `HpDateLip.holidays`에 등록합니다.
 
 날짜 달력은 표시 중인 달의 날짜만 보여줍니다. 이전·다음 달에 해당하는 칸은 요일 정렬을 위해 비워 둡니다.
 
