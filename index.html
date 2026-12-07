@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="include/mobile/demo-layer.css">
     <link rel="stylesheet" href="docs/site.css?v=20261130-2">
     <script src="include/jquery-3.6.1.min.js"></script>
-    <script src="dist/w24picker.js?v=count-target-month"></script>
+    <script src="dist/w24picker.js?v=picker-target-month"></script>
 </head>
 <body>
 <main class="datepicker_page">
@@ -128,7 +128,7 @@
                         </span>
                     </div>
                 </div>
-                <label>날짜 개수 <input type="text" class="input_txt" w24picker-target></label></div>
+                <label>날짜 개수 <input type="text" class="input_txt" w24-picker-target></label></div>
                     <div class="demo_device demo_mo" w24-picker-scope><h4>MO</h4>
                 <div class="box_table_group box_datepicker">
                     <div class="cell">
@@ -138,12 +138,12 @@
                         </span>
                     </div>
                 </div>
-                <label>날짜 개수 <input type="text" class="input_txt" w24picker-target></label></div>
+                <label>날짜 개수 <input type="text" class="input_txt" w24-picker-target></label></div>
                 </div>
                 <div class="demo_source"><p class="source_title">HTML</p><pre><code>&lt;div w24-picker-scope&gt;
     &lt;input type="text" class="input_txt" placeholder="YYYY-MM-DD"&gt;
     &lt;button type="button" w24-picker="multiple"&gt;&lt;/button&gt;
-    &lt;label&gt;날짜 개수 &lt;input type="text" class="input_txt" w24picker-target&gt;&lt;/label&gt;
+    &lt;label&gt;날짜 개수 &lt;input type="text" class="input_txt" w24-picker-target&gt;&lt;/label&gt;
 &lt;/div&gt;</code></pre></div>
             </div>
         </section>
@@ -329,7 +329,7 @@
 <tr><th scope="row"><code>w24-picker-skip-weekends</code></th><td>주말 제한 (true / false)</td><td>workday: true / 그 외: false</td></tr>
 <tr><th scope="row"><code>w24-picker-holiday-add</code></th><td>공휴일 추가 (쉼표 구분)</td><td>미지정</td></tr>
 <tr><th scope="row"><code>w24-picker-holiday-exclude</code></th><td>공휴일 제외 (쉼표 구분)</td><td>미지정</td></tr>
-<tr><th scope="row"><code>w24picker-target</code></th><td>같은 w24-picker-scope 안의 날짜 개수 입력란</td><td>미지정</td></tr>
+<tr><th scope="row"><code>w24-picker-target</code></th><td>같은 w24-picker-scope 안의 날짜 개수 입력란</td><td>미지정</td></tr>
 <tr><th scope="row"><code>w24-picker-count</code></th><td>다중 날짜·근무일 개수를 반영할 input 선택자</td><td>미지정</td></tr>
 <tr><th scope="row"><code>w24-picker-scope</code></th><td>반복 폼의 날짜 개수 탐색 범위</td><td>가까운 form</td></tr>
 <tr><th scope="row"><code>w24-picker-lang</code></th><td>ko / en</td><td>ko</td></tr>
