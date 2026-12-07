@@ -150,8 +150,15 @@
 
     HpDateLip.countInput = function (jqTrigger) {
         var selector = HpDateLip.dateOption(jqTrigger, 'count');
-        if (!selector) return jQuery();
-        var jqScope = jqTrigger.closest('[w24-picker-scope], [w24-date-scope], [data-dp-scope]');
+        var scopeSelector = '[w24-picker-scope], [w24-date-scope], [data-dp-scope]';
+        var jqScope = jqTrigger.closest(scopeSelector);
+        if (!selector) {
+            if (!jqScope.length) return jQuery();
+            var targets = jqScope.find('input[w24picker-target]').filter(function () {
+                return jQuery(this).closest(scopeSelector)[0] === jqScope[0];
+            });
+            return targets.length === 1 ? targets : jQuery();
+        }
         if (!jqScope.length) jqScope = jqTrigger.closest('form');
         try {
             if (jqScope.length) return jqScope.find(selector).filter('input').first();
@@ -538,7 +545,7 @@
         if (!date || !state.canSelect(date)) return;
         if (!state.multi) {
             state.draft = [key];
-            if (!state.mobile && !state.monthOnly) {
+            if (state.monthOnly || !state.mobile) {
                 state.close(true);
                 return;
             }
@@ -784,9 +791,6 @@
             state.jqToday.appendTo(jqFooter);
             jQuery('<span>').text(HpDateLip.format(state.today, state.monthOnly)).appendTo(jqFooter);
             HpDateLip.button(words.close, 'close').appendTo(jqFooter);
-            if (state.monthOnly) {
-                state.jqApply = HpDateLip.button(words.apply, 'apply').appendTo(jqFooter);
-            }
         }
 
         if (state.multi) {
@@ -815,7 +819,9 @@
             var jqBar = jQuery('<ul class="btn_group bottom_btn_group">').appendTo(state.jqDialog);
             var jqFirst = state.popup ? HpDateLip.button(words.close, 'close').addClass('cancel') : state.jqToday;
             jqFirst.addClass('btn large white').appendTo(jQuery('<li>').appendTo(jqBar));
-            state.jqApply = HpDateLip.button(words.apply, 'apply').addClass('btn large blue').appendTo(jQuery('<li>').appendTo(jqBar));
+            if (!state.monthOnly) {
+                state.jqApply = HpDateLip.button(words.apply, 'apply').addClass('btn large blue').appendTo(jQuery('<li>').appendTo(jqBar));
+            }
             HpDateLip.button('', 'close', words.close).addClass(state.popup ? 'popup_close layer_close' : 'layer_close')
                 .append(jQuery('<span class="blind">').text(words.close)).appendTo(state.jqDialog);
         }
