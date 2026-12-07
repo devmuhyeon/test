@@ -34,9 +34,22 @@
 | --- | --- | --- | --- |
 | 단일 날짜 | `w24-picker="single"` | 즉시 반영 | 바텀시트·적용 |
 | 다중 날짜 | `w24-picker="multiple"` | 적용 | 바텀시트·적용 |
-| 월 | `w24-picker="month"` | 적용 | 바텀시트·적용 |
-| 다중 날짜 · 개수 계산 | `w24-picker="multiple"` + `w24-picker-count` | 적용 | 바텀시트·적용 |
+| 월 | `w24-picker="month"` | 즉시 반영 | 바텀시트·즉시 반영 |
+| 다중 날짜 · 개수 계산 | `w24-picker="multiple"` + `w24picker-target` | 적용 | 바텀시트·적용 |
 | 근무일 | `w24-picker="workday"` | 중앙 팝업·적용 | 풀팝업·적용 |
+
+
+## 날짜 개수 연결
+
+달력 버튼과 결과 입력란을 `w24-picker-scope`로 감싸고, 결과 입력란 한 개에 `w24picker-target`을 지정합니다. `id`, 연결용 클래스, `name` 없이도 날짜를 적용하면 개수가 반영됩니다. `name`은 폼 제출이 필요한 입력란에만 지정합니다.
+
+```html
+<div w24-picker-scope>
+    <input type="text" class="input_txt" placeholder="YYYY-MM-DD">
+    <button type="button" w24-picker="multiple"></button>
+    <label>날짜 개수 <input type="text" class="input_txt" w24picker-target></label>
+</div>
+```
 
 ## JavaScript API
 
