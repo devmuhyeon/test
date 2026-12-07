@@ -97,7 +97,7 @@ HpDateLip.holidays = ['2026-12-30', '2026-12-31'];
 | 속성 | 값 |
 | --- | --- |
 | `w24-picker-skip-weekends` | `true`이면 토·일 선택 불가, `false`이면 주말 선택 가능. `workday`는 생략 시 `true`, 나머지 유형은 `false` |
-| `w24-picker-target` | 개수를 받을 `input`에 지정합니다. 달력 버튼과 같은 `w24-picker-scope` 안에 둡니다. | 
+| `w24-picker-target` | 개수를 받을 `input`에 지정합니다. 달력 버튼과 같은 `w24-picker-scope` 안에 둡니다. 영역 하나에 여러 쌍이 있으면 버튼과 입력란에 같은 속성값을 지정하고 쌍마다 다른 값을 씁니다. | 
 | `w24-picker-count` | 기존 선택자 방식입니다. 이 값이 지정되면 `w24-picker-target`보다 우선합니다. |
 | `w24-picker-holidays` | 기존 마크업의 버튼별 공휴일 목록. 새 버튼은 `w24-picker-holiday-add` 사용 |
 | `w24-picker-holiday-add` | 기본 목록에 추가할 날짜 |
