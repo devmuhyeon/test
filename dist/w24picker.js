@@ -148,16 +148,38 @@
         }).length > 0;
     };
 
+    HpDateLip.mode = function (jqTrigger) {
+        var mode = jqTrigger.attr('w24-picker');
+        if (mode === undefined) mode = jqTrigger.attr('w24-datepicker');
+        if (mode === undefined) mode = jqTrigger.attr('w24-date-picker');
+        if (mode === undefined) mode = jqTrigger.attr('data-work24-datepicker');
+        if (mode === 'multiple') mode = 'multi';
+        if (mode !== 'month' && mode !== 'multi' && mode !== 'workday') mode = 'day';
+        return mode;
+    };
+
     HpDateLip.countInput = function (jqTrigger) {
         var selector = HpDateLip.dateOption(jqTrigger, 'count');
         var scopeSelector = '[w24-picker-scope], [w24-date-scope], [data-dp-scope]';
         var jqScope = jqTrigger.closest(scopeSelector);
         if (!selector) {
             if (!jqScope.length) return jQuery();
-            var targets = jqScope.find('input[w24-picker-target]').filter(function () {
-                return jQuery(this).closest(scopeSelector)[0] === jqScope[0];
+            var targetAttribute = 'w24-picker-target';
+            var key = jqTrigger.attr(targetAttribute) || '';
+            var targets = jqScope.find('input[' + targetAttribute + ']').filter(function () {
+                var input = jQuery(this);
+                return input.closest(scopeSelector)[0] === jqScope[0] &&
+                    (input.attr(targetAttribute) || '') === key;
             });
-            return targets.length === 1 ? targets : jQuery();
+            var owners = jqScope.find(trigger).filter(function () {
+                var button = jQuery(this);
+                var mode = HpDateLip.mode(button);
+                return (mode === 'multi' || mode === 'workday') &&
+                    !HpDateLip.dateOption(button, 'count') &&
+                    button.closest(scopeSelector)[0] === jqScope[0] &&
+                    (button.attr(targetAttribute) || '') === key;
+            });
+            return targets.length === 1 && owners.length === 1 ? targets : jQuery();
         }
         if (!jqScope.length) jqScope = jqTrigger.closest('form');
         try {
@@ -181,12 +203,7 @@
         state.id = ++HpDateLip._nextId;
         state.namespace = '.HpDateLip' + state.id;
         state.isOpen = false;
-        var mode = jqTrigger.attr('w24-picker');
-        if (mode === undefined) mode = jqTrigger.attr('w24-datepicker');
-        if (mode === undefined) mode = jqTrigger.attr('w24-date-picker');
-        if (mode === undefined) mode = jqTrigger.attr('data-work24-datepicker');
-        if (mode === 'multiple') mode = 'multi';
-        if (mode !== 'month' && mode !== 'multi' && mode !== 'workday') mode = 'day';
+        var mode = HpDateLip.mode(jqTrigger);
         var workday = mode === 'workday';
         var mobile = options && typeof options.mobile === 'boolean' ? options.mobile : HpDateLip.isMobile();
         var multi = mode === 'multi' || workday;
